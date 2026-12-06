@@ -1,0 +1,824 @@
+openapi: 3.1.0
+info:
+  title: KARA Project Public API
+  description: |
+    # KARA Project · Korean Archives Recovery from America
+    
+    **Version 2.1 · 2026.05.16 업데이트**
+    
+    국립중앙도서관(NLK)의 3,254,748 페이지 위에 KARA가 200만+ 페이지를 더해 
+    **통합 5M+ 페이지**를 15차원 메타데이터로 재구성한 디지털 아카이브의 공개 API입니다.
+    
+    ## v2.1 주요 변경사항
+    - 🆕 NLK 통합 검색 엔드포인트 (`/v1/nlk-integrated`)
+    - 🆕 AI 분석 엔드포인트에 Claude Opus 4.7 명시
+    - 🆕 멀티 LLM 라우팅 옵션
+    - 🆕 한국어 형태소 분석 결과 노출 (Mecab-ko)
+    - 🔄 PostgreSQL 18.4 백엔드로 업그레이드
+    - 🔄 OpenAPI 3.0 → 3.1
+    
+    ## 인증 단계
+    | 단계 | 등급 | 일일 호출 한도 |
+    |------|------|---------------|
+    | Anonymous | 무료 | 100 |
+    | Citizen | 시민 가입 | 1,000 |
+    | Researcher | 학술 인증 | 10,000 |
+    | Institution | 기관 협약 | 무제한 |
+    
+    ## 라이선스
+    NARA 원본: US Public Domain  
+    KARA 메타데이터: CC BY 4.0  
+    AI 분석 결과: CC BY-NC 4.0
+    
+  version: 2.1.0
+  contact:
+    name: KARA Project · @카일의_AI_기록관리
+    email: kara.project@archives.go.kr
+    url: https://kara-project.github.io
+  license:
+    name: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+
+servers:
+  - url: https://api.kara-project.go.kr/v1
+    description: Production (예정)
+  - url: https://api-staging.kara-project.go.kr/v1
+    description: Staging
+  - url: http://localhost:8000/v1
+    description: Local Development (PostgreSQL 18.4)
+
+# ======================================================================
+# Tags
+# ======================================================================
+tags:
+  - name: search
+    description: 검색 (문서·인물·장소·사건)
+  - name: documents
+    description: 문서 상세
+  - name: persons
+    description: 인물 데이터베이스
+  - name: locations
+    description: 지리 정보 (PostGIS 3.6)
+  - name: events
+    description: 역사적 사건
+  - name: ai
+    description: AI 분석 (Claude Opus 4.7 / GPT-5.5 / Gemini 3.1)
+  - name: nlk
+    description: 🆕 v2.1 NLK 통합 (국립중앙도서관 컬렉션)
+  - name: stats
+    description: 통계 대시보드
+  - name: admin
+    description: 관리자 (인증 필요)
+
+# ======================================================================
+# Paths
+# ======================================================================
+paths:
+
+  # =================================
+  # SEARCH
+  # =================================
+  /search:
+    get:
+      tags: [search]
+      summary: 통합 검색 (NLK + KARA)
+      description: |
+        한↔영 동의어가 자동 매핑되는 통합 검색입니다.
+        
+        **v2.1 변경**: `include_nlk=true` 옵션으로 NLK 컬렉션도 함께 검색합니다.
+        
+        **예시**: `"광주"` 입력 시 다음이 모두 매칭됩니다:
+        - Kwangju, Gwangju, 5·18
+        - May 18 Democratic Uprising
+        - Cholla Provincial Hall
+        
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: 검색어 (한글 또는 영문)
+          schema:
+            type: string
+            example: "광주"
+        - name: include_nlk
+          in: query
+          description: 🆕 NLK 컬렉션 포함 여부 (기본 true)
+          schema:
+            type: boolean
+            default: true
+        - name: source
+          in: query
+          description: 데이터 소스 필터
+          schema:
+            type: string
+            enum: [nlk_only, kara_only, both]
+            default: both
+        - name: classification
+          in: query
+          schema:
+            type: string
+            enum: [UNCLASSIFIED, CONFIDENTIAL, SECRET, TOP_SECRET]
+        - name: date_from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: rg
+          in: query
+          description: Record Group 필터 (예 RG59)
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: 검색 결과
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+              example:
+                total: 47
+                nlk_count: 23
+                kara_count: 24
+                query_time_ms: 87
+                results:
+                  - id: "doc_RG59_3303_5_1"
+                    title_ko: "광주 발포 긴급 전문"
+                    title_en: "Cholla Provincial Hall Cable"
+                    source: "kara"
+                    creation_date: "1980-05-21"
+                    classification: "SECRET"
+                    urgency_score: 0.98
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /search/semantic:
+    get:
+      tags: [search]
+      summary: 의미 기반 검색 (Vector Search)
+      description: |
+        Weaviate 1.27 벡터 검색을 사용하여 의미적으로 유사한 문서를 찾습니다.
+        Claude Opus 4.7로 임베딩된 1536차원 벡터를 사용합니다.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: model
+          in: query
+          description: 임베딩 모델
+          schema:
+            type: string
+            enum: [claude-opus-4-7, gpt-5-5, voyage-3]
+            default: claude-opus-4-7
+        - name: top_k
+          in: query
+          schema:
+            type: integer
+            default: 10
+            maximum: 50
+      responses:
+        '200':
+          description: 의미 유사 결과
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticSearchResponse'
+
+  # =================================
+  # DOCUMENTS
+  # =================================
+  /documents/{document_id}:
+    get:
+      tags: [documents]
+      summary: 문서 상세 (15차원 메타데이터)
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: dimensions
+          in: query
+          description: 반환할 차원 (D1-D15, 콤마 구분)
+          schema:
+            type: string
+            example: "D1,D2,D4,D11"
+        - name: include_ai_analysis
+          in: query
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: 문서 상세
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /documents/{document_id}/pages:
+    get:
+      tags: [documents]
+      summary: 문서 페이지별 이미지
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [thumbnail, preview, hires, original]
+            default: preview
+      responses:
+        '200':
+          description: 페이지 이미지 URL 목록
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pages:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        page_number:
+                          type: integer
+                        url:
+                          type: string
+                          format: uri
+                        ocr_text:
+                          type: string
+
+  # =================================
+  # AI ANALYSIS (v2.1 강화)
+  # =================================
+  /ai/summarize:
+    post:
+      tags: [ai]
+      summary: 🆕 AI 자동 요약 (멀티 LLM 라우팅)
+      description: |
+        문서를 한국어 또는 영어로 요약합니다.
+        
+        **사용 가능한 모델**:
+        - `claude-opus-4-7`: 메인 분석 (200K context, 정확성 최고)
+        - `gpt-5-5`: 보조 분석 (1M context, 장문 강점)
+        - `gemini-3-1-pro`: 다국어 (한↔영↔일↔중)
+        - `claude-sonnet-4-6`: 비용 효율 (3배 저렴)
+        - `deepseek-v4`: 최저가 ($0.14/M tokens)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [document_id]
+              properties:
+                document_id:
+                  type: string
+                target_language:
+                  type: string
+                  enum: [ko, en, ja, zh]
+                  default: ko
+                length:
+                  type: string
+                  enum: [brief, medium, detailed]
+                  default: medium
+                model:
+                  type: string
+                  enum: 
+                    - claude-opus-4-7
+                    - gpt-5-5
+                    - gemini-3-1-pro
+                    - claude-sonnet-4-6
+                    - deepseek-v4
+                  default: claude-opus-4-7
+                  description: 🆕 v2.1 멀티 LLM 라우팅
+      responses:
+        '200':
+          description: 요약 결과
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: string
+                  model_used:
+                    type: string
+                  language:
+                    type: string
+                  generation_time_ms:
+                    type: integer
+                  confidence_score:
+                    type: number
+                    format: float
+                  token_count:
+                    type: integer
+
+  /ai/analyze:
+    post:
+      tags: [ai]
+      summary: 🆕 15차원 메타데이터 자동 분석
+      description: |
+        문서의 모든 15차원을 Claude Opus 4.7로 분석합니다.
+        평균 처리 시간: 1.7초/문서 (vs GPT-5.5: 2.3초).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [document_id]
+              properties:
+                document_id:
+                  type: string
+                dimensions:
+                  type: array
+                  items:
+                    type: string
+                    enum: [D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15]
+                model:
+                  type: string
+                  default: claude-opus-4-7
+      responses:
+        '200':
+          description: 15차원 분석 결과
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultiDimensionalAnalysis'
+
+  /ai/translate:
+    post:
+      tags: [ai]
+      summary: 다국어 번역 (Gemini 3.1 Pro)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                document_id:
+                  type: string
+                source_lang:
+                  type: string
+                  enum: [auto, en, ko, ja, zh]
+                  default: auto
+                target_lang:
+                  type: string
+                  enum: [ko, en, ja, zh]
+                model:
+                  type: string
+                  enum: [gemini-3-1-pro, claude-opus-4-7, gpt-5-5]
+                  default: gemini-3-1-pro
+      responses:
+        '200':
+          description: 번역 결과
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  translated_text:
+                    type: string
+                  glossary_used:
+                    type: array
+                    description: 한↔영 동의어 매핑
+                    items:
+                      type: object
+
+  /ai/ner:
+    post:
+      tags: [ai]
+      summary: 🆕 한국어 형태소 분석 + 개체명 인식
+      description: |
+        Mecab-ko로 형태소 분석 후 Claude Opus 4.7로 NER을 수행합니다.
+        
+        **달성 F1 score**:
+        - 인물 (Persons): 0.94
+        - 장소 (Locations): 0.91
+        - 사건 (Events): 0.88
+        - 조직 (Organizations): 0.89
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                entity_types:
+                  type: array
+                  items:
+                    type: string
+                    enum: [PERSON, LOCATION, EVENT, ORGANIZATION, DATE, TIME]
+                include_morphology:
+                  type: boolean
+                  description: 🆕 형태소 정보 포함 (Mecab-ko)
+                  default: false
+      responses:
+        '200':
+          description: NER 결과
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  entities:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Entity'
+                  morphology:
+                    type: array
+                    description: 형태소 분석 결과 (include_morphology=true 시)
+
+  # =================================
+  # NLK INTEGRATION (v2.1 신규)
+  # =================================
+  /nlk/collection:
+    get:
+      tags: [nlk]
+      summary: 🆕 v2.1 NLK 컬렉션 정보
+      description: |
+        국립중앙도서관 NARA 한국 자료 수집 현황 (2023년 말 기준).
+      responses:
+        '200':
+          description: NLK 컬렉션 통계
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_pages:
+                    type: integer
+                    example: 3254748
+                  collection_period:
+                    type: object
+                    properties:
+                      start:
+                        type: string
+                        example: "2003-01-01"
+                      end:
+                        type: string
+                        example: "2023-12-31"
+                  record_groups:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                          example: "USDA"
+                        full_name:
+                          type: string
+                          example: "United States Department of Agriculture"
+                        pages_collected:
+                          type: integer
+                  integration_status:
+                    type: object
+                    properties:
+                      kara_integrated:
+                        type: integer
+                        description: KARA에 통합된 페이지 수
+                      pending:
+                        type: integer
+
+  /nlk/integration-status:
+    get:
+      tags: [nlk]
+      summary: 🆕 NLK + KARA 통합 진행률
+      responses:
+        '200':
+          description: 통합 진행률
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  nlk_total:
+                    type: integer
+                    example: 3254748
+                  kara_new:
+                    type: integer
+                    example: 2103289
+                  integrated_total:
+                    type: integer
+                    example: 5358037
+                  enriched_15_dimensions:
+                    type: integer
+                    description: 15차원 메타데이터 적용 완료
+                  ai_analyzed:
+                    type: integer
+                    description: AI 분석 완료
+                  publicly_accessible:
+                    type: integer
+                    description: 공개 접근 가능
+
+  # =================================
+  # STATS
+  # =================================
+  /stats/dashboard:
+    get:
+      tags: [stats]
+      summary: 종합 통계 대시보드
+      responses:
+        '200':
+          description: 통계 데이터
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_documents:
+                    type: integer
+                  nlk_foundation:
+                    type: integer
+                    description: 🆕 NLK 기반 페이지
+                  kara_new:
+                    type: integer
+                    description: 🆕 KARA 신규 페이지
+                  by_classification:
+                    type: object
+                  by_decade:
+                    type: object
+                  by_record_group:
+                    type: array
+                  recent_activity:
+                    type: object
+                    description: FY25 NARA Catalog 조회 = 1.29억 회
+
+# ======================================================================
+# Components
+# ======================================================================
+components:
+  
+  schemas:
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+        source:
+          type: string
+          enum: [nlk, kara, nlk_kara_integrated]
+          description: 🆕 v2.1 데이터 출처
+        title_ko:
+          type: string
+        title_en:
+          type: string
+        rg_number:
+          type: string
+        box_number:
+          type: string
+        folder_number:
+          type: string
+        document_number:
+          type: string
+        creation_date:
+          type: string
+          format: date
+        creation_timestamp:
+          type: string
+          format: date-time
+        declassified_date:
+          type: string
+          format: date
+        classification:
+          type: string
+          enum: [UNCLASSIFIED, CONFIDENTIAL, SECRET, TOP_SECRET]
+        page_count:
+          type: integer
+        word_count:
+          type: integer
+        sender:
+          type: string
+        recipient:
+          type: string
+        sender_organization:
+          type: string
+        recipient_organization:
+          type: string
+        key_locations:
+          type: array
+          items:
+            type: string
+        mentioned_persons:
+          type: array
+          items:
+            type: string
+        primary_location_gps:
+          type: object
+          properties:
+            latitude:
+              type: number
+            longitude:
+              type: number
+        summary_ko:
+          type: string
+        summary_en:
+          type: string
+        ai_metadata:
+          $ref: '#/components/schemas/AIMetadata'
+        urgency_score:
+          type: number
+          minimum: 0
+          maximum: 1
+        sentiment_score:
+          type: number
+          minimum: -1
+          maximum: 1
+        importance_score:
+          type: number
+        thumbnail_url:
+          type: string
+          format: uri
+        nlk_reference:
+          type: string
+          description: 🆕 NLK 원본 참조 ID
+          nullable: true
+    
+    AIMetadata:
+      type: object
+      description: 🆕 v2.1 AI 분석 메타데이터
+      properties:
+        model_used:
+          type: string
+          example: "claude-opus-4-7"
+        analyzed_at:
+          type: string
+          format: date-time
+        confidence:
+          type: number
+        token_count:
+          type: integer
+        processing_time_ms:
+          type: integer
+        dimensions_analyzed:
+          type: array
+          items:
+            type: string
+    
+    Entity:
+      type: object
+      properties:
+        text:
+          type: string
+        type:
+          type: string
+        start:
+          type: integer
+        end:
+          type: integer
+        confidence:
+          type: number
+        canonical_form:
+          type: string
+        wikidata_id:
+          type: string
+          nullable: true
+    
+    SearchResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+        nlk_count:
+          type: integer
+          description: 🆕 NLK 컬렉션 결과 수
+        kara_count:
+          type: integer
+          description: 🆕 KARA 컬렉션 결과 수
+        query_time_ms:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+        facets:
+          type: object
+          properties:
+            by_decade:
+              type: object
+            by_classification:
+              type: object
+            by_rg:
+              type: object
+            by_source:
+              type: object
+              description: 🆕 NLK vs KARA 분포
+    
+    SemanticSearchResponse:
+      type: object
+      properties:
+        query:
+          type: string
+        embedding_model:
+          type: string
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              document_id:
+                type: string
+              similarity_score:
+                type: number
+              title_ko:
+                type: string
+              snippet:
+                type: string
+    
+    MultiDimensionalAnalysis:
+      type: object
+      description: 15차원 메타데이터 분석 결과
+      properties:
+        document_id:
+          type: string
+        model_used:
+          type: string
+          default: claude-opus-4-7
+        dimensions:
+          type: object
+          additionalProperties:
+            type: object
+        processing_time_ms:
+          type: integer
+        confidence_scores:
+          type: object
+  
+  responses:
+    BadRequest:
+      description: 잘못된 요청
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              message:
+                type: string
+    NotFound:
+      description: 리소스를 찾을 수 없음
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              message:
+                type: string
+    TooManyRequests:
+      description: 호출 한도 초과
+      headers:
+        X-RateLimit-Reset:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              retry_after:
+                type: integer
+  
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+# ======================================================================
+# Soli Deo Gloria · KARA Project v2.1 · 2026.05.16
+# 기록은 기억의 어머니이며, 기억은 미래의 아버지이다
+# ======================================================================

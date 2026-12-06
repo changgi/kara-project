@@ -1,0 +1,204 @@
+version: '3.9'
+
+# ======================================================================
+# KARA Project · Database Stack v2.1
+# Updated: 2026.05.16
+# Stack: PostgreSQL 18.4 + PostGIS 3.6 + pgAdmin 9
+# ======================================================================
+
+services:
+  # ===================================
+  # PostgreSQL 18.4 with PostGIS 3.6
+  # Released: 2026.05.14
+  # Support until: 2030.11 (5 years)
+  # ===================================
+  kara-db:
+    image: postgis/postgis:18-3.6-alpine
+    container_name: kara-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kara
+      POSTGRES_USER: kara_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-<REDACTED_POSTGRES_PASSWORD>}
+      # Performance tuning for 5M+ document corpus
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    ports:
+      - "5432:5432"
+    volumes:
+      - kara-db-data:/var/lib/postgresql/data
+      - ./01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./02_seed_data.sql:/docker-entrypoint-initdb.d/02_seed_data.sql:ro
+      - ./03_queries.sql:/docker-entrypoint-initdb.d/03_queries.sql:ro
+    command:
+      - "postgres"
+      # PostgreSQL 18 optimized settings
+      - "-c"
+      - "shared_buffers=2GB"
+      - "-c"
+      - "effective_cache_size=6GB"
+      - "-c"
+      - "work_mem=64MB"
+      - "-c"
+      - "maintenance_work_mem=512MB"
+      - "-c"
+      - "max_connections=200"
+      - "-c"
+      - "random_page_cost=1.1"
+      - "-c"
+      - "log_statement=ddl"
+      - "-c"
+      - "log_min_duration_statement=1000"
+      # NEW in PG 18: improved I/O concurrency
+      - "-c"
+      - "effective_io_concurrency=200"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kara_admin -d kara"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - kara-network
+  
+  # ===================================
+  # pgAdmin 9 (latest)
+  # ===================================
+  kara-pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: kara-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@kara.archives.go.kr
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-<REDACTED_PGADMIN_PASSWORD>}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - kara-pgadmin-data:/var/lib/pgadmin
+      - ./pgadmin_servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      kara-db:
+        condition: service_healthy
+    networks:
+      - kara-network
+  
+  # ===================================
+  # Elasticsearch 8.16 (Korean morpheme: Mecab-ko)
+  # ===================================
+  kara-elastic:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.16.0
+    container_name: kara-elastic
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms2g -Xmx2g"
+    ports:
+      - "9200:9200"
+    volumes:
+      - kara-elastic-data:/usr/share/elasticsearch/data
+    networks:
+      - kara-network
+  
+  # ===================================
+  # Weaviate 1.27 (vector search for AI embeddings)
+  # ===================================
+  kara-weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.27.0
+    container_name: kara-weaviate
+    restart: unless-stopped
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      DEFAULT_VECTORIZER_MODULE: 'none'
+      ENABLE_MODULES: ''
+    ports:
+      - "8080:8080"
+    volumes:
+      - kara-weaviate-data:/var/lib/weaviate
+    networks:
+      - kara-network
+  
+  # ===================================
+  # Redis 7.4 (caching)
+  # ===================================
+  kara-redis:
+    image: redis:7.4-alpine
+    container_name: kara-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - kara-redis-data:/data
+    networks:
+      - kara-network
+
+volumes:
+  kara-db-data:
+    name: kara-db-data
+  kara-pgadmin-data:
+    name: kara-pgadmin-data
+  kara-elastic-data:
+    name: kara-elastic-data
+  kara-weaviate-data:
+    name: kara-weaviate-data
+  kara-redis-data:
+    name: kara-redis-data
+
+networks:
+  kara-network:
+    name: kara-network
+    driver: bridge
+
+# ======================================================================
+# 사용법 (v2.1 업데이트)
+# ======================================================================
+#
+# 1. 전체 시스템 실행
+#    docker compose up -d
+#
+# 2. 로그 확인 (시드 데이터 로딩 완료 확인)
+#    docker compose logs -f kara-db
+#
+# 3. PostgreSQL 18.4 직접 연결
+#    docker compose exec kara-db psql -U kara_admin -d kara
+#
+# 4. 첫 쿼리: 광주 관련 문서 검색
+#    SELECT title_ko, creation_date FROM kara.documents
+#    WHERE 'Kwangju' = ANY(key_locations);
+#
+# 5. pgAdmin 9 접속
+#    http://localhost:5050
+#    Email: admin@kara.archives.go.kr
+#    Pass:  <REDACTED_PGADMIN_PASSWORD>
+#
+# 6. Elasticsearch 8.16 (한국어 형태소 분석)
+#    http://localhost:9200
+#
+# 7. Weaviate 1.27 (벡터 검색)
+#    http://localhost:8080
+#
+# 8. 전체 정지
+#    docker compose down
+#
+# 9. 데이터 완전 삭제 후 재시작
+#    docker compose down -v
+#    docker compose up -d
+#
+# ======================================================================
+# v2.0 → v2.1 변경사항
+# ======================================================================
+#
+# - PostgreSQL: 16 → 18.4 (2026.05.14 출시)
+# - PostGIS: 3.4 → 3.6
+# - pgAdmin: 8 → 9
+# - Elasticsearch: 8.x → 8.16
+# - Weaviate: 일반 → 1.27 (명시)
+# - Redis: 7.2 → 7.4
+# - 새로운 PG 18 설정: effective_io_concurrency=200
+# - 한국어 형태소 분석기 Mecab-ko 강조
+#
+# ======================================================================
+# Soli Deo Gloria · KARA Project v2.1 · 2026.05.16
+# ======================================================================

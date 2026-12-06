@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>KARA v2.1 · NLK 통합 진행률 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --brand-primary: #8b1a1a;
+    --brand-secondary: #1e3a5f;
+    --brand-accent: #b8860b;
+    --brand-ink: #1a1612;
+    --surface-base: #faf7f2;
+    --surface-paper: #f5f0e6;
+    --line: #d4c8b0;
+    --line-light: #e8dfca;
+    --text-primary: #1a1612;
+    --text-secondary: #4a3f33;
+    --text-tertiary: #8b7d6b;
+}
+
+body {
+    background: var(--surface-base);
+    font-family: 'Noto Serif KR', serif;
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+/* Header */
+.dash-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--brand-ink);
+}
+
+.dash-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--brand-primary);
+    letter-spacing: 0.3em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.dash-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+.dash-title em {
+    font-style: italic;
+    color: var(--brand-primary);
+}
+
+.dash-subtitle {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+}
+
+.dash-updated {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.15em;
+    margin-top: 8px;
+}
+
+/* Summary Cards */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 50px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px 24px;
+    text-align: center;
+    border: 1px solid var(--line-light);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card.nlk { border-top: 4px solid var(--brand-secondary); }
+.summary-card.kara { border-top: 4px solid var(--brand-primary); }
+.summary-card.enriched { border-top: 4px solid var(--brand-accent); }
+.summary-card.public { border-top: 4px solid #2d8659; }
+
+.summary-card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.summary-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.summary-card.nlk .summary-card-num { color: var(--brand-secondary); }
+.summary-card.kara .summary-card-num { color: var(--brand-primary); }
+.summary-card.enriched .summary-card-num { color: var(--brand-accent); }
+.summary-card.public .summary-card-num { color: #2d8659; }
+
+.summary-card-subnum {
+    font-size: 32px;
+    vertical-align: super;
+}
+
+.summary-card-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.summary-card-detail {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+}
+
+/* Progress Section */
+.progress-section {
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 40px;
+    border: 1px solid var(--line-light);
+}
+
+.progress-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.progress-section h2 em {
+    font-style: italic;
+    color: var(--brand-primary);
+}
+
+.progress-section .desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Stacked Bar Chart */
+.stacked-bar {
+    margin: 30px 0;
+}
+
+.stacked-bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.stacked-bar-label strong {
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+}
+
+.stacked-bar-track {
+    background: var(--surface-paper);
+    border-radius: 6px;
+    overflow: hidden;
+    height: 36px;
+    display: flex;
+    border: 1px solid var(--line-light);
+}
+
+.stacked-bar-segment {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    transition: opacity 0.2s;
+    position: relative;
+}
+
+.stacked-bar-segment:hover {
+    opacity: 0.8;
+}
+
+.seg-nlk-collected { background: var(--brand-secondary); }
+.seg-nlk-pending { background: rgba(30, 58, 95, 0.4); color: var(--text-primary); }
+.seg-kara-discovered { background: var(--brand-primary); }
+.seg-kara-pending { background: rgba(139, 26, 26, 0.4); color: var(--text-primary); }
+.seg-enriched { background: var(--brand-accent); }
+.seg-enriched-pending { background: rgba(184, 134, 11, 0.4); color: var(--text-primary); }
+.seg-public { background: #2d8659; }
+.seg-public-pending { background: rgba(45, 134, 89, 0.4); color: var(--text-primary); }
+
+/* Year Timeline */
+.year-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.year-card {
+    background: var(--surface-paper);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--line-light);
+    position: relative;
+}
+
+.year-card.current {
+    border-color: var(--brand-primary);
+    background: linear-gradient(180deg, white 0%, #fcf2f2 100%);
+    box-shadow: 0 4px 16px rgba(139, 26, 26, 0.1);
+}
+
+.year-card.current::before {
+    content: 'NOW';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--brand-primary);
+    color: white;
+    padding: 2px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    border-radius: 3px;
+}
+
+.year-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    margin-bottom: 8px;
+}
+
+.year-target {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.year-desc {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    line-height: 1.3;
+}
+
+/* RG Breakdown */
+.rg-section {
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 40px;
+    border: 1px solid var(--line-light);
+}
+
+.rg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.rg-col h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.rg-col.nlk h3 { color: var(--brand-secondary); }
+.rg-col.kara h3 { color: var(--brand-primary); }
+
+.rg-col-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-tertiary);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.rg-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 80px;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line-light);
+    font-size: 13px;
+}
+
+.rg-row:last-child {
+    border-bottom: none;
+}
+
+.rg-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.rg-bar {
+    height: 14px;
+    background: var(--surface-paper);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid var(--line-light);
+}
+
+.rg-bar-fill {
+    height: 100%;
+    background: var(--brand-secondary);
+    transition: width 0.3s;
+}
+
+.rg-col.kara .rg-bar-fill {
+    background: var(--brand-primary);
+}
+
+.rg-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+/* Footer */
+.dash-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line-light);
+}
+
+.dash-footer .sdg {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--brand-accent);
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+}
+
+.dash-footer .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.1em;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.legend-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+    <!-- Header -->
+    <div class="dash-header">
+        <div class="dash-tag">— KARA v2.1 · INTEGRATION DASHBOARD —</div>
+        <h1 class="dash-title">NLK + KARA <em>통합 진행률</em></h1>
+        <p class="dash-subtitle">국립중앙도서관 3.25M 페이지 + KARA 신규 2.0M 페이지 = 통합 5M+ 페이지 한국 디지털 아카이브</p>
+        <div class="dash-updated">— LAST UPDATED · 2026.05.16 · LIVE DATA SIMULATION —</div>
+    </div>
+    
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+        <div class="summary-card nlk">
+            <div class="summary-card-label">NLK FOUNDATION</div>
+            <div class="summary-card-num">3.25<span class="summary-card-subnum">M</span></div>
+            <div class="summary-card-name">국립중앙도서관 수집</div>
+            <div class="summary-card-detail">2003-2023 · 디지털 이미지</div>
+        </div>
+        <div class="summary-card kara">
+            <div class="summary-card-label">KARA NEW</div>
+            <div class="summary-card-num">2.0<span class="summary-card-subnum">M</span></div>
+            <div class="summary-card-name">KARA 신규 발굴 목표</div>
+            <div class="summary-card-detail">2026-2032 · 6년 사업</div>
+        </div>
+        <div class="summary-card enriched">
+            <div class="summary-card-label">ENRICHED</div>
+            <div class="summary-card-num">5<span class="summary-card-subnum">M+</span></div>
+            <div class="summary-card-name">15차원 메타데이터</div>
+            <div class="summary-card-detail">Claude Opus 4.7 분석</div>
+        </div>
+        <div class="summary-card public">
+            <div class="summary-card-label">PUBLIC ACCESS</div>
+            <div class="summary-card-num">5<span class="summary-card-subnum">M+</span></div>
+            <div class="summary-card-name">시민 무료 접근</div>
+            <div class="summary-card-detail">웹·모바일·API 2032</div>
+        </div>
+    </div>
+    
+    <!-- Progress Bars -->
+    <div class="progress-section">
+        <h2>4단계 <em>진행 상태</em></h2>
+        <p class="desc">2026년 5월 현재 시점에서 각 단계별 진행률 (시뮬레이션 데이터)</p>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: var(--brand-secondary);"></div>
+                <span>NLK 완료 (3.25M)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: var(--brand-primary);"></div>
+                <span>KARA 완료</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: var(--brand-accent);"></div>
+                <span>분석 완료</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #2d8659;"></div>
+                <span>공개됨</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: var(--surface-paper); border: 1px solid var(--line);"></div>
+                <span>미완 (목표 5M)</span>
+            </div>
+        </div>
+        
+        <!-- Stage 1: Discovery -->
+        <div class="stacked-bar">
+            <div class="stacked-bar-label">
+                <span><strong>STAGE 1</strong> · Discovery (발굴)</span>
+                <span>3.32M / 5.0M (66.4%)</span>
+            </div>
+            <div class="stacked-bar-track">
+                <div class="stacked-bar-segment seg-nlk-collected" style="width: 65%;">NLK · 3.25M</div>
+                <div class="stacked-bar-segment seg-kara-discovered" style="width: 1.4%;">70K</div>
+                <div class="stacked-bar-segment seg-kara-pending" style="width: 33.6%;">목표 1.93M 신규</div>
+            </div>
+        </div>
+        
+        <!-- Stage 2: Digitization -->
+        <div class="stacked-bar">
+            <div class="stacked-bar-label">
+                <span><strong>STAGE 2</strong> · Digitization (디지털화)</span>
+                <span>3.27M / 5.0M (65.4%)</span>
+            </div>
+            <div class="stacked-bar-track">
+                <div class="stacked-bar-segment seg-nlk-collected" style="width: 65%;">NLK · 3.25M (이미 디지털)</div>
+                <div class="stacked-bar-segment seg-kara-discovered" style="width: 0.4%;"></div>
+                <div class="stacked-bar-segment seg-kara-pending" style="width: 34.6%;">목표 1.73M 추가</div>
+            </div>
+        </div>
+        
+        <!-- Stage 3: Metadata Enrichment -->
+        <div class="stacked-bar">
+            <div class="stacked-bar-label">
+                <span><strong>STAGE 3</strong> · 15차원 메타데이터 적용</span>
+                <span>15K / 5.0M (0.3%) · ⏳ KARA 핵심 작업</span>
+            </div>
+            <div class="stacked-bar-track">
+                <div class="stacked-bar-segment seg-enriched" style="width: 0.3%;"></div>
+                <div class="stacked-bar-segment seg-enriched-pending" style="width: 99.7%;">분석 대기 4.985M (2026-2032 6년 작업)</div>
+            </div>
+        </div>
+        
+        <!-- Stage 4: Public Access -->
+        <div class="stacked-bar">
+            <div class="stacked-bar-label">
+                <span><strong>STAGE 4</strong> · 시민 공개 (웹·모바일·API)</span>
+                <span>12 / 5.0M (0.0%) · Live Demo 단계</span>
+            </div>
+            <div class="stacked-bar-track">
+                <div class="stacked-bar-segment seg-public" style="width: 0.1%;"></div>
+                <div class="stacked-bar-segment seg-public-pending" style="width: 99.9%;">공개 대기 (2032 개통식 목표)</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Year Timeline -->
+    <div class="progress-section">
+        <h2>연차별 <em>목표 누적</em></h2>
+        <p class="desc">KARA 6년 사업의 연차별 디지털화 + 15차원 분석 목표 누적량</p>
+        
+        <div class="year-grid">
+            <div class="year-card current">
+                <div class="year-label">2026</div>
+                <div class="year-target">3.32M</div>
+                <div class="year-desc">NLK 통합 + 70K 신규</div>
+            </div>
+            <div class="year-card">
+                <div class="year-label">2027</div>
+                <div class="year-target">3.50M</div>
+                <div class="year-desc">Tier S 본격 시작</div>
+            </div>
+            <div class="year-card">
+                <div class="year-label">2028</div>
+                <div class="year-target">4.00M</div>
+                <div class="year-desc">Tier S 완료, A 시작</div>
+            </div>
+            <div class="year-card">
+                <div class="year-label">2029</div>
+                <div class="year-target">4.40M</div>
+                <div class="year-desc">Tier A 확장</div>
+            </div>
+            <div class="year-card">
+                <div class="year-label">2030</div>
+                <div class="year-target">4.70M</div>
+                <div class="year-desc">사진·영상 자료</div>
+            </div>
+            <div class="year-card">
+                <div class="year-label">2031</div>
+                <div class="year-target">4.95M</div>
+                <div class="year-desc">전체 RG 완료</div>
+            </div>
+            <div class="year-card">
+                <div class="year-label">2032</div>
+                <div class="year-target">5.36M</div>
+                <div class="year-desc">최종 + 개통식</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- RG Breakdown -->
+    <div class="rg-section">
+        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; margin-bottom: 8px;">Record Group <em style="font-style: italic; color: var(--brand-primary);">분포</em></h2>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 30px;">NLK 기존 컬렉션과 KARA 신규 목표를 RG별로 비교</p>
+        
+        <div class="rg-grid">
+            <!-- NLK Column -->
+            <div class="rg-col nlk">
+                <h3>NLK 기존 컬렉션</h3>
+                <div class="rg-col-sub">— FOUNDATION · 3,254,748 PAGES —</div>
+                
+                <div class="rg-row">
+                    <div class="rg-code">USDA/FAS</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 85%;"></div></div>
+                    <div class="rg-value">820K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">OWI/FEA</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 70%;"></div></div>
+                    <div class="rg-value">680K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">GHQ/SCAP</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 65%;"></div></div>
+                    <div class="rg-value">630K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">USAFAS</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 50%;"></div></div>
+                    <div class="rg-value">485K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">UNC</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 30%;"></div></div>
+                    <div class="rg-value">290K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">RG 242 (북한)</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 25%;"></div></div>
+                    <div class="rg-value">240K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">SEA (베트남전)</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 12%;"></div></div>
+                    <div class="rg-value">110K</div>
+                </div>
+            </div>
+            
+            <!-- KARA Column -->
+            <div class="rg-col kara">
+                <h3>KARA 신규 발굴 목표</h3>
+                <div class="rg-col-sub">— NEW · 2,103,289 PAGES TARGET —</div>
+                
+                <div class="rg-row">
+                    <div class="rg-code">RG 59 (외교부)</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 90%;"></div></div>
+                    <div class="rg-value">540K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">RG 84 (대사관)</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 75%;"></div></div>
+                    <div class="rg-value">450K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">RG 554 (극동사령)</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 60%;"></div></div>
+                    <div class="rg-value">360K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">RG 263 (CIA)</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 40%;"></div></div>
+                    <div class="rg-value">240K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">RG 319 (육군정보)</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 35%;"></div></div>
+                    <div class="rg-value">210K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">RG 226 (OSS)</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 25%;"></div></div>
+                    <div class="rg-value">150K</div>
+                </div>
+                <div class="rg-row">
+                    <div class="rg-code">기타 RG 144개</div>
+                    <div class="rg-bar"><div class="rg-bar-fill" style="width: 25%;"></div></div>
+                    <div class="rg-value">153K</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="dash-footer">
+        <div class="sdg">— Soli Deo Gloria —</div>
+        <div class="meta">KARA Project v2.1 · 2026.05.16 · @카일의_AI_기록관리</div>
+    </div>
+</div>
+
+</body>
+</html>

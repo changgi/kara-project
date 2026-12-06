@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>v2.1 NLK Foundation · KARA Project</title>
+<meta name="description" content="KARA Project v2.1: 국립중앙도서관의 20년 노고 위에 KARA가 6년을 더한다. NLK 3.25M + KARA 2.0M = 통합 5M+ 페이지.">
+
+<meta property="og:title" content="KARA v2.1 · NLK Foundation">
+<meta property="og:description" content="우리는 혼자가 아닙니다. NLK 325만 + KARA 200만 = 통합 500만 페이지">
+<meta property="og:image" content="https://kara-project.github.io/assets/img/nlk_foundation.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+<style>
+/* v2.1 specific styles */
+
+.v21-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #8b1a1a, #b8860b);
+    color: white;
+    padding: 0.4rem 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.equation-section {
+    background: linear-gradient(180deg, var(--surface-paper) 0%, var(--surface-base) 100%);
+    padding: 4rem 2rem;
+    border-radius: 12px;
+    margin: 3rem 0;
+    border: 1px solid var(--line-light);
+}
+
+.equation {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2rem auto;
+    max-width: 900px;
+}
+
+@media (max-width: 768px) {
+    .equation {
+        grid-template-columns: 1fr;
+    }
+    .equation .eq-op { display: none; }
+}
+
+.eq-card {
+    background: white;
+    padding: 2rem 1rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid var(--line);
+    position: relative;
+}
+
+.eq-card.foundation { border-color: var(--brand-secondary); }
+.eq-card.new { border-color: var(--brand-primary); }
+.eq-card.total { 
+    border-color: var(--brand-accent); 
+    background: linear-gradient(180deg, white 0%, #fdf8eb 100%);
+}
+
+.eq-card-tag {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.3rem 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: white;
+    border-radius: 3px;
+}
+
+.eq-card.foundation .eq-card-tag { background: var(--brand-secondary); }
+.eq-card.new .eq-card-tag { background: var(--brand-primary); }
+.eq-card.total .eq-card-tag { background: var(--brand-accent); }
+
+.eq-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.eq-card.foundation .eq-num { color: var(--brand-secondary); }
+.eq-card.new .eq-num { color: var(--brand-primary); }
+.eq-card.total .eq-num { color: var(--brand-accent); }
+
+.eq-label {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+}
+
+.eq-source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.15em;
+}
+
+.eq-op {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.insight-quote {
+    background: var(--brand-ink);
+    color: var(--text-inverse);
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.insight-quote::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(184,134,11,0.15), transparent 60%);
+}
+
+.insight-quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.insight-quote-text em {
+    color: var(--brand-accent);
+    font-style: normal;
+    font-weight: 600;
+}
+
+.insight-quote-attribution {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.2em;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+@media (max-width: 768px) {
+    .comparison-grid { grid-template-columns: 1fr; }
+}
+
+.comp-card {
+    background: var(--surface-elevated);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--line-light);
+}
+
+.comp-card.foundation { border-top: 4px solid var(--brand-secondary); }
+.comp-card.kara { border-top: 4px solid var(--brand-primary); }
+
+.comp-card h3 {
+    margin-bottom: 0.3rem;
+}
+
+.comp-card.foundation h3 { color: var(--brand-secondary); }
+.comp-card.kara h3 { color: var(--brand-primary); }
+
+.comp-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+}
+
+.comp-list {
+    list-style: none;
+    padding: 0;
+}
+
+.comp-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.comp-list li::before {
+    position: absolute;
+    left: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+}
+
+.comp-card.foundation .comp-list li::before {
+    content: '✓';
+    color: var(--brand-secondary);
+}
+
+.comp-card.kara .comp-list li::before {
+    content: '★';
+    color: var(--brand-primary);
+}
+
+.tech-stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.tech-tile {
+    background: var(--surface-paper);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--line-light);
+}
+
+.tech-tile-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.tech-tile-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    margin-bottom: 0.2rem;
+}
+
+.tech-tile-version {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin-bottom: 0.5rem;
+}
+
+.tech-tile-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.urgency-box {
+    background: linear-gradient(135deg, #8b1a1a 0%, #6b1414 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+    border-left: 6px solid #b8860b;
+}
+
+.urgency-box h3 {
+    color: white;
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.urgency-box p {
+    color: rgba(255,255,255,0.85);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.urgency-tag {
+    display: inline-block;
+    background: #b8860b;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+}
+
+.infographic-display {
+    text-align: center;
+    margin: 3rem 0;
+}
+
+.infographic-display img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.download-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">K<span>·</span>A<span>·</span>R<span>·</span>A</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/archive/">Archive</a></li>
+            <li><a href="/papers/">Research</a></li>
+            <li><a href="/api/">API</a></li>
+            <li><a href="/mobile/">Mobile</a></li>
+            <li><a href="/proposal/">Proposal</a></li>
+            <li><a href="/v2.1/" class="active">v2.1 ✨</a></li>
+        </ul>
+        <a href="/en/" class="nav-lang">EN</a>
+        <button class="nav-toggle">☰</button>
+    </div>
+</nav>
+
+<header class="content-header">
+    <div class="container-narrow">
+        <div class="v21-badge">— VERSION 2.1 · 2026.05.16 —</div>
+        <h1>우리는 <em>혼자가</em><br><em>아닙니다.</em></h1>
+        <p>국립중앙도서관의 20년 노고 위에, KARA Project가 6년을 더합니다.<br>이것이 v2.1의 가장 중요한 발견입니다.</p>
+    </div>
+</header>
+
+<main class="content-body">
+    <div class="container-narrow">
+        
+        <!-- The Equation -->
+        <section class="equation-section">
+            <div class="section-header" style="text-align: center; margin-bottom: 1.5rem;">
+                <div class="label">— THE EQUATION OF v2.1 —</div>
+                <h2 style="font-size: 1.8rem;">계산은 <em>간단합니다</em></h2>
+            </div>
+            
+            <div class="equation">
+                <div class="eq-card foundation">
+                    <div class="eq-card-tag">FOUNDATION</div>
+                    <div class="eq-num">3.25<sub style="font-size: 1.8rem">M</sub></div>
+                    <div class="eq-label">국립중앙도서관</div>
+                    <div class="eq-source">NLK · 2003-2023</div>
+                </div>
+                <div class="eq-op">+</div>
+                <div class="eq-card new">
+                    <div class="eq-card-tag">NEW</div>
+                    <div class="eq-num">2.0<sub style="font-size: 1.8rem">M</sub></div>
+                    <div class="eq-label">KARA 신규 발굴</div>
+                    <div class="eq-source">2026-2032</div>
+                </div>
+                <div class="eq-op">=</div>
+                <div class="eq-card total">
+                    <div class="eq-card-tag">TOTAL</div>
+                    <div class="eq-num">5<sub style="font-size: 1.8rem">M+</sub></div>
+                    <div class="eq-label">한국의 통합</div>
+                    <div class="eq-source">TOTAL · 2032</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Key Insight -->
+        <div class="insight-quote">
+            <div class="insight-quote-text">
+                "NLK가 <em>디지털화</em>한 것을,<br>
+                KARA가 <em>지식화</em>한다."
+            </div>
+            <div class="insight-quote-attribution">— THE TRUTH OF v2.1 —</div>
+        </div>
+        
+        <!-- NLK Foundation Detail -->
+        <h2>국립중앙도서관 <em>20년 노고</em>의 인정</h2>
+        <p>본 버전(v2.1)의 가장 큰 변화는 다음 사실의 확인입니다:</p>
+        
+        <blockquote style="font-size: 1.2rem; line-height: 1.6; color: var(--text-primary); margin: 1.5rem 0; padding: 1.5rem; background: var(--surface-paper); border-left: 4px solid var(--brand-secondary); border-radius: 0 6px 6px 0;">
+            <strong>국립중앙도서관(NLK)이 2023년 말까지<br>NARA 한국 자료 3,254,748 페이지를 디지털 수집했습니다.</strong>
+        </blockquote>
+        
+        <h3>NLK 수집 범위</h3>
+        <ul>
+            <li><strong>민간 부문</strong>: USDA (미국 농무부), FAS (외국 농업 서비스), FEA (전시 경제국)</li>
+            <li><strong>일제강점기-한국전쟁</strong>: OWI (전쟁정보국), 미 공군 본부, GHQ 극동사령부, SCAP (연합군 최고사령관), UNC (유엔 사령부)</li>
+            <li><strong>군 부문</strong>: 베트남전 한국군 파병 자료, 한국전쟁 중 압수 북한 문서</li>
+        </ul>
+        
+        <!-- Comparison -->
+        <h2>두 단계의 <em>차이</em></h2>
+        <p>NLK와 KARA는 경쟁 관계가 아닙니다. <strong>자연스러운 계승 관계</strong>입니다.</p>
+        
+        <div class="comparison-grid">
+            <div class="comp-card foundation">
+                <h3>NLK (2003-2023)</h3>
+                <div class="comp-sub">— Foundation · 디지털 이미지 수집 —</div>
+                <ul class="comp-list">
+                    <li>3,254,748 페이지 디지털 수집</li>
+                    <li>USDA, OWI, GHQ, SCAP, UNC</li>
+                    <li>북한 압수 문서 + 베트남전 자료</li>
+                    <li>Dublin Core 메타데이터</li>
+                    <li>도서관 내 열람 가능</li>
+                    <li>20년의 헌신적 노력</li>
+                </ul>
+            </div>
+            <div class="comp-card kara">
+                <h3>KARA (2026-2032)</h3>
+                <div class="comp-sub">— Next Step · 지식화와 공개 —</div>
+                <ul class="comp-list">
+                    <li>15차원 메타데이터 시스템</li>
+                    <li>Claude Opus 4.7 + GPT-5.5 분석</li>
+                    <li>200+ 질의 가능 필드/문서</li>
+                    <li>한↔영 동의어 50+ 자동 매핑</li>
+                    <li>웹·모바일·API 무료 공개</li>
+                    <li>200만 페이지 신규 발굴</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Infographic -->
+        <h2>한 장의 <em>인포그래픽</em></h2>
+        <p>v2.1의 핵심 메시지를 한 장에 담았습니다. SNS 공유용으로 활용하세요.</p>
+        
+        <div class="infographic-display">
+            <img src="/assets/img/nlk_foundation.png" alt="KARA v2.1 NLK Foundation 인포그래픽">
+            <div class="download-row">
+                <a href="/assets/img/nlk_foundation.png" download class="btn btn-primary">⬇ PNG 다운로드</a>
+                <a href="https://instagram.com/카일의_AI_기록관리" class="btn btn-secondary">📱 SNS 공유</a>
+            </div>
+        </div>
+        
+        <!-- Tech Stack -->
+        <h2>최신 <em>기술 스택</em> (2026.05)</h2>
+        <p>v2.1은 다음의 최신 기술을 채택합니다:</p>
+        
+        <div class="tech-stack-grid">
+            <div class="tech-tile">
+                <div class="tech-tile-icon">🗄️</div>
+                <div class="tech-tile-name">PostgreSQL</div>
+                <div class="tech-tile-version">18.4 · 2026.05.14</div>
+                <div class="tech-tile-desc">메인 RDBMS. 5년 지원 (2030년까지)</div>
+            </div>
+            <div class="tech-tile">
+                <div class="tech-tile-icon">🗺️</div>
+                <div class="tech-tile-name">PostGIS</div>
+                <div class="tech-tile-version">3.6</div>
+                <div class="tech-tile-desc">한반도 GIS, 38선 시각화</div>
+            </div>
+            <div class="tech-tile">
+                <div class="tech-tile-icon">🤖</div>
+                <div class="tech-tile-name">Claude Opus 4.7</div>
+                <div class="tech-tile-version">2026.04.16</div>
+                <div class="tech-tile-desc">메인 AI 분석. SWE-bench Pro 64.3% (1위)</div>
+            </div>
+            <div class="tech-tile">
+                <div class="tech-tile-icon">⚡</div>
+                <div class="tech-tile-name">GPT-5.5</div>
+                <div class="tech-tile-version">2026.04.23</div>
+                <div class="tech-tile-desc">보조 분석. 1M context, Terminal-Bench 82.7%</div>
+            </div>
+            <div class="tech-tile">
+                <div class="tech-tile-icon">🌐</div>
+                <div class="tech-tile-name">Gemini 3.1 Pro</div>
+                <div class="tech-tile-version">2026.03</div>
+                <div class="tech-tile-desc">다국어 번역. GPQA 94.3% (1위)</div>
+            </div>
+            <div class="tech-tile">
+                <div class="tech-tile-icon">🔍</div>
+                <div class="tech-tile-name">Elasticsearch</div>
+                <div class="tech-tile-version">8.16</div>
+                <div class="tech-tile-desc">한국어 형태소 (Mecab-ko)</div>
+            </div>
+            <div class="tech-tile">
+                <div class="tech-tile-icon">🧬</div>
+                <div class="tech-tile-name">Weaviate</div>
+                <div class="tech-tile-version">1.27</div>
+                <div class="tech-tile-desc">벡터 검색 (의미 유사도)</div>
+            </div>
+            <div class="tech-tile">
+                <div class="tech-tile-icon">🎯</div>
+                <div class="tech-tile-name">DeepSeek V4</div>
+                <div class="tech-tile-version">2026.04</div>
+                <div class="tech-tile-desc">대량 처리 ($0.14/M tokens, 최저가)</div>
+            </div>
+        </div>
+        
+        <!-- Urgency -->
+        <h2>시급한 <em>우선 과제</em></h2>
+        
+        <div class="urgency-box">
+            <div class="urgency-tag">🚨 URGENT · 2026.10까지</div>
+            <h3>글라이스틴 전 주한 미국 대사 인터뷰</h3>
+            <p><strong>현재 나이 94세.</strong> 5·18 광주 발포 전문의 가장 중요한 증언자.<br>다큐멘터리 2부의 핵심 장면. 마지막 인터뷰 기회일 수 있습니다.<br>2026년 10월까지 인터뷰 완료가 절대 필수입니다.</p>
+        </div>
+        
+        <!-- Phase Broadcast -->
+        <h3>단계 방송 전략</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>시점</th><th>방송 내용</th><th>광복</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>2027.08.15</strong></td>
+                        <td>1+2부 (NARA 답사 + 글라이스틴 증언)</td>
+                        <td>82주년</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2033.08.15</strong></td>
+                        <td>3부작 통합 (개통식 + 미래)</td>
+                        <td>88주년</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 11th Message -->
+        <h2>11번째 <em>핵심 메시지</em> 추가</h2>
+        <p>v2.0의 10가지 핵심 메시지에 추가된 새로운 메시지:</p>
+        
+        <div style="background: var(--surface-paper); padding: 2rem; border-radius: 8px; border-left: 4px solid var(--brand-accent); margin: 1.5rem 0;">
+            <div class="label">— 11. NLK FOUNDATION —</div>
+            <h3 style="margin-top: 0.5rem;">국립중앙도서관 기반 위에서의 다음 단계</h3>
+            <p style="margin-bottom: 0;">NLK가 이미 수집한 325만 페이지 위에 KARA가 200만+ 페이지를 더하고 15차원 메타데이터로 재구성한다. 중복 투자가 아닌, 자연스러운 계승.</p>
+        </div>
+        
+        <!-- Downloads -->
+        <h2>v2.1 <em>다운로드</em></h2>
+        <p>v2.1 Final Bundle에는 다음이 포함됩니다:</p>
+        
+        <ul>
+            <li>📜 <strong>ULTIMATE_GUIDE_v2.1.md</strong> (10,000+ 단어 종합 가이드)</li>
+            <li>📜 <strong>Master_Document_v2.1.md</strong> (마스터 기획 문서)</li>
+            <li>🎤 <strong>5분발표스크립트_v2.1.md</strong> (국회 보고용)</li>
+            <li>📚 <strong>학술논문초록_패키지_v2.1.md</strong> (4트랙 학술 초록)</li>
+            <li>🎬 <strong>다큐멘터리_시놉시스_v2.1.md</strong> (3부작)</li>
+            <li>🖼️ <strong>NLK_Foundation_Infographic.png</strong> (인포그래픽)</li>
+            <li>🗄️ <strong>Database_v2.1/</strong> (PostgreSQL 18.4 docker-compose)</li>
+            <li>📋 <strong>CHANGELOG.md</strong> (v2.0 → v2.1 변경사항)</li>
+        </ul>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://github.com/kara-project/kara-project.github.io/releases" class="btn btn-primary">⬇ v2.1 Final Bundle 다운로드</a>
+            <a href="/archive/" class="btn btn-secondary">📂 데모 체험</a>
+        </div>
+        
+        <!-- Closing Quote -->
+        <div class="quote" style="text-align: center; margin-top: 3rem;">
+            "기록은 기억의 어머니이며, 기억은 미래의 아버지이다."
+            <span class="quote-attribution">— Soli Deo Gloria —</span>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">K · A · R · A</div>
+                <p class="footer-tagline">Korean Archives Recovery from America<br>v2.1 · 2026.05.16</p>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <ul>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/proposal/">Proposal</a></li>
+                    <li><a href="/v2.1/">v2.1 NEW</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="/papers/">Papers</a></li>
+                    <li><a href="/api/">API</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="https://github.com/kara-project">GitHub</a></li>
+                    <li><a href="https://instagram.com/카일의_AI_기록관리">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-sdg">— Soli Deo Gloria —</div>
+            <div>© 2026 KARA Project · v2.1</div>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
