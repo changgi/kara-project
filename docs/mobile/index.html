@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile · KARA Project</title>
+<meta name="description" content="KARA Project 모바일 앱 UI 목업. iOS 18 + Android 15 호환 8개 화면.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+<style>
+.screens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin: 2rem 0;
+}
+
+.screen-mock {
+    text-align: center;
+}
+
+.phone-frame {
+    width: 280px;
+    height: 580px;
+    background: #1a1612;
+    border-radius: 36px;
+    padding: 10px;
+    margin: 0 auto 1rem;
+    box-shadow: 0 20px 40px rgba(26, 22, 18, 0.2), inset 0 0 0 2px #2a2622;
+    position: relative;
+}
+
+.phone-frame::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 22px;
+    background: #1a1612;
+    border-radius: 16px;
+    z-index: 10;
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--surface-base);
+    border-radius: 28px;
+    overflow: hidden;
+    padding: 30px 18px 18px;
+    position: relative;
+    font-family: 'Inter', 'Noto Serif KR', sans-serif;
+    font-size: 0.7rem;
+}
+
+.mock-bar {
+    background: var(--brand-ink);
+    color: white;
+    padding: 0.8rem;
+    border-radius: 10px 10px 0 0;
+    margin: -0.8rem -1.1rem 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+}
+
+.mock-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0.5rem 0 0.2rem;
+}
+
+.mock-subtitle {
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+}
+
+.mock-stamp {
+    display: inline-block;
+    background: var(--brand-primary);
+    color: white;
+    padding: 2px 6px;
+    font-size: 0.55rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    margin: 0.3rem 0;
+}
+
+.mock-card {
+    background: white;
+    border: 1px solid var(--line-light);
+    border-radius: 6px;
+    padding: 0.5rem;
+    margin: 0.4rem 0;
+    text-align: left;
+}
+
+.mock-card-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+
+.screen-mock h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.screen-mock h3 em { color: var(--brand-primary); font-style: italic; }
+
+.screen-mock-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-tertiary);
+    margin-bottom: 0.3rem;
+}
+
+.screen-mock-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+.color-tokens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.color-tile {
+    border: 1px solid var(--line-light);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.color-swatch {
+    height: 70px;
+}
+
+.color-info {
+    padding: 0.5rem;
+    background: white;
+    text-align: center;
+}
+
+.color-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.color-hex {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">K<span>·</span>A<span>·</span>R<span>·</span>A</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/archive/">Archive</a></li>
+            <li><a href="/papers/">Research</a></li>
+            <li><a href="/api/">API</a></li>
+            <li><a href="/mobile/" class="active">Mobile</a></li>
+            <li><a href="/proposal/">Proposal</a></li>
+        </ul>
+        <a href="/en/" class="nav-lang">EN</a>
+        <button class="nav-toggle">☰</button>
+    </div>
+</nav>
+
+<header class="content-header">
+    <div class="container-narrow">
+        <div class="label">— iOS 18 · ANDROID 15 · UI MOCKUPS —</div>
+        <h1>KARA <em>Mobile</em></h1>
+        <p>500만 페이지의 한국 근현대사 1차 사료를 손 안에서. 한국학 연구와 시민 교양을 위한 모바일 디지털 아카이브 앱.</p>
+    </div>
+</header>
+
+<main class="content-body">
+    <div class="container">
+        
+        <div class="stats-grid" style="border-top: none; margin-top: 0;">
+            <div class="stat">
+                <div class="stat-num">8</div>
+                <div class="stat-label">Screens</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">50<sup>+</sup></div>
+                <div class="stat-label">Components</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">8</div>
+                <div class="stat-label">Color Tokens</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">7</div>
+                <div class="stat-label">Type Scale</div>
+            </div>
+        </div>
+        
+        <h2 style="text-align: center; margin-top: 3rem;">8개 핵심 <em>화면</em></h2>
+        <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 1rem auto 2rem;">
+            완전한 iOS 18 / Android 15 앱 화면. 모든 디자인 토큰과 React Native 코드 포함.
+        </p>
+        
+        <div class="screens-grid">
+            <div class="screen-mock">
+                <div class="phone-frame">
+                    <div class="phone-screen" style="background: linear-gradient(135deg, #1a1612, #2a2218); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; letter-spacing: 0.15em;">K·A·R·A</div>
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.5); margin: 0.5rem 0 2rem;">KOREAN ARCHIVES RECOVERY</div>
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.4; max-width: 200px;">Reclaiming<br><em style="color: #b8860b">Korea's Memory</em></div>
+                        <div style="margin-top: 2.5rem; width: 100px; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px;">
+                            <div style="width: 60%; height: 100%; background: #8b1a1a;"></div>
+                        </div>
+                        <div style="position: absolute; bottom: 1rem; font-family: 'Cormorant Garamond', serif; font-style: italic; color: #b8860b; font-size: 0.7rem;">— Soli Deo Gloria —</div>
+                    </div>
+                </div>
+                <div class="screen-mock-num">SCREEN 01</div>
+                <h3>Splash <em>Screen</em></h3>
+                <p class="screen-mock-desc">앱 진입 화면. 1.5초 자동 전환되며 KARA 브랜드 정체성을 강하게 각인.</p>
+            </div>
+            
+            <div class="screen-mock">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div style="font-size: 0.6rem; color: var(--text-tertiary);">2026.05.16 · 토요일</div>
+                        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin: 0.2rem 0;">안녕하세요, <em style="color: var(--brand-primary)">카일님</em></h4>
+                        <div style="background: white; border: 1px solid var(--line-light); border-radius: 8px; padding: 0.6rem; margin: 0.8rem 0; display: flex; gap: 0.4rem; align-items: center; font-size: 0.7rem;">
+                            <span style="color: var(--brand-primary)">⌕</span>
+                            <span style="color: var(--text-tertiary); font-style: italic;">검색: 광주, 트루먼...</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; padding: 0.6rem; background: white; border-radius: 8px; border: 1px solid var(--line-light);">
+                            <div style="text-align: center;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--brand-primary);">2,847</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.45rem; color: var(--text-tertiary);">DOCS</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--brand-primary);">48K</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.45rem; color: var(--text-tertiary);">PAGES</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--brand-primary);">7</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.45rem; color: var(--text-tertiary);">RG</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 0.8rem; font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-weight: 600;">오늘의 기록</div>
+                        <div style="background: var(--brand-ink); color: white; padding: 0.6rem; border-radius: 8px; margin-top: 0.3rem;">
+                            <div class="mock-stamp">TOP SECRET</div>
+                            <div style="font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-weight: 600;">트루먼-애치슨 통화록</div>
+                            <div style="font-size: 0.6rem; color: rgba(255,255,255,0.7);">1950.6.24 · 720 WORDS</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-mock-num">SCREEN 02</div>
+                <h3>Home <em>Dashboard</em></h3>
+                <p class="screen-mock-desc">개인화 인사말, 통합 검색, 오늘의 기록, 최근 발굴 콘텐츠.</p>
+            </div>
+            
+            <div class="screen-mock">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div style="background: white; border-radius: 6px; padding: 0.5rem; display: flex; align-items: center; gap: 0.4rem; border: 1px solid var(--line-light); margin-bottom: 0.6rem;">
+                            <span style="color: var(--brand-primary)">⌕</span>
+                            <span style="font-size: 0.7rem;">광주</span>
+                        </div>
+                        <div style="display: flex; gap: 0.3rem; margin-bottom: 0.8rem; overflow-x: auto;">
+                            <span style="background: var(--brand-primary); color: white; padding: 0.2rem 0.5rem; font-size: 0.55rem; border-radius: 12px;">전체</span>
+                            <span style="background: white; border: 1px solid var(--line); padding: 0.2rem 0.5rem; font-size: 0.55rem; border-radius: 12px;">TOP SECRET</span>
+                            <span style="background: white; border: 1px solid var(--line); padding: 0.2rem 0.5rem; font-size: 0.55rem; border-radius: 12px;">SECRET</span>
+                        </div>
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: var(--text-tertiary); margin-bottom: 0.4rem;"><strong style="color: var(--brand-primary)">3</strong> documents</div>
+                        <div class="mock-card">
+                            <div style="display: flex; gap: 0.3rem; margin-bottom: 0.2rem;">
+                                <span style="color: #c67500; border: 1px solid #c67500; padding: 1px 4px; font-size: 0.5rem; font-family: 'JetBrains Mono', monospace; border-radius: 2px;">SECRET</span>
+                            </div>
+                            <div style="font-family: 'Cormorant Garamond', serif; font-size: 0.75rem; font-weight: 600;">Kwangju: Troops Fire on Civilians</div>
+                            <div style="font-size: 0.6rem; color: var(--text-secondary);">광주: 계엄군의 시민 발포</div>
+                        </div>
+                        <div class="mock-card">
+                            <div style="display: flex; gap: 0.3rem; margin-bottom: 0.2rem;">
+                                <span style="color: var(--brand-secondary); border: 1px solid var(--brand-secondary); padding: 1px 4px; font-size: 0.5rem; font-family: 'JetBrains Mono', monospace; border-radius: 2px;">CONFIDENTIAL</span>
+                            </div>
+                            <div style="font-family: 'Cormorant Garamond', serif; font-size: 0.75rem; font-weight: 600;">Kwangju Situation Report</div>
+                            <div style="font-size: 0.6rem; color: var(--text-secondary);">광주 상황 평가</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-mock-num">SCREEN 03</div>
+                <h3>Search <em>Results</em></h3>
+                <p class="screen-mock-desc">한↔영 동의어 자동 매핑, 분류·시기·RG별 필터.</p>
+            </div>
+            
+            <div class="screen-mock">
+                <div class="phone-frame">
+                    <div class="phone-screen" style="background: var(--brand-ink); color: white;">
+                        <span class="mock-stamp">TOP SECRET</span>
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: rgba(255,255,255,0.5); margin: 0.3rem 0;">RG59-4501-F2-D3</div>
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; line-height: 1.2;">Memorandum of Telephone Conversation</div>
+                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0.2rem 0 0.8rem;">트루먼-애치슨 통화록</div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 0.3rem; border-radius: 4px; margin-bottom: 0.4rem; font-size: 0.55rem; display: flex; gap: 0.3rem;">
+                            <span style="color: rgba(255,255,255,0.5)">DATE</span>
+                            <span>1950-06-24 · 21:00 EST</span>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 0.3rem; border-radius: 4px; margin-bottom: 0.4rem; font-size: 0.55rem; display: flex; gap: 0.3rem;">
+                            <span style="color: rgba(255,255,255,0.5)">FROM</span>
+                            <span>Dean Acheson</span>
+                        </div>
+                        <div style="background: linear-gradient(135deg, rgba(184,134,11,0.2), rgba(184,134,11,0.05)); border-left: 2px solid #b8860b; padding: 0.4rem; border-radius: 0 4px 4px 0; margin-top: 0.6rem;">
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: #b8860b; letter-spacing: 0.1em; margin-bottom: 0.2rem;">⚡ AI 요약</div>
+                            <div style="font-size: 0.6rem; line-height: 1.5;">한국전쟁 발발 첫날의 역사적 긴급 통화. 720단어 47문장.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-mock-num">SCREEN 04</div>
+                <h3>Document <em>Detail</em></h3>
+                <p class="screen-mock-desc">TOP SECRET 도장 + 메타데이터 + AI 요약 + 3개 탭.</p>
+            </div>
+            
+            <div class="screen-mock">
+                <div class="phone-frame">
+                    <div class="phone-screen" style="background: linear-gradient(180deg, #f5f0e6 0%, #e8ddc8 100%); padding: 30px 18px;">
+                        <div style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: var(--text-tertiary); letter-spacing: 0.2em; margin-bottom: 0.8rem;">MAP · GIS</div>
+                        <svg viewBox="0 0 100 140" style="width: 80%; margin: 0 auto; display: block;">
+                            <path d="M 50 15 Q 58 18 63 25 L 67 34 Q 71 43 70 52 L 74 62 Q 79 70 78 80 L 76 90 Q 73 100 74 110 L 72 122 Q 64 130 56 135 L 50 137 Q 44 134 41 125 L 38 110 Q 36 95 39 80 L 41 65 Q 42 50 40 38 Q 42 28 46 22 Z" fill="white" stroke="#1a1612" stroke-width="0.8"/>
+                            <line x1="35" y1="65" x2="80" y2="65" stroke="#8b1a1a" stroke-width="0.6" stroke-dasharray="2 1" opacity="0.6"/>
+                            <circle cx="48" cy="90" r="6" fill="#b8860b" opacity="0.3"/>
+                            <circle cx="48" cy="90" r="2" fill="#b8860b" stroke="white" stroke-width="0.6"/>
+                            <circle cx="50" cy="70" r="1.5" fill="#8b1a1a"/>
+                            <circle cx="55" cy="50" r="1.5" fill="#8b1a1a"/>
+                        </svg>
+                        <div style="background: white; border-radius: 10px 10px 0 0; padding: 0.5rem; margin: 0.5rem -1rem -1rem; box-shadow: 0 -4px 10px rgba(0,0,0,0.05);">
+                            <div style="width: 30px; height: 3px; background: var(--line); border-radius: 2px; margin: 0 auto 0.4rem;"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700;">Kwangju</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: var(--brand-primary);"><strong>1</strong> doc</div>
+                            </div>
+                            <div style="font-size: 0.55rem; color: var(--text-tertiary); margin-bottom: 0.3rem;">광주광역시</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-mock-num">SCREEN 05</div>
+                <h3>Map · <em>GIS</em></h3>
+                <p class="screen-mock-desc">PostGIS 기반 한반도 인터랙티브 지도. 핀 탭하면 바텀시트에 관련 문서.</p>
+            </div>
+            
+            <div class="screen-mock">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600;">Korean <em style="color: var(--brand-primary)">History</em></h4>
+                        <div style="font-size: 0.55rem; color: var(--text-secondary); margin-bottom: 0.6rem;">1882년부터 1990년까지</div>
+                        <div style="display: flex; gap: 0.3rem; overflow-x: auto; margin-bottom: 0.8rem;">
+                            <span style="background: var(--surface-paper); padding: 0.2rem 0.5rem; font-size: 0.55rem; border-radius: 12px; font-family: 'JetBrains Mono', monospace;">1940s</span>
+                            <span style="background: var(--brand-primary); color: white; padding: 0.2rem 0.5rem; font-size: 0.55rem; border-radius: 12px; font-family: 'JetBrains Mono', monospace;">1950s</span>
+                            <span style="background: var(--surface-paper); padding: 0.2rem 0.5rem; font-size: 0.55rem; border-radius: 12px; font-family: 'JetBrains Mono', monospace;">1960s</span>
+                        </div>
+                        <div style="background: white; border-left: 3px solid var(--brand-primary); border-radius: 6px; padding: 0.5rem; margin-bottom: 0.4rem; display: flex; gap: 0.5rem;">
+                            <div style="text-align: center; flex-shrink: 0; width: 35px;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--brand-primary);">25</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.45rem; color: var(--text-tertiary);">JUN 1950</div>
+                            </div>
+                            <div style="flex: 1; border-left: 1px solid var(--line-light); padding-left: 0.4rem;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-weight: 600;">Korean War</div>
+                                <div style="font-size: 0.55rem; color: var(--text-secondary);">한국전쟁 발발</div>
+                            </div>
+                        </div>
+                        <div style="background: white; border-left: 3px solid var(--brand-primary); border-radius: 6px; padding: 0.5rem; margin-bottom: 0.4rem; display: flex; gap: 0.5rem;">
+                            <div style="text-align: center; flex-shrink: 0; width: 35px;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--brand-primary);">15</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.45rem; color: var(--text-tertiary);">SEP 1950</div>
+                            </div>
+                            <div style="flex: 1; border-left: 1px solid var(--line-light); padding-left: 0.4rem;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-weight: 600;">Inchon Landing</div>
+                                <div style="font-size: 0.55rem; color: var(--text-secondary);">인천상륙작전</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-mock-num">SCREEN 06</div>
+                <h3>Timeline <em>Browser</em></h3>
+                <p class="screen-mock-desc">10년 단위 칩 네비게이션. 사건별 카드에서 관련 문서로 진입.</p>
+            </div>
+            
+            <div class="screen-mock">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div style="text-align: center; padding: 1rem 0 0.5rem;">
+                            <div style="width: 70px; height: 70px; border-radius: 50%; background: #fce8e8; color: var(--brand-primary); margin: 0 auto 0.6rem; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; border: 3px solid white; box-shadow: 0 4px 15px rgba(139,26,26,0.15);">박정</div>
+                            <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700;">Park Chung-hee</div>
+                            <div style="font-size: 0.65rem; color: var(--text-tertiary); margin-bottom: 0.3rem;">박정희</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: var(--brand-primary); letter-spacing: 0.1em;">3RD—9TH PRESIDENT</div>
+                            <div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.65rem; color: var(--text-tertiary); margin-top: 0.2rem;">1917 — 1979</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); padding: 0.5rem; background: var(--surface-paper); border-radius: 6px; margin: 0.6rem 0;">
+                            <div style="text-align: center; border-right: 1px solid var(--line-light);">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700;">156</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.45rem; color: var(--text-tertiary);">AUTHORED</div>
+                            </div>
+                            <div style="text-align: center; border-right: 1px solid var(--line-light);">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700;">134</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.45rem; color: var(--text-tertiary);">RECEIVED</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700;">678</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.45rem; color: var(--text-tertiary);">MENTIONED</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.6rem; line-height: 1.5; color: var(--text-secondary);">박정희는 5·16 군사쿠데타로 집권하여 18년간 통치했다.</div>
+                    </div>
+                </div>
+                <div class="screen-mock-num">SCREEN 07</div>
+                <h3>Person <em>Detail</em></h3>
+                <p class="screen-mock-desc">인물 프로필, 활동 통계, 관련 문서 (관계 라벨 포함).</p>
+            </div>
+            
+            <div class="screen-mock">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.2rem;">Profile</h4>
+                        <div style="font-size: 0.6rem; color: var(--text-secondary); margin-bottom: 0.6rem;">계정 및 설정</div>
+                        <div style="background: linear-gradient(135deg, var(--brand-ink), #2a2218); color: white; border-radius: 10px; padding: 0.8rem; margin-bottom: 0.6rem;">
+                            <div style="width: 35px; height: 35px; border-radius: 50%; background: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem;">카</div>
+                            <div style="font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; font-weight: 600;">카일 (Kyle)</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: rgba(255,255,255,0.5); margin-bottom: 0.4rem;">kyle@archives.go.kr</div>
+                            <div style="display: inline-block; background: var(--brand-accent); color: var(--brand-ink); padding: 1px 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; font-weight: 700; border-radius: 10px;">RESEARCHER</div>
+                        </div>
+                        <div style="background: white; border: 1px solid var(--line-light); border-radius: 8px; overflow: hidden;">
+                            <div style="padding: 0.5rem; border-bottom: 1px solid var(--line-light); display: flex; gap: 0.5rem; align-items: center; font-size: 0.7rem;">
+                                <span>⭐</span>
+                                <span style="flex: 1;">저장한 문서</span>
+                                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--brand-primary);">23</span>
+                            </div>
+                            <div style="padding: 0.5rem; border-bottom: 1px solid var(--line-light); display: flex; gap: 0.5rem; align-items: center; font-size: 0.7rem;">
+                                <span>⌛</span>
+                                <span style="flex: 1;">최근 본 문서</span>
+                                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-tertiary);">47</span>
+                            </div>
+                            <div style="padding: 0.5rem; display: flex; gap: 0.5rem; align-items: center; font-size: 0.7rem;">
+                                <span>📥</span>
+                                <span style="flex: 1;">다운로드</span>
+                                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-tertiary);">12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-mock-num">SCREEN 08</div>
+                <h3>Profile · <em>Settings</em></h3>
+                <p class="screen-mock-desc">RESEARCHER 등급 프로필, 활동·연구·설정 3개 그룹 메뉴.</p>
+            </div>
+        </div>
+        
+        <h2 style="text-align: center; margin-top: 4rem;">Design <em>System</em></h2>
+        <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 1rem auto 2rem;">
+            8개 색상 토큰 · 7단계 타이포 스케일 · 6개 컴포넌트 라이브러리 · React Native 코드
+        </p>
+        
+        <h3>Color Tokens</h3>
+        <div class="color-tokens">
+            <div class="color-tile">
+                <div class="color-swatch" style="background: #8b1a1a;"></div>
+                <div class="color-info">
+                    <div class="color-name">Brand Primary</div>
+                    <div class="color-hex">#8B1A1A</div>
+                </div>
+            </div>
+            <div class="color-tile">
+                <div class="color-swatch" style="background: #1e3a5f;"></div>
+                <div class="color-info">
+                    <div class="color-name">Brand Secondary</div>
+                    <div class="color-hex">#1E3A5F</div>
+                </div>
+            </div>
+            <div class="color-tile">
+                <div class="color-swatch" style="background: #b8860b;"></div>
+                <div class="color-info">
+                    <div class="color-name">Brand Accent</div>
+                    <div class="color-hex">#B8860B</div>
+                </div>
+            </div>
+            <div class="color-tile">
+                <div class="color-swatch" style="background: #1a1612;"></div>
+                <div class="color-info">
+                    <div class="color-name">Brand Ink</div>
+                    <div class="color-hex">#1A1612</div>
+                </div>
+            </div>
+            <div class="color-tile">
+                <div class="color-swatch" style="background: #faf7f2;"></div>
+                <div class="color-info">
+                    <div class="color-name">Surface Base</div>
+                    <div class="color-hex">#FAF7F2</div>
+                </div>
+            </div>
+            <div class="color-tile">
+                <div class="color-swatch" style="background: #f5f0e6;"></div>
+                <div class="color-info">
+                    <div class="color-name">Surface Paper</div>
+                    <div class="color-hex">#F5F0E6</div>
+                </div>
+            </div>
+            <div class="color-tile">
+                <div class="color-swatch" style="background: #2c5f2d;"></div>
+                <div class="color-info">
+                    <div class="color-name">Public</div>
+                    <div class="color-hex">#2C5F2D</div>
+                </div>
+            </div>
+            <div class="color-tile">
+                <div class="color-swatch" style="background: #c67500;"></div>
+                <div class="color-info">
+                    <div class="color-name">Secret</div>
+                    <div class="color-hex">#C67500</div>
+                </div>
+            </div>
+        </div>
+        
+        <h3>React Native 디자인 토큰</h3>
+        <pre>// design-tokens.ts
+export const Colors = {
+  brand: {
+    primary: '#8B1A1A',
+    secondary: '#1E3A5F',
+    accent: '#B8860B',
+    ink: '#1A1612',
+  },
+  surface: {
+    base: '#FAF7F2',
+    elevated: '#FFFFFF',
+    secondary: '#F5F0E6',
+  },
+};
+
+export const Typography = {
+  display: {
+    xl: { fontFamily: 'CormorantGaramond-Medium', fontSize: 48 },
+    lg: { fontFamily: 'CormorantGaramond-SemiBold', fontSize: 36 },
+  },
+  body: {
+    lg: { fontFamily: 'NotoSerifKR-Regular', fontSize: 17 },
+    md: { fontFamily: 'NotoSerifKR-Regular', fontSize: 14 },
+  },
+};
+
+export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 };
+export const Radii   = { sm: 4, md: 8, lg: 12, xl: 16, full: 999 };</pre>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="/archive/" class="btn btn-primary">📂 실제 데모 체험</a>
+            <a href="/api/" class="btn btn-secondary">⚡ API 문서</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">K · A · R · A</div>
+                <p class="footer-tagline">Korean Archives Recovery from America</p>
+            </div>
+            <div class="footer-col"><h4>Project</h4><ul><li><a href="/about/">About</a></li><li><a href="/proposal/">Proposal</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul><li><a href="/papers/">Papers</a></li><li><a href="/api/">API</a></li></ul></div>
+            <div class="footer-col"><h4>Connect</h4><ul><li><a href="https://github.com/kara-project">GitHub</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-sdg">— Soli Deo Gloria —</div>
+            <div>© 2026 KARA Project</div>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

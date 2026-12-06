@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive · KARA Project</title>
+<meta name="description" content="KARA Archive 실시간 데모. 12개 실제 NARA 문서를 검색·탐색하세요.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<style>
+/* Archive-specific styles */
+.archive-header {
+    background: linear-gradient(180deg, var(--brand-ink), #2a2218);
+    color: white;
+    padding: 3rem 0 2rem;
+    border-bottom: 3px solid var(--brand-primary);
+}
+
+.archive-header h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.archive-header h1 em { color: var(--brand-accent); }
+
+.archive-header .label {
+    color: var(--brand-accent);
+    text-align: center;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.archive-header p {
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+}
+
+.archive-search {
+    max-width: 720px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    padding: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.archive-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.75rem 1rem;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.05rem;
+    outline: none;
+    color: var(--text-primary);
+}
+
+.archive-search input::placeholder {
+    color: var(--text-tertiary);
+    font-style: italic;
+}
+
+.archive-search button {
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.archive-search button:hover { background: var(--brand-ink); }
+
+.archive-tabs {
+    background: var(--surface-paper);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 50;
+}
+
+.archive-tabs-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+    display: flex;
+    gap: var(--space-lg);
+    overflow-x: auto;
+}
+
+.archive-tab {
+    padding: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.archive-tab.active {
+    color: var(--brand-primary);
+    border-bottom-color: var(--brand-primary);
+    font-weight: 700;
+}
+
+.archive-tab:hover { color: var(--brand-primary); }
+
+.archive-content { padding: 3rem 0; min-height: 60vh; }
+
+.search-results {
+    display: grid;
+    gap: 1rem;
+}
+
+.search-result-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.search-result-count strong { color: var(--brand-primary); font-size: 1.1rem; }
+
+.doc-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.doc-card:hover {
+    border-color: var(--brand-primary);
+    box-shadow: 0 8px 24px rgba(139, 26, 26, 0.08);
+    transform: translateY(-2px);
+}
+
+.doc-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.classification-badge {
+    padding: 0.25rem 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-radius: 3px;
+    border: 1.5px solid;
+}
+
+.classification-top_secret { color: var(--brand-primary); border-color: var(--brand-primary); }
+.classification-secret { color: #c67500; border-color: #c67500; }
+.classification-confidential { color: var(--brand-secondary); border-color: var(--brand-secondary); }
+
+.doc-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+}
+
+.doc-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.3rem;
+    color: var(--text-primary);
+}
+
+.doc-card h3 em { color: var(--brand-primary); font-style: italic; }
+
+.doc-card-title-ko {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+.doc-card-summary {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.doc-card-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+}
+
+.doc-card-meta strong { color: var(--brand-primary); }
+
+.search-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-tertiary);
+}
+
+.search-empty p { margin-top: 1rem; }
+
+.highlight {
+    background: rgba(184, 134, 11, 0.2);
+    color: var(--brand-ink);
+    padding: 0 2px;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+/* Timeline */
+.timeline-list {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 2px solid var(--line);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 1rem 0 1rem 2rem;
+    margin-bottom: 1rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 1.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--brand-primary);
+}
+
+.timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--brand-primary);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-item h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-item p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Map */
+.map-container {
+    background: var(--surface-paper);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) { .map-container { grid-template-columns: 1fr; } }
+
+.map-svg {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+}
+
+.map-svg .land { fill: white; stroke: var(--brand-ink); stroke-width: 2; }
+.map-svg .marker-ring { fill: var(--brand-primary); opacity: 0.3; }
+.map-svg .marker-dot { fill: var(--brand-primary); stroke: white; stroke-width: 2; cursor: pointer; }
+.map-svg .marker-dot:hover { fill: var(--brand-ink); }
+.map-svg text { font-family: 'Cormorant Garamond', serif; }
+
+.map-sidebar h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.map-location-list { list-style: none; }
+
+.map-location-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line-light);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+}
+
+.map-location-list strong { color: var(--brand-primary); font-family: 'JetBrains Mono', monospace; }
+
+/* Persons grid */
+.persons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.person-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.person-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--surface-paper);
+    color: var(--brand-primary);
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.person-card h4 {
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+}
+
+.person-card-ko {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    margin-bottom: 0.5rem;
+}
+
+.person-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--brand-primary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Modal */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 22, 18, 0.75);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+    background: var(--surface-base);
+    max-width: 720px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid var(--brand-ink);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    padding: 1.5rem 2rem;
+    background: var(--brand-ink);
+    color: white;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--brand-primary);
+}
+
+.modal-header-content { flex: 1; }
+
+.modal-header .modal-stamp {
+    display: inline-block;
+    background: var(--brand-primary);
+    color: white;
+    padding: 0.3rem 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+}
+
+.modal-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.modal-title-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: white;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+}
+
+.modal-title-ko {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.modal-close {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.modal-close:hover { background: rgba(255,255,255,0.2); }
+
+.modal-body { padding: 2rem; }
+
+.modal-info-row {
+    display: flex;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line-light);
+    font-size: 0.9rem;
+}
+
+.modal-info-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    width: 110px;
+    letter-spacing: 0.1em;
+    padding-top: 0.1rem;
+}
+
+.modal-info-value {
+    color: var(--text-primary);
+    flex: 1;
+    font-weight: 500;
+}
+
+.modal-section { margin-top: 1.5rem; }
+
+.modal-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--brand-primary);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.7rem;
+}
+
+.modal-ai-summary {
+    background: var(--surface-paper);
+    border-left: 3px solid var(--brand-accent);
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.dim-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.dim-cell {
+    background: var(--surface-paper);
+    padding: 0.6rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.dim-cell-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+
+.dim-cell-value {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+</style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">K<span>·</span>A<span>·</span>R<span>·</span>A</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/archive/" class="active">Archive</a></li>
+            <li><a href="/papers/">Research</a></li>
+            <li><a href="/api/">API</a></li>
+            <li><a href="/mobile/">Mobile</a></li>
+            <li><a href="/proposal/">Proposal</a></li>
+        </ul>
+        <a href="/en/" class="nav-lang">EN</a>
+        <button class="nav-toggle" aria-label="메뉴 열기">☰</button>
+    </div>
+</nav>
+
+<header class="archive-header">
+    <div class="container">
+        <span class="label">— LIVE DEMO · 12 ACTUAL DOCUMENTS —</span>
+        <h1>KARA <em>Archive</em></h1>
+        <p>12개의 실제 NARA 문서를 직접 검색하고 탐색하세요. 한↔영 동의어 자동 매핑이 적용됩니다.</p>
+        
+        <div class="archive-search">
+            <input type="text" id="searchInput" placeholder='"광주", "한국전쟁", "트루먼" 등으로 검색...' autocomplete="off">
+            <button onclick="performSearch()">🔍 SEARCH</button>
+        </div>
+    </div>
+</header>
+
+<div class="archive-tabs">
+    <div class="archive-tabs-inner">
+        <button class="archive-tab active" onclick="switchTab('search')">🔍 Search</button>
+        <button class="archive-tab" onclick="switchTab('timeline')">📅 Timeline</button>
+        <button class="archive-tab" onclick="switchTab('map')">🗺️ Map</button>
+        <button class="archive-tab" onclick="switchTab('persons')">👤 Persons</button>
+    </div>
+</div>
+
+<main class="archive-content">
+    <div class="container">
+        
+        <!-- Search Tab -->
+        <div id="tab-search" class="tab-panel active">
+            <div class="search-result-count" id="resultCount">
+                <strong>12</strong> documents · 검색어를 입력하거나 카드를 클릭하세요
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+        
+        <!-- Timeline Tab -->
+        <div id="tab-timeline" class="tab-panel">
+            <h2 style="margin-bottom: 2rem;">한국 근현대사 <em>타임라인</em></h2>
+            <div class="timeline-list" id="timelineList"></div>
+        </div>
+        
+        <!-- Map Tab -->
+        <div id="tab-map" class="tab-panel">
+            <h2 style="margin-bottom: 2rem;">한반도 <em>GIS</em> 지도</h2>
+            <div class="map-container">
+                <svg class="map-svg" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid meet">
+                    <!-- Korean Peninsula -->
+                    <path class="land" d="M 125 30 Q 145 38 158 55 L 168 75 Q 178 95 175 115 L 185 135 Q 198 155 195 175 L 190 195 Q 184 215 186 235 L 182 260 Q 165 280 150 295 L 145 310 Q 130 320 115 325 L 100 322 Q 90 313 85 297 L 80 275 Q 76 250 80 225 L 84 200 Q 86 175 82 150 L 78 125 Q 82 100 92 78 L 105 55 Q 115 38 125 30 Z"/>
+                    <!-- Jeju Island -->
+                    <ellipse class="land" cx="115" cy="340" rx="14" ry="6"/>
+                    
+                    <!-- 38th Parallel -->
+                    <line x1="85" y1="165" x2="200" y2="165" stroke="#8b1a1a" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>
+                    <text x="205" y="168" font-size="8" fill="#8b1a1a">38°N</text>
+                    
+                    <!-- Markers -->
+                    <g onclick="filterByLocation('Seoul')" style="cursor:pointer">
+                        <circle class="marker-ring" cx="125" cy="178" r="9"/>
+                        <circle class="marker-dot" cx="125" cy="178" r="4"/>
+                        <text x="132" y="176" font-size="7" font-weight="600">Seoul</text>
+                    </g>
+                    <g onclick="filterByLocation('Pyongyang')" style="cursor:pointer">
+                        <circle class="marker-ring" cx="130" cy="120" r="8"/>
+                        <circle class="marker-dot" cx="130" cy="120" r="3.5"/>
+                        <text x="137" y="118" font-size="7" font-weight="600">Pyongyang</text>
+                    </g>
+                    <g onclick="filterByLocation('Kwangju')" style="cursor:pointer">
+                        <circle cx="118" cy="252" r="18" fill="#b8860b" opacity="0.3"/>
+                        <circle class="marker-dot" cx="118" cy="252" r="5" style="fill:#b8860b"/>
+                        <text x="125" y="250" font-size="8" font-weight="700" fill="#b8860b">Kwangju ⓘ</text>
+                    </g>
+                    <g onclick="filterByLocation('Incheon')" style="cursor:pointer">
+                        <circle class="marker-ring" cx="113" cy="176" r="7"/>
+                        <circle class="marker-dot" cx="113" cy="176" r="3"/>
+                        <text x="82" y="174" font-size="7" font-weight="600">Incheon</text>
+                    </g>
+                    <g onclick="filterByLocation('Pusan')" style="cursor:pointer">
+                        <circle class="marker-ring" cx="153" cy="270" r="7"/>
+                        <circle class="marker-dot" cx="153" cy="270" r="3"/>
+                        <text x="160" y="268" font-size="7" font-weight="600">Pusan</text>
+                    </g>
+                    <g onclick="filterByLocation('Hungnam')" style="cursor:pointer">
+                        <circle class="marker-ring" cx="162" cy="120" r="6"/>
+                        <circle class="marker-dot" cx="162" cy="120" r="2.5"/>
+                        <text x="169" y="118" font-size="7" font-weight="600">Hungnam</text>
+                    </g>
+                    <g onclick="filterByLocation('Kaesong')" style="cursor:pointer">
+                        <circle class="marker-ring" cx="120" cy="160" r="6"/>
+                        <circle class="marker-dot" cx="120" cy="160" r="2.5"/>
+                        <text x="60" y="158" font-size="7" font-weight="600">Kaesong</text>
+                    </g>
+                </svg>
+                
+                <div class="map-sidebar">
+                    <h3>11 Locations</h3>
+                    <ul class="map-location-list">
+                        <li>Seoul · 서울 <strong>4</strong></li>
+                        <li>Kwangju · 광주 <strong>1</strong></li>
+                        <li>Incheon · 인천 <strong>1</strong></li>
+                        <li>Kaesong · 개성 <strong>1</strong></li>
+                        <li>Hungnam · 흥남 <strong>1</strong></li>
+                        <li>Jeju · 제주 <strong>1</strong></li>
+                        <li>Tokyo · 도쿄 <strong>1</strong></li>
+                        <li>Xi'an · 시안 <strong>1</strong></li>
+                        <li>Washington · 워싱턴 <strong>1</strong></li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-tertiary);">
+                        지도의 핀을 클릭하면 해당 지역 문서가 필터됩니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Persons Tab -->
+        <div id="tab-persons" class="tab-panel">
+            <h2 style="margin-bottom: 2rem;">10명의 <em>핵심 인물</em></h2>
+            <div class="persons-grid" id="personsGrid"></div>
+        </div>
+    </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <div class="modal-header-content">
+                <span class="modal-stamp" id="modalStamp">TOP SECRET</span>
+                <div class="modal-id" id="modalId">RG59-4501-F2-D3</div>
+                <div class="modal-title-en" id="modalTitleEn">Title</div>
+                <div class="modal-title-ko" id="modalTitleKo">제목</div>
+            </div>
+            <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">K · A · R · A</div>
+                <p class="footer-tagline">Korean Archives Recovery from America</p>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <ul><li><a href="/about/">About</a></li><li><a href="/proposal/">Proposal</a></li><li><a href="/archive/">Archive</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul><li><a href="/papers/">Papers</a></li><li><a href="/api/">API</a></li><li><a href="/mobile/">Mobile</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul><li><a href="https://github.com/kara-project">GitHub</a></li><li><a href="https://instagram.com/카일의_AI_기록관리">Instagram</a></li></ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-sdg">— Soli Deo Gloria —</div>
+            <div>© 2026 KARA Project</div>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+// === Document Data ===
+const DOCUMENTS = [
+    {
+        id: 'RG59-4501-F2-D3',
+        title_en: 'Memorandum of Telephone Conversation',
+        title_ko: '트루먼-애치슨 통화록 1950.6.24',
+        rg: 'RG 59', box: '4501',
+        date: '1950-06-24', time: '21:00 EST',
+        classification: 'TOP_SECRET',
+        sender: 'Dean Acheson',
+        receiver: 'Harry S. Truman',
+        location: 'Washington D.C.',
+        words: 720, sentences: 47,
+        urgency: 0.95, sentiment: -0.45,
+        period: 'Korean War', tags: ['Korean War', '한국전쟁', '6.25', 'Truman'],
+        keywords: ['truman', 'acheson', '한국전쟁', 'korean war', '6.25', '6·25', '트루먼', '애치슨', 'invasion'],
+        summary: '한국전쟁 발발 첫날 트루먼 대통령과 애치슨 국무장관 간의 역사적 긴급 통화록. 북한의 전면 침공("full-scale invasion") 확인, 소련 배후 추정, 즉각적 대응 필요성이 담김.',
+        declass: '1980-07-01'
+    },
+    {
+        id: 'RG59-3303-F5-D1',
+        title_en: 'Kwangju: Troops Fire on Civilians',
+        title_ko: '광주: 계엄군의 시민 발포',
+        rg: 'RG 59', box: '3303',
+        date: '1980-05-21', time: '15:30 KST',
+        classification: 'SECRET',
+        sender: 'William Gleysteen (AMEMBASSY Seoul)',
+        receiver: 'SECSTATE Washington',
+        location: 'Kwangju',
+        words: 342, sentences: 21,
+        urgency: 0.98, sentiment: -0.78,
+        period: 'Chun Era', tags: ['Kwangju', '광주', '5·18', 'Martial Law'],
+        keywords: ['kwangju', 'gwangju', '광주', '5·18', '5.18', 'martial law', '계엄', 'massacre', '학살', 'gleysteen'],
+        summary: '5·18 광주민주화운동 중 5월 21일 도청 앞 집단 발포 사건을 글라이스틴 대사가 본국에 보고한 긴급 전문. 미국 정부의 즉각 개입 요청.',
+        declass: '2005-12-15'
+    },
+    {
+        id: 'RG554-1460-F8-D2',
+        title_en: 'Operation Chromite - Final Plan',
+        title_ko: '인천상륙작전 최종 계획',
+        rg: 'RG 554', box: '1460',
+        date: '1950-09-12', time: '08:00 JST',
+        classification: 'TOP_SECRET',
+        sender: 'Douglas MacArthur (CINCFE)',
+        receiver: 'Joint Chiefs of Staff',
+        location: 'Incheon',
+        words: 4820,
+        urgency: 0.85,
+        period: 'Korean War', tags: ['Operation Chromite', '인천상륙작전', 'MacArthur'],
+        keywords: ['inchon', 'incheon', '인천', '상륙', 'chromite', 'macarthur', '맥아더', 'amphibious'],
+        summary: '맥아더의 1950년 9월 15일 인천상륙작전 최종 작전계획서. 70,000명 병력, 260척 이상의 함정 동원. 12페이지 + 4장 첨부 지도.',
+        declass: '1975-06-01'
+    },
+    {
+        id: 'RG59-7123-F1-D1',
+        title_en: 'March 1st Demonstration - Initial Report',
+        title_ko: '3·1 운동 최초 보고서',
+        rg: 'RG 59', box: '7123',
+        date: '1919-03-01',
+        classification: 'CONFIDENTIAL',
+        sender: 'Leo Bergholz (US Consulate Seoul)',
+        receiver: 'Secretary Lansing',
+        location: 'Seoul',
+        words: 512,
+        period: 'Japanese Colonial', tags: ['3·1 Movement', '3·1 운동', 'Independence'],
+        keywords: ['3·1', '3.1', '삼일', 'march 1st', 'independence', '독립', '독립선언', 'pagoda'],
+        summary: '미국 총영사의 3·1 운동 최초 보고. 50,000명이 파고다공원에 모여 독립선언서 낭독. 일본 식민통치에 대한 전국적 항거의 시작.',
+        declass: 'Auto-declassified'
+    },
+    {
+        id: 'RG338-5710-F3-D5',
+        title_en: 'Jeju Uprising - Situation Report',
+        title_ko: '제주 4·3 사건 상황 보고',
+        rg: 'RG 338', box: '5710',
+        date: '1948-04-05',
+        classification: 'SECRET',
+        sender: 'Captain Henderson (USAMGIK Jeju)',
+        receiver: 'USAMGIK HQ',
+        location: 'Jeju Island',
+        words: 384,
+        period: 'Liberation', tags: ['Jeju 4·3', '제주 4·3', 'USAMGIK'],
+        keywords: ['jeju', '제주', '4·3', '4.3', 'usamgik', '미군정', 'uprising', '봉기'],
+        summary: '미군정 제주 파견대의 4·3 사건 보고. 350명 무장 봉기자, 12개 경찰서 동시 공격. 향후 약 30,000명 사상자로 이어진 사건의 시작.',
+        declass: '1995-06-01'
+    },
+    {
+        id: 'RG59-1840-F2-D4',
+        title_en: 'May 16 Military Coup - Initial Assessment',
+        title_ko: '5·16 군사쿠데타 초기 평가',
+        rg: 'RG 59', box: '1840',
+        date: '1961-05-16', time: '06:00 KST',
+        classification: 'SECRET',
+        sender: 'AMEMBASSY Seoul',
+        receiver: 'Department of State',
+        location: 'Seoul',
+        words: 412,
+        period: 'Park Era', tags: ['5·16 Coup', '5·16', 'Park Chung-hee'],
+        keywords: ['5·16', '5.16', 'park chung-hee', '박정희', 'coup', '쿠데타', '군사혁명'],
+        summary: '박정희 소장의 군사쿠데타에 대한 대사관 보고. 3,500명 병력 한강 도하. 18년 군사독재의 시작.',
+        declass: '1991-03-15'
+    },
+    {
+        id: 'RG263-2880-F4-D1',
+        title_en: 'October 26 Incident - Park Chung-hee Assassination',
+        title_ko: '10·26 사건 - 박정희 암살',
+        rg: 'RG 263', box: '2880',
+        date: '1979-10-27', time: '02:00 EST',
+        classification: 'TOP_SECRET',
+        sender: 'CIA Korea Station',
+        receiver: 'CIA Headquarters',
+        location: 'Seoul',
+        words: 624,
+        urgency: 0.97,
+        period: 'Park Era', tags: ['10·26', 'Park Chung-hee', 'Kim Jae-kyu', 'KCIA'],
+        keywords: ['10·26', '10.26', 'park assassination', '박정희 암살', 'kim jae-kyu', '김재규', 'kcia'],
+        summary: 'CIA의 박정희 암살 사건 보고. KCIA 부장 김재규의 범행, 6명 사망. 박정희의 18년 군사독재 종결.',
+        declass: '2009-09-15'
+    },
+    {
+        id: 'RG554-6910-F1-D1',
+        title_en: 'Armistice Negotiations Open at Kaesong',
+        title_ko: '개성 휴전회담 개시 보고',
+        rg: 'RG 554', box: '6910',
+        date: '1951-07-10', time: '11:00 KST',
+        classification: 'SECRET',
+        sender: 'Vice Admiral C. Turner Joy',
+        receiver: 'CINCFE',
+        location: 'Kaesong',
+        words: 1248,
+        period: 'Korean War', tags: ['Armistice', '휴전협상', 'Kaesong'],
+        keywords: ['armistice', '휴전', 'kaesong', '개성', 'panmunjom', '판문점', 'negotiations'],
+        summary: '개성에서 시작된 휴전회담 첫날 보고. 5개 의제 논의. 향후 2년에 걸친 협상의 시작.',
+        declass: '1975-12-01'
+    },
+    {
+        id: 'RG84-145-F12-D3',
+        title_en: 'April 19 Revolution - Student Demonstrations',
+        title_ko: '4·19 혁명 - 학생 시위 보고',
+        rg: 'RG 84', box: '145',
+        date: '1960-04-19', time: '18:00 KST',
+        classification: 'CONFIDENTIAL',
+        sender: 'Walter McConaughy (AMEMBASSY Seoul)',
+        receiver: 'Department of State',
+        location: 'Seoul',
+        words: 720, urgency: 0.85,
+        period: 'First Republic', tags: ['4·19 Revolution', '4·19 혁명', 'Syngman Rhee'],
+        keywords: ['4·19', '4.19', 'april 19', 'revolution', '혁명', 'rhee', '이승만', 'student'],
+        summary: '매코너히 대사의 4·19 혁명 보고. 30,000명 시위, 100명 이상 사망. 이승만 정권 붕괴로 이어진 학생 혁명.',
+        declass: '1990-04-19'
+    },
+    {
+        id: 'RG226-78-F5-D2',
+        title_en: 'OSS Eagle Project - Korean Operations',
+        title_ko: 'OSS 이글 프로젝트 - 한국 침투작전',
+        rg: 'RG 226', box: '78',
+        date: '1945-07-22',
+        classification: 'TOP_SECRET',
+        sender: 'Clyde Sargent (OSS)',
+        receiver: 'OSS Director',
+        location: "Xi'an",
+        words: 1632,
+        period: 'Japanese Colonial', tags: ['OSS', 'Eagle Project', 'WWII'],
+        keywords: ['oss', 'eagle', 'wwii', '이글', 'kim goo', '김구', 'liberation army'],
+        summary: 'OSS 이글 프로젝트 진행 보고. 김구의 임시정부와 협력, 50여명 한국인 요원 훈련. 1945년 8월 침투 작전 예정.',
+        declass: '1985-08-15'
+    },
+    {
+        id: 'RG554-1100-F2-D8',
+        title_en: 'X Corps Hungnam Evacuation Complete',
+        title_ko: '흥남철수작전 완료 보고',
+        rg: 'RG 554', box: '1100',
+        date: '1950-12-24', time: '14:36 KST',
+        classification: 'SECRET',
+        sender: 'Edward Almond (X Corps)',
+        receiver: 'CINCFE',
+        location: 'Hungnam',
+        words: 1840,
+        period: 'Korean War', tags: ['Hungnam Evacuation', '흥남철수'],
+        keywords: ['hungnam', '흥남', 'evacuation', '철수', 'x corps', '10군단', 'refugees', '피난민'],
+        summary: '흥남철수작전 최종 보고. 군 105,000명, 피난민 91,000명, 화물 350,000톤 철수. "Christmas Cargo"라는 별칭으로 기록됨.',
+        declass: '1970-12-01'
+    },
+    {
+        id: 'RG319-IRR-K-285-F1',
+        title_en: 'IRR Dossier - Kim Dae-jung Tokyo Abduction',
+        title_ko: 'IRR 문서 - 김대중 도쿄 납치',
+        rg: 'RG 319', box: 'IRR-K-285',
+        date: '1973-08-13',
+        classification: 'SECRET',
+        sender: 'US Army IRR',
+        receiver: 'JCS, State, CIA',
+        location: 'Tokyo',
+        words: 2240,
+        period: 'Park Era', tags: ['Kim Dae-jung', 'KCIA', 'Abduction'],
+        keywords: ['kim dae-jung', '김대중', 'irr', 'abduction', '납치', 'kcia', 'tokyo', '도쿄'],
+        summary: 'KCIA의 김대중 도쿄 납치 사건에 대한 미군 정보국(IRR) 분석 보고. 1998년 김대중이 대통령에 당선되기 25년 전의 결정적 순간.',
+        declass: '1998-08-15'
+    }
+];
+
+// === Persons Data ===
+const PERSONS = [
+    { name_en: 'Harry S. Truman', name_ko: '해리 S. 트루먼', country: 'USA', role: 'President', initial: '해' },
+    { name_en: 'Dean Acheson', name_ko: '딘 애치슨', country: 'USA', role: 'Secretary of State', initial: '딘' },
+    { name_en: 'Douglas MacArthur', name_ko: '더글러스 맥아더', country: 'USA', role: 'CINCFE', initial: '맥' },
+    { name_en: 'William Gleysteen', name_ko: '윌리엄 글라이스틴', country: 'USA', role: 'US Ambassador', initial: '글' },
+    { name_en: 'John J. Muccio', name_ko: '존 무초', country: 'USA', role: 'First US Ambassador', initial: '무' },
+    { name_en: 'Syngman Rhee', name_ko: '이승만', country: 'ROK', role: '1st President of ROK', initial: '이' },
+    { name_en: 'Park Chung-hee', name_ko: '박정희', country: 'ROK', role: '3-9th President', initial: '박' },
+    { name_en: 'Kim Dae-jung', name_ko: '김대중', country: 'ROK', role: '15th President · Nobel', initial: '김' },
+    { name_en: 'Chun Doo-hwan', name_ko: '전두환', country: 'ROK', role: '11-12th President', initial: '전' },
+    { name_en: 'Kim Goo', name_ko: '김구', country: 'ROK', role: 'Provisional Govt Leader', initial: '구' }
+];
+
+// === Timeline Data ===
+const TIMELINE = [
+    { date: '1882-05-22', title: 'US-Korea Treaty of Amity', desc: '조미수호통상조약 체결' },
+    { date: '1919-03-01', title: 'March 1st Movement', desc: '전국적 독립운동 전개' },
+    { date: '1945-08-15', title: 'Liberation Day', desc: '광복' },
+    { date: '1948-04-03', title: 'Jeju Uprising', desc: '제주 4·3 사건' },
+    { date: '1950-06-25', title: 'Korean War Outbreak', desc: '한국전쟁 발발' },
+    { date: '1950-09-15', title: 'Inchon Landing', desc: '인천상륙작전' },
+    { date: '1950-12-24', title: 'Hungnam Evacuation', desc: '흥남 철수 완료' },
+    { date: '1953-07-27', title: 'Armistice Signed', desc: '정전협정 체결' },
+    { date: '1960-04-19', title: 'April 19 Revolution', desc: '4·19 혁명' },
+    { date: '1961-05-16', title: 'May 16 Military Coup', desc: '5·16 군사쿠데타' },
+    { date: '1973-08-08', title: 'Kim Dae-jung Abduction', desc: '김대중 도쿄 납치 사건' },
+    { date: '1979-10-26', title: 'October 26 Incident', desc: '박정희 암살' },
+    { date: '1980-05-18', title: 'Kwangju Uprising', desc: '5·18 광주민주화운동' }
+];
+
+// === Synonym Mapping ===
+const SYNONYMS = {
+    'korean war': ['한국전쟁', '6.25', '6·25'],
+    '한국전쟁': ['korean war', '6.25', '6·25'],
+    'kwangju': ['gwangju', '광주', '5·18', '5.18'],
+    '광주': ['kwangju', 'gwangju', '5·18'],
+    '박정희': ['park chung-hee', 'park'],
+    'park': ['park chung-hee', '박정희'],
+    '김대중': ['kim dae-jung', 'kim'],
+    '인천': ['incheon', 'inchon'],
+    '맥아더': ['macarthur'],
+    'truman': ['트루먼'],
+    '트루먼': ['truman']
+};
+
+// === Search ===
+function performSearch() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    let results = DOCUMENTS;
+    
+    if (query) {
+        // Expand with synonyms
+        let searchTerms = [query];
+        for (const [key, syns] of Object.entries(SYNONYMS)) {
+            if (query.includes(key.toLowerCase())) {
+                searchTerms = searchTerms.concat(syns.map(s => s.toLowerCase()));
+            }
+        }
+        
+        results = DOCUMENTS.filter(doc => {
+            const haystack = [
+                doc.title_en, doc.title_ko, doc.summary,
+                ...(doc.keywords || []), ...(doc.tags || []),
+                doc.sender, doc.receiver, doc.location
+            ].join(' ').toLowerCase();
+            return searchTerms.some(term => haystack.includes(term));
+        });
+    }
+    
+    renderResults(results, query);
+}
+
+function renderResults(results, query) {
+    const countEl = document.getElementById('resultCount');
+    if (query) {
+        countEl.innerHTML = `<strong>${results.length}</strong> documents found for "<em>${query}</em>"`;
+    } else {
+        countEl.innerHTML = `<strong>${results.length}</strong> documents · 검색어를 입력하거나 카드를 클릭하세요`;
+    }
+    
+    const container = document.getElementById('searchResults');
+    if (results.length === 0) {
+        container.innerHTML = '<div class="search-empty">🔍<p>검색 결과가 없습니다.</p></div>';
+        return;
+    }
+    
+    container.innerHTML = results.map(doc => {
+        const classClass = 'classification-' + doc.classification.toLowerCase();
+        let title_en = doc.title_en;
+        let title_ko = doc.title_ko;
+        let summary = doc.summary;
+        if (query) {
+            const re = new RegExp(`(${query})`, 'gi');
+            title_en = title_en.replace(re, '<span class="highlight">$1</span>');
+            title_ko = title_ko.replace(re, '<span class="highlight">$1</span>');
+            summary = summary.replace(re, '<span class="highlight">$1</span>');
+        }
+        return `
+            <article class="doc-card" onclick="openModal('${doc.id}')">
+                <div class="doc-card-header">
+                    <span class="classification-badge ${classClass}">${doc.classification.replace('_', ' ')}</span>
+                    <span class="doc-id">${doc.id}</span>
+                </div>
+                <h3>${title_en}</h3>
+                <div class="doc-card-title-ko">${title_ko}</div>
+                <p class="doc-card-summary">${summary}</p>
+                <div class="doc-card-meta">
+                    <span><strong>${doc.rg}</strong> · Box ${doc.box}</span>
+                    <span>📅 ${doc.date}</span>
+                    <span>📍 ${doc.location}</span>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+// === Tab switching ===
+function switchTab(tab) {
+    document.querySelectorAll('.archive-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// === Map filter ===
+function filterByLocation(loc) {
+    document.querySelectorAll('.archive-tab').forEach((t, i) => {
+        t.classList.toggle('active', i === 0);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-search').classList.add('active');
+    document.getElementById('searchInput').value = loc;
+    performSearch();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// === Modal ===
+function openModal(docId) {
+    const doc = DOCUMENTS.find(d => d.id === docId);
+    if (!doc) return;
+    
+    document.getElementById('modalStamp').textContent = doc.classification.replace('_', ' ');
+    document.getElementById('modalStamp').style.background = 
+        doc.classification === 'TOP_SECRET' ? '#8b1a1a' :
+        doc.classification === 'SECRET' ? '#c67500' : '#1e3a5f';
+    document.getElementById('modalId').textContent = `${doc.id} · ${doc.rg} · BOX ${doc.box}`;
+    document.getElementById('modalTitleEn').textContent = doc.title_en;
+    document.getElementById('modalTitleKo').textContent = doc.title_ko;
+    
+    const body = document.getElementById('modalBody');
+    body.innerHTML = `
+        <div class="modal-info-row">
+            <div class="modal-info-label">DATE</div>
+            <div class="modal-info-value">${doc.date} ${doc.time || ''}</div>
+        </div>
+        <div class="modal-info-row">
+            <div class="modal-info-label">FROM</div>
+            <div class="modal-info-value">${doc.sender}</div>
+        </div>
+        <div class="modal-info-row">
+            <div class="modal-info-label">TO</div>
+            <div class="modal-info-value">${doc.receiver}</div>
+        </div>
+        <div class="modal-info-row">
+            <div class="modal-info-label">LOCATION</div>
+            <div class="modal-info-value">${doc.location}</div>
+        </div>
+        <div class="modal-info-row">
+            <div class="modal-info-label">DECLASSIFIED</div>
+            <div class="modal-info-value">${doc.declass || '—'}</div>
+        </div>
+        
+        <div class="modal-section">
+            <div class="modal-section-title">— AI SUMMARY · 한글 요약</div>
+            <div class="modal-ai-summary">${doc.summary}</div>
+        </div>
+        
+        <div class="modal-section">
+            <div class="modal-section-title">— 15-DIMENSIONAL METADATA · 분석</div>
+            <div class="dim-grid">
+                <div class="dim-cell">
+                    <div class="dim-cell-label">D5: WORD COUNT</div>
+                    <div class="dim-cell-value">${doc.words || '—'}</div>
+                </div>
+                <div class="dim-cell">
+                    <div class="dim-cell-label">D5: SENTENCES</div>
+                    <div class="dim-cell-value">${doc.sentences || '—'}</div>
+                </div>
+                <div class="dim-cell">
+                    <div class="dim-cell-label">D5: URGENCY</div>
+                    <div class="dim-cell-value">${doc.urgency !== undefined ? doc.urgency.toFixed(2) : '—'}</div>
+                </div>
+                <div class="dim-cell">
+                    <div class="dim-cell-label">D5: SENTIMENT</div>
+                    <div class="dim-cell-value">${doc.sentiment !== undefined ? doc.sentiment.toFixed(2) : '—'}</div>
+                </div>
+                <div class="dim-cell">
+                    <div class="dim-cell-label">D7: CLASSIFICATION</div>
+                    <div class="dim-cell-value">${doc.classification.replace('_', ' ')}</div>
+                </div>
+                <div class="dim-cell">
+                    <div class="dim-cell-label">D8: PERIOD</div>
+                    <div class="dim-cell-value">${doc.period}</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-section">
+            <div class="modal-section-title">— TAGS</div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                ${(doc.tags || []).map(t => `<span style="background: var(--surface-paper); padding: 0.3rem 0.7rem; border-radius: 20px; font-size: 0.8rem; color: var(--brand-primary);">${t}</span>`).join('')}
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal(e) {
+    if (e && e.target.classList.contains('modal-backdrop') === false && e.type === 'click') return;
+    document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+// Escape key closes modal
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+});
+
+// Enter key triggers search
+document.getElementById('searchInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') performSearch();
+});
+
+// === Timeline render ===
+function renderTimeline() {
+    const container = document.getElementById('timelineList');
+    container.innerHTML = TIMELINE.map(e => `
+        <div class="timeline-item">
+            <div class="timeline-date">${e.date}</div>
+            <h3>${e.title}</h3>
+            <p>${e.desc}</p>
+        </div>
+    `).join('');
+}
+
+// === Persons render ===
+function renderPersons() {
+    const container = document.getElementById('personsGrid');
+    container.innerHTML = PERSONS.map(p => `
+        <article class="person-card">
+            <div class="person-avatar">${p.initial}</div>
+            <h4>${p.name_en}</h4>
+            <div class="person-card-ko">${p.name_ko}</div>
+            <div class="person-role">${p.role}</div>
+        </article>
+    `).join('');
+}
+
+// === Initialize ===
+performSearch();
+renderTimeline();
+renderPersons();
+</script>
+</body>
+</html>

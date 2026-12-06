@@ -1,5 +1,7 @@
 # KARA Project · v2.1
 
+> 🔗 **쇼케이스 사이트**: https://kara-project.archives.ai.kr/ · 저장소는 **public** 입니다.
+
 **Korean Archives Recovery from America** — 미국 NARA 등 해외에 소장된 한국 관련 기록
 **500만 페이지**를 발굴·디지털화·재카탈로깅해 공개하는 국책 사업형 포트폴리오입니다.
 "NLK가 디지털화한 것을, KARA가 지식화한다" — 국가서지(NLK) 3,254,748쪽과 KARA 신규 200만 쪽을

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 · KARA Project</title>
+<meta name="description" content="페이지를 찾을 수 없습니다.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+<style>
+.notfound-hero {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(180deg, var(--surface-base), var(--surface-paper));
+}
+
+.notfound-code {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(6rem, 18vw, 12rem);
+    font-weight: 700;
+    color: var(--brand-primary);
+    line-height: 0.9;
+    margin-bottom: 1rem;
+    letter-spacing: -0.05em;
+}
+
+.notfound-stamp {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 3px solid var(--brand-primary);
+    color: var(--brand-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    margin-bottom: 2rem;
+    transform: rotate(-3deg);
+}
+
+.notfound-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.notfound-title em { color: var(--brand-primary); font-style: italic; }
+
+.notfound-message {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.notfound-suggestions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    max-width: 720px;
+    width: 100%;
+    margin: 2rem 0;
+}
+
+.notfound-suggestion {
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 8px;
+    padding: 1.5rem 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+}
+
+.notfound-suggestion:hover {
+    border-color: var(--brand-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.notfound-suggestion-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.notfound-suggestion-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.notfound-suggestion-desc {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">K<span>·</span>A<span>·</span>R<span>·</span>A</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/archive/">Archive</a></li>
+            <li><a href="/papers/">Research</a></li>
+            <li><a href="/api/">API</a></li>
+            <li><a href="/mobile/">Mobile</a></li>
+            <li><a href="/proposal/">Proposal</a></li>
+        </ul>
+        <a href="/en/" class="nav-lang">EN</a>
+        <button class="nav-toggle">☰</button>
+    </div>
+</nav>
+
+<main class="notfound-hero">
+    <div class="notfound-stamp">CLASSIFIED · NOT FOUND</div>
+    <div class="notfound-code">404</div>
+    
+    <h1 class="notfound-title">잃어버린 <em>기록</em></h1>
+    <p class="notfound-message">
+        요청하신 문서를 NARA에서 찾을 수 없습니다.<br>
+        URL을 확인하시거나 다음 페이지를 탐색해보세요.
+    </p>
+    
+    <div class="notfound-suggestions">
+        <a href="/" class="notfound-suggestion">
+            <div class="notfound-suggestion-icon">🏛️</div>
+            <div class="notfound-suggestion-title">Home</div>
+            <div class="notfound-suggestion-desc">메인 페이지로</div>
+        </a>
+        <a href="/archive/" class="notfound-suggestion">
+            <div class="notfound-suggestion-icon">📂</div>
+            <div class="notfound-suggestion-title">Archive</div>
+            <div class="notfound-suggestion-desc">데모 체험</div>
+        </a>
+        <a href="/about/" class="notfound-suggestion">
+            <div class="notfound-suggestion-icon">📜</div>
+            <div class="notfound-suggestion-title">About</div>
+            <div class="notfound-suggestion-desc">프로젝트 소개</div>
+        </a>
+        <a href="/papers/" class="notfound-suggestion">
+            <div class="notfound-suggestion-icon">📚</div>
+            <div class="notfound-suggestion-title">Research</div>
+            <div class="notfound-suggestion-desc">학술 자료</div>
+        </a>
+    </div>
+    
+    <p style="margin-top: 2rem; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brand-accent);">
+        — Soli Deo Gloria —
+    </p>
+</main>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,797 @@
+/* ==========================================================================
+   KARA Project · Static Site Stylesheet
+   ========================================================================== */
+
+:root {
+    /* Brand Colors */
+    --brand-primary: #8b1a1a;
+    --brand-secondary: #1e3a5f;
+    --brand-accent: #b8860b;
+    --brand-ink: #1a1612;
+    --brand-success: #2c5f2d;
+    
+    /* Surfaces */
+    --surface-base: #faf7f2;
+    --surface-paper: #f5f0e6;
+    --surface-secondary: #f0ebe1;
+    --surface-elevated: #ffffff;
+    --surface-dark: #1a1612;
+    
+    /* Text */
+    --text-primary: #1a1612;
+    --text-secondary: #4a3f33;
+    --text-tertiary: #8b7d6b;
+    --text-inverse: #faf7f2;
+    
+    /* Borders */
+    --line: #d4c8b0;
+    --line-light: #e8ddc8;
+    
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+    
+    /* Layout */
+    --container-max: 1280px;
+    --container-narrow: 880px;
+    --nav-height: 64px;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
+    background: var(--surface-base);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Paper texture overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1;
+}
+
+main, nav, header, footer, section, article {
+    position: relative;
+    z-index: 2;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+    color: var(--brand-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover { color: var(--brand-ink); }
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); }
+h3 { font-size: clamp(1.375rem, 2.5vw, 1.875rem); }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+
+em { color: var(--brand-primary); font-style: italic; }
+strong { color: var(--brand-ink); font-weight: 700; }
+
+.mono {
+    font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    letter-spacing: 0.02em;
+}
+
+.label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+}
+
+.container-narrow {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+}
+
+section { padding: var(--space-xl) 0; }
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line-light);
+    height: var(--nav-height);
+}
+
+.nav-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--brand-ink);
+    text-decoration: none;
+}
+
+.nav-brand span { color: var(--brand-primary); }
+
+.nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    list-style: none;
+}
+
+.nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.nav-links a:hover { color: var(--brand-primary); }
+
+.nav-links a.active {
+    color: var(--brand-primary);
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--brand-primary);
+}
+
+.nav-lang {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--surface-elevated);
+        padding: var(--space-md);
+        gap: 0;
+        border-bottom: 1px solid var(--line-light);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 0.75rem 0; border-bottom: 1px solid var(--line-light); }
+    .nav-toggle { display: block; }
+}
+
+/* ==========================================================================
+   Hero (Home page)
+   ========================================================================== */
+
+.hero {
+    padding: clamp(4rem, 10vh, 8rem) 0 clamp(3rem, 8vh, 6rem);
+    text-align: center;
+    background: linear-gradient(180deg, var(--surface-base) 0%, var(--surface-paper) 100%);
+    border-bottom: 1px solid var(--line-light);
+}
+
+.hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--brand-primary);
+    margin-bottom: var(--space-md);
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    margin-bottom: var(--space-md);
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto var(--space-lg);
+    line-height: 1.6;
+}
+
+.hero-cta {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-lg);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+}
+
+.btn-primary {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.btn-primary:hover {
+    background: var(--brand-ink);
+    color: white;
+    border-color: var(--brand-ink);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--brand-primary);
+    color: white;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: var(--line);
+}
+
+.btn-ghost:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+/* ==========================================================================
+   Stats Grid
+   ========================================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-xl) auto;
+    max-width: 1000px;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--line);
+}
+
+.stat {
+    text-align: center;
+    padding: var(--space-md);
+}
+
+.stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--brand-ink);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.stat-num sup { font-size: 0.5em; color: var(--brand-primary); }
+
+.stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Section Headers
+   ========================================================================== */
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+.section-header .label { margin-bottom: 0.5rem; }
+
+.section-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+}
+
+.section-header p {
+    margin-top: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================================================
+   Card Grid
+   ========================================================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+}
+
+.card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 8px;
+    padding: var(--space-lg);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: 0 10px 30px rgba(26, 22, 18, 0.08);
+    border-color: var(--brand-primary);
+    transform: translateY(-2px);
+}
+
+.card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--brand-primary);
+    margin-bottom: 0.5rem;
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.card h3 em { color: var(--brand-primary); }
+
+.card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Pillars (6-cell grid)
+   ========================================================================== */
+
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+}
+
+.pillar {
+    background: var(--surface-paper);
+    padding: var(--space-lg);
+    border-radius: 8px;
+    border: 1px solid var(--line-light);
+    border-top: 3px solid var(--brand-primary);
+}
+
+.pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.pillar h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.pillar p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Quote box
+   ========================================================================== */
+
+.quote {
+    background: var(--surface-paper);
+    border-left: 4px solid var(--brand-accent);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    border-radius: 0 4px 4px 0;
+}
+
+.quote-attribution {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    font-style: normal;
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   CTA Section
+   ========================================================================== */
+
+.cta-section {
+    background: var(--brand-ink);
+    color: var(--text-inverse);
+    padding: var(--space-xl) 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(139, 26, 26, 0.2), transparent 60%);
+}
+
+.cta-section h2 {
+    color: white;
+    margin-bottom: var(--space-md);
+}
+
+.cta-section h2 em { color: var(--brand-accent); }
+
+.cta-section p {
+    color: rgba(250, 247, 242, 0.7);
+    max-width: 600px;
+    margin: 0 auto var(--space-lg);
+}
+
+.cta-section .btn-primary {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.cta-section .btn-secondary {
+    background: transparent;
+    color: white;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.cta-section .btn-secondary:hover {
+    background: white;
+    color: var(--brand-ink);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+footer {
+    background: var(--surface-dark);
+    color: var(--text-inverse);
+    padding: var(--space-xl) 0 var(--space-lg);
+    border-top: 2px solid var(--brand-primary);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-md);
+}
+
+.footer-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--brand-accent);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li { margin-bottom: 0.4rem; }
+
+.footer-col a {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover { color: white; }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+}
+
+.footer-sdg {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--brand-accent);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   Tables (for content pages)
+   ========================================================================== */
+
+.table-wrap { overflow-x: auto; margin: var(--space-md) 0; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th {
+    background: var(--surface-paper);
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 2px solid var(--brand-ink);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+}
+
+td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--line-light);
+}
+
+tr:hover td { background: var(--surface-paper); }
+
+/* ==========================================================================
+   Content page styles
+   ========================================================================== */
+
+.content-header {
+    padding: var(--space-xl) 0 var(--space-lg);
+    background: linear-gradient(180deg, var(--surface-paper), var(--surface-base));
+    border-bottom: 1px solid var(--line-light);
+    text-align: center;
+}
+
+.content-header h1 {
+    margin-bottom: var(--space-md);
+}
+
+.content-header .label { margin-bottom: 0.5rem; }
+
+.content-header p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.content-body {
+    padding: var(--space-xl) 0;
+}
+
+.content-body h2 {
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-md);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.content-body h3 {
+    margin-top: var(--space-lg);
+    margin-bottom: 0.75rem;
+}
+
+.content-body p {
+    margin-bottom: var(--space-md);
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.content-body ul, .content-body ol {
+    margin: var(--space-md) 0 var(--space-md) var(--space-lg);
+}
+
+.content-body li {
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   Code blocks
+   ========================================================================== */
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875em;
+    background: var(--surface-paper);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    color: var(--brand-primary);
+}
+
+pre {
+    background: var(--brand-ink);
+    color: #e8ddc8;
+    padding: var(--space-md);
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: var(--space-md) 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+    animation: fadeUp 0.6s ease forwards;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   Print styles
+   ========================================================================== */
+
+@media print {
+    .nav, .cta-section, footer { display: none; }
+    body { color: black; background: white; }
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research · KARA Project</title>
+<meta name="description" content="KARA Project의 학술 자료. 4개 학술지 트랙 논문 초록.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+<style>
+.paper-track {
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-left: 5px solid var(--brand-primary);
+}
+
+.paper-track:nth-child(2) { border-left-color: var(--brand-secondary); }
+.paper-track:nth-child(3) { border-left-color: var(--brand-accent); }
+.paper-track:nth-child(4) { border-left-color: #2c5f2d; }
+
+.paper-track-header { 
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--line);
+}
+
+.paper-version {
+    display: inline-block;
+    background: var(--brand-primary);
+    color: white;
+    padding: 0.25rem 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+}
+
+.paper-journal {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--text-tertiary);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.paper-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: var(--brand-ink);
+}
+
+.paper-abstract {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.paper-keywords {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-light);
+    font-size: 0.85rem;
+}
+
+.paper-keywords strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--brand-primary);
+    text-transform: uppercase;
+}
+
+.paper-meta {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+.paper-meta strong { color: var(--brand-primary); }
+
+.paper-lang-toggle {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.lang-btn {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    background: var(--surface-base);
+    color: var(--text-secondary);
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.lang-btn.active {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.lang-content { display: none; }
+.lang-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">K<span>·</span>A<span>·</span>R<span>·</span>A</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/archive/">Archive</a></li>
+            <li><a href="/papers/" class="active">Research</a></li>
+            <li><a href="/api/">API</a></li>
+            <li><a href="/mobile/">Mobile</a></li>
+            <li><a href="/proposal/">Proposal</a></li>
+        </ul>
+        <a href="/en/" class="nav-lang">EN</a>
+        <button class="nav-toggle">☰</button>
+    </div>
+</nav>
+
+<header class="content-header">
+    <div class="container-narrow">
+        <div class="label">— ACADEMIC RESEARCH —</div>
+        <h1>학술 <em>자료</em></h1>
+        <p>KARA Project를 4개 학술지 트랙으로 정리한 논문 초록 패키지. SSCI/KCI 학술지에 즉시 투고 가능합니다.</p>
+    </div>
+</header>
+
+<main class="content-body">
+    <div class="container-narrow">
+        
+        <h2>4개 학술지 트랙 매핑</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Version</th><th>분야</th><th>영문 학술지</th><th>한국 학술지</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>A</strong></td><td>한국학</td><td><em>Journal of Korean Studies</em> (SSCI)</td><td>한국학논총 (KCI)</td></tr>
+                    <tr><td><strong>B</strong></td><td>기록학</td><td><em>American Archivist</em> (SSCI)</td><td>한국기록관리학회지 (KCI)</td></tr>
+                    <tr><td><strong>C</strong></td><td>디지털인문학</td><td><em>DSH</em> (A&HCI)</td><td>—</td></tr>
+                    <tr><td><strong>D</strong></td><td>정보학</td><td><em>IJDL</em> (SCIE)</td><td>정보관리학회지 (KCI)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Version A -->
+        <div class="paper-track">
+            <div class="paper-track-header">
+                <span class="paper-version">VERSION A · KOREAN STUDIES</span>
+                <div class="paper-journal">Journal of Korean Studies (SSCI) · 한국학논총 (KCI)</div>
+                <h3 class="paper-title">Reclaiming Korea's Memory from American Archives: The KARA Project and a Fifteen-Dimensional Metadata Approach</h3>
+            </div>
+            
+            <div class="paper-lang-toggle">
+                <button class="lang-btn active" onclick="switchLang(this, 'a-en')">ENGLISH (257w)</button>
+                <button class="lang-btn" onclick="switchLang(this, 'a-ko')">한국어 (721자)</button>
+            </div>
+            
+            <div class="lang-content active" id="lang-a-en">
+                <p class="paper-abstract">
+                    The historical primary sources for Korean modern history are extensively scattered across the United States National Archives and Records Administration (NARA), yet systematic discovery and digitization have remained fragmentary. This paper introduces the <strong>KARA Project</strong> (Korean Archives Recovery from America), a six-year national initiative to conduct an exhaustive survey of over 150 Record Groups containing Korean-related materials spanning 1882 to 1990, comprising approximately 20,000 boxes and 5 million pages of diplomatic, military, and intelligence records. We propose a novel <strong>fifteen-dimensional metadata system</strong> integrated through PostgreSQL 16 with PostGIS and large language model (LLM) analysis. Through three pivotal case studies—the Truman-Acheson telephone conversation (24 June 1950), the Kwangju Uprising cables (May 1980), and the Kim Dae-jung IRR dossier (1973)—we demonstrate how multi-dimensional analysis reveals previously inaccessible historical information at the lexical, paragraph, and discourse levels. This study contributes (1) a reproducible framework for transnational archival research; (2) the first comprehensive census of Korean-related NARA holdings; (3) an open digital infrastructure; (4) twelve fully annotated exemplar documents; and (5) policy implications for national archival sovereignty. The KARA Project represents a sovereign act of historical reclamation.
+                </p>
+            </div>
+            
+            <div class="lang-content" id="lang-a-ko">
+                <p class="paper-abstract">
+                    한국 근현대사의 1차 사료는 미국 국립문서기록관리청(NARA)에 광범위하게 산재해 있으나, 체계적 발굴과 디지털화는 단편적으로 이루어져 왔다. 본 연구는 1882년부터 1990년까지 한국 관련 자료를 보유한 150개 이상의 Record Group, 약 20,000개의 박스, 500만 페이지에 달하는 외교·군사·정보 기록을 전수조사하는 6년 국책사업인 <strong>KARA Project</strong>를 학술적으로 소개한다. 본 연구는 PostgreSQL 16 + PostGIS 및 거대언어모델(LLM) 분석과 통합되는 <strong>15차원 메타데이터 시스템</strong>을 제안한다. 트루먼-애치슨 통화록(1950년 6월 24일), 광주 발포 전문(1980년 5월), 김대중 IRR 파일(1973년)의 세 가지 핵심 사례 연구를 통해, 다차원 분석이 어휘·문단·담론 차원에서 기존에 접근 불가능했던 역사 정보를 어떻게 드러내는지 보여준다. 본 연구는 (1) 초국적 기록학 연구를 위한 재현 가능한 프레임워크, (2) 한국 관련 NARA 소장 자료의 최초 종합 조사, (3) 협력 학술 연구를 위한 개방형 디지털 인프라, (4) 완전히 주석된 12개의 표준 문서, (5) 국가 기록 주권에 대한 정책적 함의를 기여한다. KARA Project는 주권적 역사 회복 행위로 자리매김한다.
+                </p>
+            </div>
+            
+            <div class="paper-keywords">
+                <strong>Keywords:</strong> Korean modern history, NARA, digital archives, multi-dimensional metadata, archival science, Korean studies, transnational research, PostGIS, large language models
+            </div>
+            
+            <div class="paper-meta">
+                <span><strong>분량:</strong> EN 257w · KO 721자 ✅</span>
+                <span><strong>대상:</strong> SSCI / KCI</span>
+                <span><strong>구조:</strong> IMRaD</span>
+            </div>
+        </div>
+        
+        <!-- Version B -->
+        <div class="paper-track">
+            <div class="paper-track-header">
+                <span class="paper-version" style="background: var(--brand-secondary);">VERSION B · ARCHIVAL SCIENCE</span>
+                <div class="paper-journal">American Archivist (SSCI) · 한국기록관리학회지 (KCI)</div>
+                <h3 class="paper-title">Beyond Dublin Core: A Fifteen-Dimensional Metadata Architecture for Transnational Archival Description</h3>
+            </div>
+            
+            <div class="paper-lang-toggle">
+                <button class="lang-btn active" onclick="switchLang(this, 'b-en')">ENGLISH (258w)</button>
+                <button class="lang-btn" onclick="switchLang(this, 'b-ko')">한국어 (695자)</button>
+            </div>
+            
+            <div class="lang-content active" id="lang-b-en">
+                <p class="paper-abstract">
+                    Contemporary archival metadata standards, including Dublin Core, EAD, and ISAD(G), prove substantially inadequate for capturing the granularity required by modern computational archival science. Drawing on the KARA Project's comprehensive six-year survey of Korean-related holdings at the U.S. National Archives (NARA), we introduce a <strong>fifteen-dimensional metadata architecture</strong> that systematically encodes physical (12 layers), temporal (20 layers), organizational (25 layers), content (30 layers), linguistic (40 layers), relational, meta, contextual, material, and geographical dimensions. Each dimension is operationalized through PostgreSQL 16 with PostGIS extensions, generating over 200 queryable fields per individual document record. We argue that this expansion does not contradict existing standards but rather provides an interoperable extension layer enabling four critical capabilities: (1) sub-document analysis at the sentence and morpheme level; (2) PostGIS-enabled geographic queries combining archival location with content geography; (3) automated linguistic analysis including readability, sentiment, urgency, and modal verb frequency distributions; and (4) knowledge graph integration linking persons, organizations, events, and documents. Through analysis of twelve canonical documents—including the Truman-Acheson memorandum and Kwangju cables—we empirically demonstrate that fifteen-dimensional encoding reveals patterns invisible to traditional cataloging methodologies. We propose this architecture as a foundational model for next-generation archival metadata systems, particularly well-suited to transnational records where multiple jurisdictions, languages, historical periods, and cultural contexts intersect. The framework is released as open-source PostgreSQL schema with PostGIS extensions.
+                </p>
+            </div>
+            
+            <div class="lang-content" id="lang-b-ko">
+                <p class="paper-abstract">
+                    Dublin Core, EAD, ISAD(G) 등 현행 기록 메타데이터 표준은 현대 전산 기록학이 요구하는 세밀도를 포착하기에 본질적으로 부족하다. 본 연구는 미국 국립문서기록관리청(NARA) 한국 관련 자료에 대한 KARA Project의 6년간 종합 조사를 바탕으로, 물리적(12계층)·시간적(20)·조직적(25)·내용적(30)·언어적(40)·관계적·메타·맥락적·물질적·지리적 차원을 체계적으로 부호화하는 <strong>15차원 메타데이터 아키텍처</strong>를 제안한다. 각 차원은 PostgreSQL 16 + PostGIS 확장으로 운영되며, 개별 문서 레코드당 200개 이상의 질의 가능 필드를 생성한다. 본 확장은 기존 표준과 상충하지 않으며 상호운용 가능한 확장 계층을 제공하여 (1) 문장·형태소 수준의 하위 문서 분석, (2) PostGIS 기반 결합 질의, (3) 자동 언어학적 분석, (4) 지식 그래프 통합을 가능케 한다. 트루먼-애치슨 통화 각서(1950), 광주 긴급 전문(1980), OSS 이글 프로젝트 보고서(1945)를 포함한 12개 표준 문서 분석을 통해, 15차원 부호화가 전통 카탈로그 방법론으로는 보이지 않던 패턴을 경험적으로 드러냄을 보인다. 본 아키텍처는 차세대 기록 메타데이터 시스템의 토대 모델로 제안되며, 특히 다중 관할·언어·시기·문화 맥락이 교차하는 초국적 기록에 적합하다.
+                </p>
+            </div>
+            
+            <div class="paper-keywords">
+                <strong>Keywords:</strong> archival metadata, multi-dimensional cataloging, computational archival science, PostgreSQL, PostGIS, Dublin Core extension, transnational archives, knowledge graphs
+            </div>
+            
+            <div class="paper-meta">
+                <span><strong>분량:</strong> EN 258w · KO 695자 ✅</span>
+                <span><strong>대상:</strong> SSCI / KCI</span>
+            </div>
+        </div>
+        
+        <!-- Version C -->
+        <div class="paper-track">
+            <div class="paper-track-header">
+                <span class="paper-version" style="background: var(--brand-accent);">VERSION C · DIGITAL HUMANITIES</span>
+                <div class="paper-journal">Digital Scholarship in the Humanities (A&HCI)</div>
+                <h3 class="paper-title">Computational Hermeneutics of Cold War Diplomacy: AI-Assisted Multi-Dimensional Analysis of 720 Words That Started the Korean War</h3>
+            </div>
+            
+            <div class="paper-lang-toggle">
+                <button class="lang-btn active" onclick="switchLang(this, 'c-en')">ENGLISH (253w)</button>
+                <button class="lang-btn" onclick="switchLang(this, 'c-ko')">한국어 (729자)</button>
+            </div>
+            
+            <div class="lang-content active" id="lang-c-en">
+                <p class="paper-abstract">
+                    We present a comprehensive methodological framework that fuses computational text analysis with traditional archival hermeneutics, illustrated through detailed micro-level analysis of the Truman-Acheson telephone memorandum of 24 June 1950—a 720-word, 47-sentence document that initiated American military intervention in the Korean War. Using the <strong>KARA Project's fifteen-dimensional metadata system</strong>, we extract and analyze six categories of information: (1) <strong>lexical statistics</strong> revealing lexical density of 0.62 and passive voice rate of 18.0%; (2) <strong>modal verb frequency</strong> where "must" appears six times; (3) <strong>sentiment trajectories</strong> showing a negative shift of −0.45; (4) <strong>speech act classification</strong> categorizing 47 sentences into 23 declaratives, 15 directives, 6 commissives, and 3 expressives; (5) <strong>paragraph-level entity networks</strong> revealing the Acheson→Truman→Muccio→Stalin geopolitical chain; and (6) <strong>material dimensions</strong> documenting cotton-rag paper, Underwood typewriter signatures, and three rubber stamps. We argue that such multi-dimensional encoding transforms historical documents from inert archival artifacts into queryable, comparable, and computationally tractable objects without sacrificing humanistic depth. We demonstrate this through three additional case studies: the Kwangju "deliberate massacre" cable (urgency score 0.98), the Inchon Landing operational plan, and the OSS Eagle Project report. The framework is broadly generalizable beyond Korean history to any historical corpus where rigorous micro-textual analysis must coexist with archival provenance.
+                </p>
+            </div>
+            
+            <div class="lang-content" id="lang-c-ko">
+                <p class="paper-abstract">
+                    본 연구는 전산 텍스트 분석과 전통 기록 해석학을 체계적으로 융합하는 종합 방법론 프레임워크를, 1950년 6월 24일 트루먼-애치슨 통화 각서—한국전쟁에 대한 미국의 군사 개입을 시작한 720단어 47문장 문서—의 상세 미시 수준 분석을 통해 제시한다. <strong>KARA Project의 15차원 메타데이터 시스템</strong>을 사용하여 여섯 가지 정보를 추출·분석한다: (1) <strong>어휘 통계</strong>(어휘 밀도 0.62, 수동태 18.0%), (2) <strong>법조동사 빈도 분석</strong>(must 6회 출현), (3) <strong>감성 궤적</strong>(-0.45 부정적 전이), (4) <strong>화행 분류</strong>(Searle 분류법에 따라 단언 23, 지시 15, 약속 6, 표현 3), (5) <strong>문단별 개체 네트워크</strong>(애치슨→트루먼→무초→스탈린 연쇄), (6) <strong>물질적 차원</strong>(면 천 종이, 언더우드 타자기, 3종 도장). 본 연구는 다차원 부호화가 역사 문서를 인문학적 해석 깊이를 잃지 않으면서도 비활성 기록 유물에서 질의·비교·전산 처리 가능한 객체로 근본적으로 변환시킴을 주장한다. 광주 "의도적 학살" 전문(긴급도 0.98), 인천상륙작전 계획서, OSS 이글 프로젝트 보고서의 세 가지 추가 사례 연구를 통해 이를 입증한다. 본 프레임워크는 한국사를 넘어 미시 텍스트 분석과 기록 출처가 의미 있게 공존해야 하는 모든 역사 코퍼스에 광범위하게 일반화 가능하다.
+                </p>
+            </div>
+            
+            <div class="paper-keywords">
+                <strong>Keywords:</strong> computational hermeneutics, digital humanities, archival text analysis, sentiment analysis, speech act theory, Cold War history, Korean War, multi-dimensional metadata
+            </div>
+            
+            <div class="paper-meta">
+                <span><strong>분량:</strong> EN 253w · KO 729자 ✅</span>
+                <span><strong>대상:</strong> A&HCI</span>
+            </div>
+        </div>
+        
+        <!-- Version D -->
+        <div class="paper-track">
+            <div class="paper-track-header">
+                <span class="paper-version" style="background: #2c5f2d;">VERSION D · INFORMATION SCIENCE</span>
+                <div class="paper-journal">International Journal on Digital Libraries (SCIE)</div>
+                <h3 class="paper-title">Scaling Multi-Dimensional Archival Metadata: A PostgreSQL + PostGIS + LLM Architecture for 5 Million Korean-Related Historical Documents</h3>
+            </div>
+            
+            <div class="paper-lang-toggle">
+                <button class="lang-btn active" onclick="switchLang(this, 'd-en')">ENGLISH (259w)</button>
+                <button class="lang-btn" onclick="switchLang(this, 'd-ko')">한국어 (666자)</button>
+            </div>
+            
+            <div class="lang-content active" id="lang-d-en">
+                <p class="paper-abstract">
+                    We present the comprehensive system architecture and performance evaluation of the KARA Project digital library platform, designed to ingest, index, and serve 5 million historical document records with 15-dimensional metadata across 200+ queryable fields per individual document. Our hybrid storage architecture systematically combines <strong>PostgreSQL 16</strong> for structured metadata (15 normalized tables, 4 materialized views, 12 indexed relationships), <strong>PostGIS 3.4</strong> for sophisticated geographic queries, <strong>Elasticsearch 8</strong> for full-text search with custom Korean morphological analyzers (Mecab-ko), and <strong>vector embeddings</strong> (Weaviate) for semantic similarity. We achieve consistent sub-100ms query latency for compound multi-dimensional queries on a corpus of 5M documents through four key optimizations: (1) GIN indexes on JSONB content fields; (2) trigram indexes for fuzzy Korean text matching; (3) materialized views for frequent aggregation queries; and (4) read-replica scaling for OLAP analytical workloads. We integrate <strong>GPT-5 and Claude</strong> for automated summarization, multilingual translation (English↔Korean↔Japanese↔Chinese), and named entity recognition achieving measured F1 scores of 0.94 for persons, 0.91 for locations, and 0.88 for events. Our knowledge graph systematically derives 12 distinct relationship types between 10,000+ persons, 11 locations, and 12 historical events. The complete system is deployed on a Kubernetes cluster maintaining 99.9% SLA. We contribute (1) an open-source 15-dimensional PostgreSQL schema; (2) benchmark dataset of 12 fully annotated exemplar documents; (3) comprehensive performance evaluation; and (4) practical lessons learned.
+                </p>
+            </div>
+            
+            <div class="lang-content" id="lang-d-ko">
+                <p class="paper-abstract">
+                    본 연구는 문서당 200개 이상의 질의 가능 필드를 갖는 15차원 메타데이터로 500만 건의 역사 문서 레코드를 수집·색인·서비스하도록 설계된 KARA Project 디지털 도서관 플랫폼의 종합적 시스템 아키텍처와 성능 평가를 제시한다. 본 연구의 하이브리드 저장 아키텍처는 구조화 메타데이터를 위한 <strong>PostgreSQL 16</strong>(15개 정규화 테이블, 4개 구체화 뷰), 지리 질의를 위한 <strong>PostGIS 3.4</strong>, 한국어 형태소 분석기 Mecab-ko를 적용한 <strong>Elasticsearch 8</strong>, 의미 유사도 매칭을 위한 <strong>벡터 임베딩</strong>(Weaviate)을 체계적으로 결합한다. 500만 문서 코퍼스에서 (1) JSONB GIN 색인, (2) 한국어 trigram 색인, (3) 구체화 뷰, (4) OLAP 워크로드용 읽기 복제본 확장의 네 가지 핵심 최적화를 통해 일관된 100ms 이하 지연시간을 달성한다. 자동 요약, 다국어 번역, 명명 개체 인식을 위해 <strong>GPT-5와 Claude</strong>를 통합하며, 측정된 F1 점수는 인물 0.94, 장소 0.91, 사건 0.88이다. 지식 그래프는 10,000명 이상의 인물, 11개 장소, 12개 역사적 사건 간 12가지 별개 관계 유형을 도출한다. 시스템은 99.9% SLA로 Kubernetes 클러스터에 배포되었다.
+                </p>
+            </div>
+            
+            <div class="paper-keywords">
+                <strong>Keywords:</strong> digital libraries, PostgreSQL, PostGIS, archival metadata, multilingual NER, knowledge graphs, LLM integration, Korean text processing
+            </div>
+            
+            <div class="paper-meta">
+                <span><strong>분량:</strong> EN 259w · KO 666자 ✅</span>
+                <span><strong>대상:</strong> SCIE / KCI</span>
+            </div>
+        </div>
+        
+        <h2 style="margin-top: 3rem;">학회 발표 응용</h2>
+        
+        <h3>5분 발표 슬라이드 구조</h3>
+        <ol>
+            <li><strong>Title (10초):</strong> KARA Project 소개</li>
+            <li><strong>Problem (40초):</strong> 500만 페이지의 미발굴 1차 사료</li>
+            <li><strong>Methodology (60초):</strong> 15차원 메타데이터 + PostgreSQL + LLM</li>
+            <li><strong>Case Study (90초):</strong> 트루먼-애치슨 통화록 미시 분석</li>
+            <li><strong>Contributions (60초):</strong> 5가지 학술적·실무적 기여</li>
+            <li><strong>Q&A (60초)</strong></li>
+        </ol>
+        
+        <h3>BibTeX 인용 형식</h3>
+        <pre>@article{kara2026,
+  author = {Kyle and [Co-author]},
+  title = {Reclaiming Korea's Memory from American Archives:
+           The KARA Project and a Fifteen-Dimensional Metadata Approach},
+  journal = {The Journal of Korean Studies},
+  year = {2026},
+  volume = {31},
+  number = {2},
+  pages = {1--32}
+}</pre>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="/archive/" class="btn btn-primary">📂 데모에서 12개 사례 보기</a>
+            <a href="https://github.com/kara-project" class="btn btn-secondary">🔗 GitHub Repository</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">K · A · R · A</div>
+                <p class="footer-tagline">Korean Archives Recovery from America</p>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <ul><li><a href="/about/">About</a></li><li><a href="/proposal/">Proposal</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul><li><a href="/papers/">Papers</a></li><li><a href="/api/">API</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul><li><a href="https://github.com/kara-project">GitHub</a></li></ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-sdg">— Soli Deo Gloria —</div>
+            <div>© 2026 KARA Project</div>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+function switchLang(btn, target) {
+    const track = btn.closest('.paper-track');
+    track.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    track.querySelectorAll('.lang-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('lang-' + target).classList.add('active');
+}
+</script>
+</body>
+</html>

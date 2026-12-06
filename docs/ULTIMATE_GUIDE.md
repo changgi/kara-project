@@ -535,7 +535,7 @@ F1 인물 0.94, 장소 0.91, 사건 0.88.
 - **이메일**: kara.project@archives.go.kr
 - **SNS**: @카일의_AI_기록관리
 - **GitHub**: https://github.com/kara-project
-- **웹사이트**: https://kara-project.github.io
+- **웹사이트**: https://kara-project.archives.ai.kr
 
 ---
 
@@ -609,6 +609,6 @@ F1 인물 0.94, 장소 0.91, 사건 0.88.
 **Author**: Kyle (카일)  
 **Institution**: 행정안전부 국가기록원 기록관리교육센터  
 **SNS**: [@카일의_AI_기록관리](https://instagram.com/카일의_AI_기록관리)  
-**Website**: [kara-project.github.io](https://kara-project.github.io)  
+**Website**: [kara-project.archives.ai.kr](https://kara-project.archives.ai.kr)  
 
 © 2026 KARA Project · All Rights Reserved · Soli Deo Gloria
