@@ -44,7 +44,8 @@ kara-project/
 │   └── CLAUDE_CODE_시작가이드.md
 ├── database/                  # PostgreSQL 18.4 + PostGIS 3.6 + pgAdmin 9 + Elasticsearch/Mecab-ko (docker compose)
 ├── api/openapi.yaml           # OpenAPI 3.1 (검색·메타데이터·분류·통계)
-├── site/                      # GitHub Pages용 정적 사이트 (/, /v2.1/, /mobile/, /papers/, /proposal/, /en/)
+├── docs/                      # GitHub Pages 게시본 (main /docs → kara-project.archives.ai.kr)
+├── site/                      # 정적 사이트 작업본 (/, /v2.1/, /mobile/, /papers/, /proposal/, /en/) — docs/와 동일 구성
 ├── assets/                    # PPTX·학회 포스터·인포그래픽·대시보드 HTML·SNS 카드
 └── scripts/                   # 재생성 파이프라인 가이드
 ```
@@ -65,7 +66,8 @@ kara-project/
    `database/README.md`의 설계를 따라 생성하거나 세션 원본을 참조하세요.
 4. **웹사이트 미리보기**
    ```bash
-   cd site && python -m http.server 8000   # http://localhost:8000
+   # 게시본(docs/)과 작업본(site/) 모두 같은 방식으로 미리볼 수 있습니다
+   cd docs && python -m http.server 8000    # http://localhost:8000 (Pages 게시본)
    ```
 5. **PPTX·포스터**: `assets/presentation.pptx`(13장) · `assets/academic_poster.png`(1800×2800, 90×140cm 인쇄 가능)
 
@@ -86,7 +88,7 @@ kara-project/
 
 - **`CLAUDE.md` + `docs/PROJECT_CONTEXT.md`**: 대형 기록관리 프로젝트를 AI와 이어서 진행할 때의 인수인계 문서 서식으로 그대로 쓸 수 있습니다.
 - **`api/openapi.yaml`**: 15차원 메타데이터 기반 검색 API 계약서 — 실제 구현 시 골격으로 사용.
-- **`site/`**: 정적 GitHub Pages 사이트(국/영문·모바일·논문·제안서) — 사업 소개 페이지 템플릿.
+- **`docs/`·`site/`**: 정적 사이트(국/영문·모바일·논문·제안서) — `docs/`가 GitHub Pages 게시본이고 `site/`는 같은 구성의 작업본입니다. 사업 소개 페이지 템플릿으로 쓸 수 있습니다.
 - **`database/docker-compose.yml`**: PostgreSQL+PostGIS+pgAdmin+Elasticsearch(Mecab-ko)+Weaviate 구성 — 한국어 기록 검색 스택 참고.
 
 ## 보안

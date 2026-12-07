@@ -2,6 +2,7 @@ node_modules/
 __pycache__/
 *.pdf
 !site/proposal/*.pdf
+!docs/proposal/*.pdf
 slide-*.jpg
 .DS_Store
 Thumbs.db
