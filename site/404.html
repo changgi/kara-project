@@ -89,6 +89,13 @@
     box-shadow: 0 6px 20px rgba(0,0,0,0.06);
 }
 
+.notfound-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0.5rem 0 0;
+}
+
 .notfound-suggestion-icon {
     font-size: 1.5rem;
     margin-bottom: 0.5rem;
@@ -98,7 +105,7 @@
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.1rem;
     font-weight: 600;
-    margin-bottom: 0.2rem;
+    margin: 0 0 0.2rem;
 }
 
 .notfound-suggestion-desc {
@@ -135,33 +142,72 @@
         URL을 확인하시거나 다음 페이지를 탐색해보세요.
     </p>
     
+    <h2 class="notfound-subtitle">다음 페이지로 <em>이동</em></h2>
     <div class="notfound-suggestions">
         <a href="/" class="notfound-suggestion">
             <div class="notfound-suggestion-icon">🏛️</div>
-            <div class="notfound-suggestion-title">Home</div>
+            <h3 class="notfound-suggestion-title">Home</h3>
             <div class="notfound-suggestion-desc">메인 페이지로</div>
         </a>
         <a href="/archive/" class="notfound-suggestion">
             <div class="notfound-suggestion-icon">📂</div>
-            <div class="notfound-suggestion-title">Archive</div>
+            <h3 class="notfound-suggestion-title">Archive</h3>
             <div class="notfound-suggestion-desc">데모 체험</div>
         </a>
         <a href="/about/" class="notfound-suggestion">
             <div class="notfound-suggestion-icon">📜</div>
-            <div class="notfound-suggestion-title">About</div>
+            <h3 class="notfound-suggestion-title">About</h3>
             <div class="notfound-suggestion-desc">프로젝트 소개</div>
         </a>
         <a href="/papers/" class="notfound-suggestion">
             <div class="notfound-suggestion-icon">📚</div>
-            <div class="notfound-suggestion-title">Research</div>
+            <h3 class="notfound-suggestion-title">Research</h3>
             <div class="notfound-suggestion-desc">학술 자료</div>
         </a>
     </div>
     
-    <p style="margin-top: 2rem; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brand-accent);">
+    <p style="margin-top: 2rem; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brand-accent-ink);">
         — Soli Deo Gloria —
     </p>
 </main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">K · A · R · A</div>
+                <p class="footer-tagline">Korean Archives Recovery from America</p>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <ul>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/proposal/">Proposal</a></li>
+                    <li><a href="/archive/">Archive</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="/papers/">Papers</a></li>
+                    <li><a href="/api/">API</a></li>
+                    <li><a href="/mobile/">Mobile</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="https://github.com/changgi/kara-project">GitHub</a></li>
+                    <li><a href="https://www.instagram.com/changgi2021/">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-sdg">— Soli Deo Gloria —</div>
+            <div>© 2026 KARA Project</div>
+        </div>
+    </div>
+</footer>
 
 <script src="/assets/js/main.js"></script>
 </body>
