@@ -26,9 +26,10 @@ services:
       - "5432:5432"
     volumes:
       - kara-db-data:/var/lib/postgresql/data
-      - ./01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
-      - ./02_seed_data.sql:/docker-entrypoint-initdb.d/02_seed_data.sql:ro
-      - ./03_queries.sql:/docker-entrypoint-initdb.d/03_queries.sql:ro
+      # 초기 스키마/시드는 이 스냅샷에 포함되어 있지 않습니다.
+      # 직접 준비한 SQL 은 README 의 「스키마 적용」처럼 psql 로 넣거나,
+      # 아래 주석을 풀고 ./init/ 에 파일을 두세요.
+      # - ./init:/docker-entrypoint-initdb.d:ro
     command:
       - "postgres"
       # PostgreSQL 18 optimized settings
@@ -75,7 +76,8 @@ services:
       - "5050:80"
     volumes:
       - kara-pgadmin-data:/var/lib/pgadmin
-      - ./pgadmin_servers.json:/pgadmin4/servers.json:ro
+      # 서버 사전 등록 파일은 포함되어 있지 않습니다(pgAdmin UI 에서 직접 추가).
+      # - ./pgadmin_servers.json:/pgadmin4/servers.json:ro
     depends_on:
       kara-db:
         condition: service_healthy
@@ -158,8 +160,11 @@ networks:
 # 1. 전체 시스템 실행
 #    docker compose up -d
 #
-# 2. 로그 확인 (시드 데이터 로딩 완료 확인)
+# 2. 로그 확인 (DB 기동 완료 확인)
 #    docker compose logs -f kara-db
+#
+# 2-1. 스키마 적용 (포함되지 않은 SQL 을 직접 준비한 경우)
+#    docker compose exec -T kara-db psql -U kara_admin -d kara < 01_schema.sql
 #
 # 3. PostgreSQL 18.4 직접 연결
 #    docker compose exec kara-db psql -U kara_admin -d kara

@@ -48,6 +48,17 @@ SELECT PostGIS_Version();
 -- 결과: 3.6 USE_GEOS=1 USE_PROJ=1 USE_STATS=1
 ```
 
+## 📂 스키마 적용
+
+이 스냅샷에는 `01_schema.sql`·`02_seed_data.sql`·`03_queries.sql` 이 **포함되어 있지 않습니다**.
+`docker compose up` 은 빈 `kara` DB 만 만듭니다. 스키마를 쓰려면 직접 준비한 SQL 을 넣으세요.
+
+```bash
+docker compose exec -T kara-db psql -U kara_admin -d kara < 01_schema.sql
+docker compose exec -T kara-db psql -U kara_admin -d kara < 02_seed_data.sql
+# 또는 여러 파일을 자동 적용하려면 ./init/ 에 넣고 compose 의 init 마운트 주석을 해제
+```
+
 ## 🌐 접속 포인트
 
 | 서비스 | URL | 자격증명 |
