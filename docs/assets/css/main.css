@@ -319,7 +319,7 @@ section { padding: var(--space-xl) 0; }
     letter-spacing: 0.1em;
     text-transform: uppercase;
     border-radius: 4px;
-    transition: all 0.2s;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
     cursor: pointer;
     border: 1.5px solid transparent;
 }
@@ -437,7 +437,7 @@ section { padding: var(--space-xl) 0; }
     border: 1px solid var(--line-light);
     border-radius: 8px;
     padding: var(--space-lg);
-    transition: all 0.3s;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
     position: relative;
     overflow: hidden;
 }
@@ -818,7 +818,22 @@ p, li, dd, td, blockquote, figcaption { font-size: max(1rem, 1em); }
    Print styles
    ========================================================================== */
 
+/* ==========================================================================
+   Keyboard focus & touch (UI Craft E5·E7)
+   ========================================================================== */
+
+:focus-visible {
+    outline: 3px solid var(--brand-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+a, button, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+}
+
 @media print {
+
     .nav, .cta-section, footer { display: none; }
     body { color: black; background: white; }
 }
