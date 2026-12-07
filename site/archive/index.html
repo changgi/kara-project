@@ -177,7 +177,7 @@
 }
 
 .classification-top_secret { color: var(--brand-primary); border-color: var(--brand-primary); }
-.classification-secret { color: #c67500; border-color: #c67500; }
+.classification-secret { color: #8a5000; border-color: #8a5000; }
 .classification-confidential { color: var(--brand-secondary); border-color: var(--brand-secondary); }
 
 .doc-id {
@@ -203,7 +203,7 @@
 
 .doc-card-summary {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.6;
     margin-bottom: 0.75rem;
 }
@@ -533,6 +533,9 @@
 
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
+
+.tab-heading { font-size: 2rem; margin: 0 0 1rem; }
+.tab-heading em { color: var(--brand-primary); font-style: normal; }
 </style>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
@@ -582,6 +585,7 @@
         
         <!-- Search Tab -->
         <div id="tab-search" class="tab-panel active">
+            <h2 class="tab-heading">문서 <em>목록</em></h2>
             <div class="search-result-count" id="resultCount">
                 <strong>12</strong> documents · 검색어를 입력하거나 카드를 클릭하세요
             </div>
@@ -707,7 +711,7 @@
             </div>
             <div class="footer-col">
                 <h4>Connect</h4>
-                <ul><li><a href="https://github.com/kara-project">GitHub</a></li><li><a href="https://instagram.com/카일의_AI_기록관리">Instagram</a></li></ul>
+                <ul><li><a href="https://github.com/changgi/kara-project">GitHub</a></li><li><a href="https://www.instagram.com/changgi2021/">Instagram</a></li></ul>
             </div>
         </div>
         <div class="footer-bottom">

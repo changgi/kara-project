@@ -6,7 +6,8 @@
     /* Brand Colors */
     --brand-primary: #8b1a1a;
     --brand-secondary: #1e3a5f;
-    --brand-accent: #b8860b;
+    --brand-accent: #b8860b;   /* 어두운 배경 위 장식용 (대비 5.5:1) */
+    --brand-accent-ink: #8a6508; /* 밝은 배경 위 텍스트·흰 글자 배경용 (대비 5.0:1) */
     --brand-ink: #1a1612;
     --brand-success: #2c5f2d;
     
@@ -20,7 +21,7 @@
     /* Text */
     --text-primary: #1a1612;
     --text-secondary: #4a3f33;
-    --text-tertiary: #8b7d6b;
+    --text-tertiary: #6d6152;  /* f5f0e6 위 5.3:1 — WCAG AA (기존 #8b7d6b 는 3.5:1) */
     --text-inverse: #faf7f2;
     
     /* Borders */
@@ -107,7 +108,7 @@ h4 { font-size: 1.25rem; }
 h5 { font-size: 1.125rem; }
 
 em { color: var(--brand-primary); font-style: italic; }
-strong { color: var(--brand-ink); font-weight: 700; }
+strong { font-weight: 700; }  /* 색은 상속 — 어두운 배경에서도 본문색을 따라갑니다 */
 
 .mono {
     font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
@@ -173,6 +174,9 @@ section { padding: var(--space-xl) 0; }
     letter-spacing: 0.15em;
     color: var(--brand-ink);
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .nav-brand span { color: var(--brand-primary); }
@@ -218,6 +222,11 @@ section { padding: var(--space-xl) 0; }
     border-radius: 4px;
     color: var(--text-secondary);
     letter-spacing: 0.1em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 .nav-toggle {
@@ -228,6 +237,10 @@ section { padding: var(--space-xl) 0; }
     padding: 0.5rem;
     font-size: 1.25rem;
     color: var(--text-primary);
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
 }
 
 @media (max-width: 768px) {
@@ -245,7 +258,7 @@ section { padding: var(--space-xl) 0; }
     }
     .nav-links.open { display: flex; }
     .nav-links a { padding: 0.75rem 0; border-bottom: 1px solid var(--line-light); }
-    .nav-toggle { display: block; }
+    .nav-toggle { display: inline-flex; }
 }
 
 /* ==========================================================================
@@ -452,7 +465,7 @@ section { padding: var(--space-xl) 0; }
 
 .card p {
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.6;
 }
 
@@ -490,7 +503,7 @@ section { padding: var(--space-xl) 0; }
 
 .pillar p {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.6;
 }
 
@@ -546,7 +559,7 @@ section { padding: var(--space-xl) 0; }
     margin-bottom: var(--space-md);
 }
 
-.cta-section h2 em { color: var(--brand-accent); }
+.cta-section h2 em { color: var(--brand-accent-ink); }
 
 .cta-section p {
     color: rgba(250, 247, 242, 0.7);
@@ -638,7 +651,7 @@ footer {
     text-align: center;
     padding-top: var(--space-lg);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.66);
     font-size: 0.85rem;
 }
 
@@ -659,7 +672,7 @@ footer {
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.95rem;
+    font-size: 1rem;
 }
 
 th {
@@ -782,10 +795,24 @@ pre code {
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
+    /* 스크롤 등장 효과가 꺼져도 내용은 즉시 보이게 */
+    .fade-up { opacity: 1 !important; transform: none !important; }
 }
+
+/* ==========================================================================
+   Readability & overflow floors (UI Craft ③·①·⑥)
+   ========================================================================== */
+
+/* 한국어 본문 16px 하한 — 이미 더 큰 요소는 그대로 둡니다(max). */
+p, li, dd, td, blockquote, figcaption { font-size: max(1rem, 1em); }
+
+/* API 문서의 긴 경로·코드가 390px 에서 카드를 밀어내지 않도록 */
+.endpoint-card { min-width: 0; }
+.endpoint-path { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
 
 /* ==========================================================================
    Print styles
