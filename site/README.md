@@ -3,15 +3,15 @@
 > **Korean Archives Recovery from America**
 > 미국 NARA 한국 관련 1차 사료 500만 페이지를 6년에 걸쳐 발굴·디지털화·공개하는 국책 사업
 
-[![Deploy](https://github.com/kara-project/kara-project.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/kara-project/kara-project.github.io/actions)
+[![Deploy](https://github.com/kara-project/kara-project.archives.ai.kr/actions/workflows/deploy.yml/badge.svg)](https://github.com/kara-project/kara-project.archives.ai.kr/actions)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY%204.0-blue)](LICENSE)
-[![Soli Deo Gloria](https://img.shields.io/badge/-Soli%20Deo%20Gloria-b8860b?style=flat)](https://kara-project.github.io/)
+[![Soli Deo Gloria](https://img.shields.io/badge/-Soli%20Deo%20Gloria-b8860b?style=flat)](https://kara-project.archives.ai.kr/)
 
 ---
 
 ## 🌐 Live Site
 
-**URL:** https://kara-project.github.io/
+**URL:** https://kara-project.archives.ai.kr/
 
 이 저장소는 KARA Project의 공식 웹사이트 소스코드입니다. GitHub Pages를 통해 자동 배포됩니다.
 
@@ -46,8 +46,8 @@ kara-site/
 
 ### 옵션 1: Python 내장 서버
 ```bash
-git clone https://github.com/kara-project/kara-project.github.io.git
-cd kara-project.github.io
+git clone https://github.com/kara-project/kara-project.archives.ai.kr.git
+cd kara-project.archives.ai.kr
 python3 -m http.server 8000
 # → http://localhost:8000
 ```
@@ -86,7 +86,7 @@ git push origin main
 2. `kara.archives.go.kr` 입력
 3. DNS에 CNAME 레코드 추가:
    ```
-   kara.archives.go.kr → kara-project.github.io
+   kara.archives.go.kr → kara-project.archives.ai.kr
    ```
 
 ## 🎨 디자인 시스템
@@ -219,7 +219,7 @@ npx broken-link-checker http://localhost:8000
 - **소속:** 행정안전부 국가기록원 기록관리교육센터
 - **이메일:** kara.project@archives.go.kr
 - **SNS:** [@카일의_AI_기록관리](https://instagram.com/카일의_AI_기록관리)
-- **이슈:** [GitHub Issues](https://github.com/kara-project/kara-project.github.io/issues)
+- **이슈:** [GitHub Issues](https://github.com/kara-project/kara-project.archives.ai.kr/issues)
 
 ## 📜 라이선스 명시
 
@@ -241,6 +241,6 @@ copies of the Software...
 >
 > KARA Project는 단순한 기록 발굴 사업이 아닙니다. 이것은 한국이 자신의 역사를 스스로 재구성하는 **주권적 행위**입니다.
 
-[**🌐 사이트 방문 →**](https://kara-project.github.io/)
+[**🌐 사이트 방문 →**](https://kara-project.archives.ai.kr/)
 
 — Kyle (카일) · 2026

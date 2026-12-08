@@ -3,4 +3,4 @@ Allow: /
 Disallow: /.github/
 Disallow: /node_modules/
 
-Sitemap: https://kara-project.github.io/sitemap.xml
+Sitemap: https://kara-project.archives.ai.kr/sitemap.xml
