@@ -23,6 +23,12 @@
 <link rel="alternate" hreflang="en" href="https://kara-project.archives.ai.kr/en/">
 <link rel="alternate" hreflang="x-default" href="https://kara-project.archives.ai.kr/">
 
+<script id="lang-boot">/* 첫 방문자가 영어 환경이면 영문 랜딩으로 보낸다. 한 번 고른 언어는 기억하고, ?lang=ko 로 들어오면 그대로 국문. */
+(function(){try{var q=location.search,s='',K='kara-lang';
+if(/[?&]lang=ko\b/.test(q)){s='ko';sessionStorage.setItem(K,'ko')}else if(/[?&]lang=en\b/.test(q)){s='en';sessionStorage.setItem(K,'en')}else{s=sessionStorage.getItem(K)||''}
+if(!s){var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(nl.indexOf('en')===0&&tz!=='Asia/Seoul'){s='en'}}
+if(s==='en'){location.replace('/en/'+location.hash)}}catch(e){}})();</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
@@ -62,7 +68,7 @@ html,body{overflow-x:clip}
             <li><a href="/mobile/">Mobile</a></li>
             <li><a href="/proposal/">Proposal</a></li>
         </ul>
-        <a href="/en/" class="nav-lang" hreflang="en" lang="en">EN</a>
+        <a href="/en/?lang=en" class="nav-lang" hreflang="en" lang="en" onclick="try{sessionStorage.setItem('kara-lang','en')}catch(e){}">EN</a>
         <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
     </div>
 </nav>
