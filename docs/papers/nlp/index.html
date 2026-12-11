@@ -5,27 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#8b1a1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한국어 형태소 분석 · KARA Project">
+<meta property="og:description" content="Mecab-ko 기반 한국어 형태소 분석은 Research 페이지의 디지털 라이브러리 아키텍처 초록에 포함되어 있습니다.">
+<meta property="og:site_name" content="KARA Project">
+<meta property="og:url" content="https://kara-project.archives.ai.kr/papers/nlp/">
+<meta property="og:image" content="https://kara-project.archives.ai.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kara-project.archives.ai.kr/og.png">
 <title>한국어 형태소 분석 · KARA Project — Research로 이동</title>
 <link rel="canonical" href="https://kara-project.archives.ai.kr/papers/">
-<meta http-equiv="refresh" content="2; url=/papers/">
-<style>
-  html,body{margin:0;height:100%;background:#111214;color:#f5efe4;
-    font-family:'Noto Sans KR',system-ui,-apple-system,'Malgun Gothic',sans-serif}
-  main{min-height:100%;display:flex;flex-direction:column;justify-content:center;
-    align-items:center;text-align:center;padding:32px 24px;gap:12px}
-  .k{font-size:12px;letter-spacing:.22em;color:#c8a45a;font-weight:700}
-  h1{font-size:clamp(22px,5vw,32px);margin:0;font-weight:800;line-height:1.35}
-  p{margin:0;color:#a9a3b8;font-size:15px;line-height:1.7}
-  a{color:#e8c98a}
-</style>
+<meta http-equiv="refresh" content="3; url=/papers/">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="../../apple-touch-icon.png">
+<style>
+html,body{overflow-x:clip}
+.redirect-body{min-height:46vh;display:flex;flex-direction:column;justify-content:center}
+</style>
 </head>
 <body>
-<main>
-  <div class="k">KARA PROJECT · RESEARCH</div>
-  <h1>한국어 형태소 분석 파이프라인</h1>
-  <p>학술 자료는 <b>Research</b> 페이지에서 볼 수 있습니다. 잠시 뒤 이동합니다.</p>
-  <p><a href="/papers/">Research로 바로 가기 →</a></p>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">K<span>·</span>A<span>·</span>R<span>·</span>A</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/archive/">Archive</a></li>
+            <li><a href="/papers/" class="active">Research</a></li>
+            <li><a href="/api/">API</a></li>
+            <li><a href="/mobile/">Mobile</a></li>
+            <li><a href="/proposal/">Proposal</a></li>
+        </ul>
+        <a href="/en/" class="nav-lang" hreflang="en" lang="en" onclick="try{sessionStorage.setItem('kara-lang','en')}catch(e){}">EN</a>
+        <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+</nav>
+
+<header class="content-header redirect-body">
+    <div class="container-narrow">
+        <div class="label">— RESEARCH —</div>
+        <h1>한국어 <em>형태소 분석</em> 파이프라인</h1>
+        <p>이 자료는 Research 페이지로 옮겼습니다. 잠시 뒤 자동으로 이동하며, 아래 링크로 바로 갈 수도 있습니다.</p>
+        <div style="margin-top:2rem">
+            <a href="/papers/" class="btn btn-primary">Research로 바로 가기</a>
+        </div>
+    </div>
+</header>
+
+<main class="content-body">
+    <div class="container-narrow">
+        <h2>어디로 옮겼나</h2>
+        <p>Mecab-ko 기반 한국어 형태소 분석과 복합 다차원 질의 설계는 Research 페이지의 「디지털 라이브러리 아키텍처」 초록에 함께 실려 있습니다.</p>
+
+        <h3>바로 가는 길</h3>
+        <p><a href="/papers/">Research — 4개 학술지 트랙</a> · <a href="/api/">API 명세(OpenAPI 3.1)</a> · <a href="/about/">사업 개요</a></p>
+    </div>
 </main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">K · A · R · A</div>
+                <p class="footer-tagline">
+                    Korean Archives Recovery from America<br>
+                    미국 NARA 등 해외 소장 한국 기록을 발굴·디지털화·재카탈로깅하는 6년 사업 설계.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <ul>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/proposal/">Proposal</a></li>
+                    <li><a href="/archive/">Archive</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="/papers/">Research</a></li>
+                    <li><a href="/api/">API</a></li>
+                    <li><a href="/mobile/">Mobile</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="https://github.com/changgi/kara-project">GitHub</a></li>
+                    <li><a href="https://changgi.archives.ai.kr/hub/">전시장 218점</a></li>
+                    <li><a href="https://changgi.archives.ai.kr/architecture.html">구조도 3장</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-sdg">— Soli Deo Gloria —</div>
+            <div>© 2026 KARA Project</div>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
 </body>
 </html>
