@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#8b1a1a">
 <title>API · KARA Project</title>
 <meta name="description" content="KARA Project API 문서. OpenAPI 3.0, 40+ endpoints.">
+<meta property="og:site_name" content="KARA Project">
+<meta property="og:url" content="https://kara-project.archives.ai.kr/api/">
+<meta property="og:image" content="https://kara-project.archives.ai.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kara-project.archives.ai.kr/og.png">
+<link rel="canonical" href="https://kara-project.archives.ai.kr/api/">
 
 <link rel="stylesheet" href="../fonts/fonts.css">
 
@@ -80,6 +88,7 @@
     margin-bottom: 0.3rem;
 }
 </style>
+<link rel="stylesheet" href="/fonts/fonts.css">
 </head>
 <body>
 
@@ -161,7 +170,7 @@ const data = await response.json();</pre>
         
         <h2>주요 엔드포인트 (40+ 중 핵심)</h2>
         
-        <h3>📄 Documents</h3>
+        <h3>Documents</h3>
         <div class="endpoint-card">
             <span class="method get">GET</span>
             <span class="endpoint-path">/documents</span>
@@ -178,35 +187,35 @@ const data = await response.json();</pre>
             <span class="endpoint-desc">15차원 분석 결과 (어휘·감성·긴급도 등)</span>
         </div>
         
-        <h3>🔍 Search</h3>
+        <h3>Search</h3>
         <div class="endpoint-card">
             <span class="method get">GET</span>
             <span class="endpoint-path">/search?q={query}</span>
             <span class="endpoint-desc">통합 전문 검색 (한↔영 동의어 자동 매핑)</span>
         </div>
         
-        <h3>👤 Persons</h3>
+        <h3>Persons</h3>
         <div class="endpoint-card">
             <span class="method get">GET</span>
             <span class="endpoint-path">/persons/{id}/network</span>
             <span class="endpoint-desc">인물 관계 네트워크 (지식 그래프, depth 1-3)</span>
         </div>
         
-        <h3>🗺️ Locations (PostGIS)</h3>
+        <h3>Locations (PostGIS)</h3>
         <div class="endpoint-card">
             <span class="method get">GET</span>
             <span class="endpoint-path">/locations/nearby?lat=37.5&lng=126.9&radius=50000</span>
             <span class="endpoint-desc">지리 근접 검색 (PostGIS R-tree 색인)</span>
         </div>
         
-        <h3>📅 Events</h3>
+        <h3>Events</h3>
         <div class="endpoint-card">
             <span class="method get">GET</span>
             <span class="endpoint-path">/events/timeline</span>
             <span class="endpoint-desc">타임라인 데이터 (1880-1990)</span>
         </div>
         
-        <h3>🤖 AI Services</h3>
+        <h3>AI Services</h3>
         <div class="endpoint-card">
             <span class="method post">POST</span>
             <span class="endpoint-path">/ai/summarize</span>
@@ -226,8 +235,8 @@ const data = await response.json();</pre>
         <h2>OpenAPI 사양 다운로드</h2>
         <p>완전한 OpenAPI 3.0 사양서를 다운로드하여 Swagger UI 등에서 시각화하거나 SDK를 자동 생성할 수 있습니다.</p>
         <div style="margin: 1.5rem 0;">
-            <a href="/api/kara_openapi.yaml" class="btn btn-primary" download>⬇ Download YAML (28KB)</a>
-            <a href="https://editor.swagger.io" class="btn btn-secondary" target="_blank">🔗 Open in Swagger Editor</a>
+            <a href="/api/kara_openapi.yaml" class="btn btn-primary" download>Download YAML (28KB)</a>
+            <a href="https://editor.swagger.io" class="btn btn-secondary" target="_blank">Open in Swagger Editor</a>
         </div>
         
         <h2>응답 형식</h2>
@@ -263,8 +272,8 @@ const data = await response.json();</pre>
         </div>
         
         <div style="text-align: center; margin-top: 3rem;">
-            <a href="/archive/" class="btn btn-primary">📂 데모에서 시도</a>
-            <a href="https://github.com/changgi/kara-project" class="btn btn-secondary">🔗 GitHub</a>
+            <a href="/archive/" class="btn btn-primary">데모에서 시도</a>
+            <a href="https://github.com/changgi/kara-project" class="btn btn-secondary">GitHub</a>
         </div>
     </div>
 </main>
@@ -278,7 +287,10 @@ const data = await response.json();</pre>
             </div>
             <div class="footer-col"><h4>Project</h4><ul><li><a href="/about/">About</a></li><li><a href="/proposal/">Proposal</a></li></ul></div>
             <div class="footer-col"><h4>Resources</h4><ul><li><a href="/papers/">Papers</a></li><li><a href="/api/">API</a></li></ul></div>
-            <div class="footer-col"><h4>Connect</h4><ul><li><a href="https://github.com/changgi/kara-project">GitHub</a></li></ul></div>
+            <div class="footer-col"><h4>Connect</h4><ul><li><a href="https://github.com/changgi/kara-project">GitHub</a></li>
+                    <li><a href="https://changgi.archives.ai.kr/hub/">전시장 218점</a></li>
+                    <li><a href="https://changgi.archives.ai.kr/architecture.html">구조도 3장</a></li>
+                    </ul></div>
         </div>
         <div class="footer-bottom">
             <div class="footer-sdg">— Soli Deo Gloria —</div>

@@ -1,345 +1,309 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<script id="lang-boot">/* KO/EN — 접속 환경(시간대+브라우저 언어) 자동 판별, 첫 페인트 전에 확정한다. 영어면 번역이 끝날 때까지 본문을 감춰 국문 깜빡임을 남기지 않는다. */
-(function(){try{var K=['pickle-lang'],m=location.search.match(/[?&]lang=(en|ko)\b/),q=m?m[1]:'',s='';try{for(var i=0;i<K.length;i++){var v=(localStorage.getItem(K[i])||'').toLowerCase();if(v==='en'||v==='ko'){s=v;break}}}catch(e){}var L=q||s||(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(tz==='Asia/Seoul'||nl.indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();var r=document.documentElement;r.setAttribute('lang',L);r.setAttribute('data-lang',L);if(!q&&L==='en'){try{var u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}}if(L==='en'){r.setAttribute('data-en-pending','');var st=document.createElement('style');st.id='lang-gate';st.textContent='html[data-en-pending]{background:#08090c}html[data-en-pending] body{visibility:hidden}';(document.head||r).appendChild(st);var done=false;function rel(){if(done)return;done=true;r.removeAttribute('data-en-pending')}function probe(){if(done)return;r.removeAttribute('data-en-pending');var ok=false;try{var b=document.body,a=b?(b.innerText||'').match(/[A-Za-z\uac00-\ud7af]/g)||[]:[];if(a.length){var k=0;for(var i=0;i<a.length;i++){if(/[\uac00-\ud7af]/.test(a[i]))k++}ok=(k/a.length)<0.05}}catch(e){}if(ok){done=true}else{r.setAttribute('data-en-pending','')}}function start(){if(done)return;var T=[0,80,180,320,520,800,1200];for(var i=0;i<T.length;i++)setTimeout(probe,T[i]);setTimeout(rel,1600)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0)});else setTimeout(start,0)}}catch(e){try{document.documentElement.removeAttribute('data-en-pending')}catch(e2){}}})();</script>
-
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8b1a1a">
 <title>KARA Project v2.1 — 미국 NARA 한국 기록 500만 페이지 발굴·디지털 아카이브</title>
-<meta name="description" content="미국 NARA 등 해외 소장 한국 관련 기록 500만 페이지를 발굴·디지털화·재카탈로깅하는 6년 국책 사업형 포트폴리오. OpenAPI 3.1, PostgreSQL 18.4 스키마, 기획·발표·학술 문서 패키지 포함.">
-<meta name="author" content="송창기">
-<meta property="og:type" content="website">
-<meta property="og:title" content="KARA Project v2.1 — 미국 NARA 한국 기록 500만 페이지 발굴·디지털 아카이브">
-<meta property="og:description" content="미국 NARA 등 해외 소장 한국 관련 기록 500만 페이지를 발굴·디지털화·재카탈로깅하는 6년 국책 사업형 포트폴리오. OpenAPI 3.1, PostgreSQL 18.4 스키마, 기획·발표·학술 문서 패키지 포함.">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#08090c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23f0b45c%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27monospace%27 font-size=%2730%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%230a0b0f%27%3EK%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
-<style>
-html,body{touch-action:manipulation}
-
-
-*,*::before,*::after{box-sizing:border-box}
-:root{
-  --bg:#08090c; --bg2:#0b0d12; --fg:#eef1f6; --fg2:#dfe5ee; --muted:#9aa3b2; --muted2:#8b95a8;
-  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.17);
-  --card:rgba(255,255,255,.042); --card2:rgba(255,255,255,.07);
-  --accent:#8b7bff; --accent2:#55d6c2;
-  --mono:ui-monospace,"SFMono-Regular",Menlo,"JetBrains Mono","Cascadia Mono",monospace;
-  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
-  --r:20px; --r-sm:12px; --shadow:0 26px 70px -34px rgba(0,0,0,.95);
-}
-html{scroll-behavior:smooth;color-scheme:dark}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;
-  line-height:1.72;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
-  background:
-    radial-gradient(58vw 52vh at 12% -8%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 62%),
-    radial-gradient(46vw 46vh at 88% 2%, color-mix(in srgb, var(--accent2) 15%, transparent), transparent 60%),
-    radial-gradient(70vw 58vh at 50% 106%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 66%),
-    linear-gradient(180deg,#08090c 0%,#0a0c11 58%,#08090c 100%)}
-body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55;
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.3'/></svg>"),
-    linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
-  background-size:140px 140px,72px 72px,72px 72px;
-  mask-image:radial-gradient(circle at 50% 0%,#000 34%,transparent 80%)}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:8px}
-.skip{position:absolute;left:16px;top:-76px;z-index:99;display:inline-flex;align-items:center;min-height:44px;
-  padding:0 18px;border-radius:10px;background:var(--accent2);color:#08110f;font-weight:700;font-size:14px}
-.skip:focus{top:12px}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 28px}
-main section{scroll-margin-top:86px}
-/* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(140%);
-  background:rgba(8,9,12,.72);border-bottom:1px solid var(--line)}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
-  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 55%,transparent),transparent)}
-.top .in{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:14px}
-.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:15px;letter-spacing:-.02em}
-.brand .mk{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);
-  font-size:12.5px;font-weight:800;color:#0b0c10;background:linear-gradient(135deg,var(--accent),var(--accent2));
-  box-shadow:0 8px 20px -10px var(--accent)}
-.brand small{display:block;color:var(--muted);font-weight:500;font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.13em;text-transform:uppercase;line-height:1.6}
-.nav{display:flex;align-items:center;gap:2px;font-size:14px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;color:var(--muted);
-  transition:color .18s ease,background-color .18s ease}
-.nav a:hover{color:var(--fg);background:var(--card2)}
-.nav a.gh{color:var(--fg);border:1px solid var(--line2);background:var(--card);font-weight:650;margin-left:6px}
-.nav a.gh:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line2))}
-@media(max-width:820px){.nav a:not(.gh){display:none}}
-/* ---------- hero ---------- */
-.hero{padding:96px 0 6px;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;
-  text-transform:uppercase;color:#b7c0ce;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
-h1{font-size:clamp(34px,5.2vw,70px);line-height:1.08;letter-spacing:-.045em;margin:24px 0 0;font-weight:800;text-wrap:balance}
-h1 .grad{background:linear-gradient(100deg,var(--accent) 4%,var(--accent2) 94%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-h1 em{font-style:normal;color:var(--muted);font-weight:700}
-.lede{font-size:clamp(17px,1.5vw,19.5px);color:#ccd4e0;max-width:60ch;margin:20px 0 0;line-height:1.72}
-.lede b,.lede strong{color:var(--fg);font-weight:700}
-.lede code{font-family:var(--mono);font-size:.9em;color:#e2e8f2;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;
-  border-radius:12px;font-weight:650;font-size:15px;letter-spacing:-.01em;border:1px solid var(--line2);background:var(--card);
-  transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
-.btn:hover{transform:translateY(-2px);background:var(--card2);border-color:color-mix(in srgb,var(--accent) 45%,var(--line2))}
-.btn:active{transform:translateY(0)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent2) 60%,var(--accent)));
-  color:#0a0b0f;border:none;box-shadow:0 16px 40px -18px var(--accent)}
-.btn.primary:hover{box-shadow:0 20px 46px -16px var(--accent)}
-.btn .ar{font-family:var(--mono);font-size:12px;opacity:.82}
-/* ---------- stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:1px;margin:52px 0 0;
-  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line);box-shadow:var(--shadow)}
-.stat{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));padding:22px 22px 20px}
-.stat b{display:block;font-family:var(--mono);font-size:clamp(22px,2.3vw,29px);letter-spacing:-.03em;font-weight:700;
-  font-variant-numeric:tabular-nums;background:linear-gradient(160deg,#fff,#a9b5c8);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{display:block;margin-top:4px;font-size:13px;color:var(--muted);letter-spacing:.01em}
-/* ---------- sections ---------- */
-section{padding:76px 0 0}
-.shead{display:flex;align-items:baseline;gap:12px 16px;flex-wrap:wrap;margin-bottom:30px}
-.snum{font-family:var(--mono);font-size:11px;color:color-mix(in srgb,var(--accent2) 92%,#fff);letter-spacing:.16em;
-  padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 26%,transparent);
-  background:color-mix(in srgb,var(--accent2) 8%,transparent)}
-h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.035em;margin:0;font-weight:750;line-height:1.24}
-.shead p{margin:0;color:var(--muted);font-size:14.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 22px;
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
-  transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s ease,box-shadow .2s ease}
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%);
-  opacity:0;transition:opacity .25s ease}
-.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 36%,var(--line));box-shadow:0 22px 48px -34px #000}
-.card:hover::after{opacity:1}
-.card .ic{font-size:19px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-  background:rgba(255,255,255,.055);border:1px solid var(--line2);margin-bottom:16px}
-.card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.02em;font-weight:700;line-height:1.42}
-.card p{flex:1 0 auto;margin:0 0 14px;color:#b8c1cf;font-size:16px;line-height:1.72}
-.card .tag{display:inline-flex;align-items:center;align-self:flex-start;gap:7px;min-height:44px;margin-top:auto;padding:0 15px 0 13px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:color-mix(in srgb,var(--accent2) 86%,#fff);
-  border:1px solid color-mix(in srgb,var(--accent2) 30%,transparent);
-  background:color-mix(in srgb,var(--accent2) 7%,transparent);border-radius:999px;
-  transition:border-color .2s ease,background-color .2s ease}
-.card .tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.9}
-.card:hover .tag{border-color:color-mix(in srgb,var(--accent2) 50%,transparent)}
-/* ---------- split / code / table ---------- */
-.split{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
-@media(max-width:900px){.split{grid-template-columns:1fr}}
-.panel{border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.028);overflow:hidden;
-  box-shadow:0 24px 60px -48px #000}
-.panel .ph{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-bottom:1px solid var(--line);
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.panel .ph b{color:var(--fg);font-weight:600;letter-spacing:.04em}
-.dots{display:flex;gap:5px;margin-right:6px}
-.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16)}
-pre{margin:0;padding:20px 18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.78;color:#c9d2df}
-pre .c{color:#98a3b6}
-pre .k{color:color-mix(in srgb,var(--accent) 78%,#fff)}
-pre .s{color:var(--accent2)}
-table{width:100%;border-collapse:collapse;font-size:16px}
-th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
-tbody tr:last-child td{border-bottom:none}
-td:first-child{font-size:14.5px;font-weight:650;color:color-mix(in srgb,var(--accent2) 84%,#fff);
-  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-td{overflow-wrap:anywhere}
-td b{font-weight:650}
-tbody tr:hover{background:rgba(255,255,255,.03)}
-/* ---------- gallery ---------- */
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.gal a{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2);
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s ease,box-shadow .22s ease}
-.gal a:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 26px 60px -40px #000}
-.gal img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-/* ---------- note ---------- */
-.note{margin:72px 0 0;border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;
-  background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.014));
-  display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
-.note .shield{font-size:20px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--accent2) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent2) 28%,transparent)}
-.note h3{margin:0 0 6px;font-size:16px;letter-spacing:-.02em}
-.note p{margin:0;color:#b8c1cf;font-size:16px;line-height:1.72}
-.note code{font-family:var(--mono);font-size:13.5px;color:color-mix(in srgb,var(--accent2) 88%,#fff);
-  background:rgba(255,255,255,.06);padding:2px 7px;border-radius:6px}
-@media(max-width:620px){.note{grid-template-columns:1fr;padding:22px}}
-/* ---------- footer (3 columns) ---------- */
-footer{margin:96px 0 0;border-top:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(255,255,255,.028),transparent 62%);padding:54px 0 34px}
-.fcols{display:grid;grid-template-columns:1.25fr .85fr 1fr;gap:34px 40px;align-items:start}
-.fb{display:inline-flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:15px;letter-spacing:-.02em}
-.fb .mk{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);
-  font-size:12.5px;font-weight:800;color:#0b0c10;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-.fb small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--muted);font-weight:500;line-height:1.6}
-.fdesc{margin:14px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:36ch}
-.fmeta{margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--muted2);letter-spacing:.02em;line-height:1.9}
-.fcol h4{margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);font-weight:600}
-.fcol h4+h4{margin-top:22px}
-.flinks{list-style:none;margin:0;padding:0}
-.flinks a{display:inline-flex;align-items:center;min-height:44px;color:#c2cad7;font-size:15px;transition:color .18s ease}
-.flinks a:hover{color:var(--fg)}
-.fsmall{margin:0;color:#a8b2c1;font-size:15px;line-height:1.72}
-.fsmall code{font-family:var(--mono);font-size:13px;color:#c9d3e0;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:6px}
-.fbot{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
-  gap:8px 24px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.fbot>span{display:inline-flex;align-items:center;min-height:44px}
-.fbot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;color:var(--muted);transition:color .18s ease}
-.fbot a:hover{color:var(--fg)}
-.fbot-links{display:flex;gap:2px}
-@media(max-width:820px){.fcols{grid-template-columns:1fr 1fr}.fcol:last-child{grid-column:1/-1}}
-@media(max-width:620px){.fcols{grid-template-columns:1fr;gap:26px}.fdesc{max-width:none}.wrap{padding:0 20px}
-  .eyebrow{font-size:10.5px;letter-spacing:.07em;border-radius:13px;line-height:1.55;padding:8px 13px}
-  .stat{padding:18px 18px 16px}}
-/* ---------- motion ---------- */
-.reveal{transition:opacity .28s cubic-bezier(.2,.7,.2,1),transform .28s cubic-bezier(.2,.7,.2,1)}
-@starting-style{.reveal{opacity:0;transform:translateY(12px)}}
-.d1{transition-delay:.03s}.d2{transition-delay:.06s}.d3{transition-delay:.09s}.d4{transition-delay:.12s}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-
-:root{--accent:#f0b45c;--accent2:#e8734a}
-</style>
-
-<!-- P0 공유·검색 보강 (2026-12-08): OG 이미지·canonical -->
+<meta name="description" content="미국 NARA 등 해외 소장 한국 관련 기록 500만 페이지를 발굴·디지털화·재카탈로깅하는 6년 사업 설계. OpenAPI 3.1, PostgreSQL 18.4, 15차원 메타데이터, 기획·발표·학술 문서 패키지.">
+<meta property="og:site_name" content="KARA Project">
+<meta property="og:url" content="https://kara-project.archives.ai.kr/">
 <meta property="og:image" content="https://kara-project.archives.ai.kr/og.png">
-<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KARA Project v2.1 — 미국 NARA 한국 기록 500만 페이지 발굴·디지털 아카이브">
-<meta property="og:url" content="https://kara-project.archives.ai.kr/">
-<meta property="og:site_name" content="송창기 · ARCHIVE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kara-project.archives.ai.kr/og.png">
 <link rel="canonical" href="https://kara-project.archives.ai.kr/">
-<script src="i18n.js" defer></script>
+<meta name="author" content="송창기">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KARA Project — 미국에 잠든 한국 기록 500만 페이지">
+<meta property="og:description" content="해외 소장 한국 관련 1차 사료를 발굴·디지털화·재카탈로깅하는 6년 국책 사업 설계. 15차원 메타데이터, OpenAPI 3.1, PostgreSQL 18.4.">
+<meta property="og:locale" content="ko_KR">
+<link rel="alternate" hreflang="ko" href="https://kara-project.archives.ai.kr/">
+<link rel="alternate" hreflang="en" href="https://kara-project.archives.ai.kr/en/">
+<link rel="alternate" hreflang="x-default" href="https://kara-project.archives.ai.kr/">
+
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="/apple-touch-icon.png">
+<style>
+/* 페이지 전용 — 종이 편집 톤 보강. 색·서체 토큰은 main.css를 그대로 쓴다. */
+html,body{overflow-x:clip}
+.hero-note{margin-top:1.25rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-tertiary)}
+.xref{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;justify-content:center;margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;color:var(--text-tertiary)}
+.xref a{display:inline-flex;align-items:center;min-height:44px;color:var(--text-secondary);border-bottom:1px solid var(--line)}
+.xref a:hover{color:var(--brand-primary);border-bottom-color:var(--brand-primary)}
+.lede{max-width:760px;margin:0 auto;color:var(--text-secondary);font-size:1.02rem;line-height:1.85}
+.section-tight{padding-top:2rem}
+.term{border:1px solid var(--line);background:var(--surface-paper);padding:1.25rem 1.5rem;margin:1.5rem 0 0;overflow-x:auto;
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;line-height:2;color:var(--text-secondary)}
+.term b{color:var(--brand-primary);font-weight:600}
+.term .c{color:var(--text-tertiary)}
+.note-line{display:flex;gap:1.25rem;align-items:baseline;border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1.25rem}
+.note-line .k{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brand-primary);white-space:nowrap}
+.note-line p{margin:0;font-size:.95rem;color:var(--text-secondary);line-height:1.75}
+.fineprint{margin-top:1.25rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.5)}
+@media (max-width:640px){ .term{font-size:.74rem;padding:1rem} .note-line{flex-direction:column;gap:.4rem}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:.25rem .5rem} .stat{padding:.6rem .4rem}
+  .stat-num{font-size:1.9rem} .stat-label{font-size:.58rem;letter-spacing:.14em} }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="top"><div class="wrap in">
-  <a class="brand" href="https://changgi.archives.ai.kr"><span class="mk">K</span><span>송창기<small>Archive</small></span></a>
-  <nav class="nav" aria-label="주요 섹션">
-    <a href="#features">기능</a><a href="#stack">구조</a><a href="#start">실행</a>
-    <a class="gh" href="https://github.com/changgi/kara-project">GitHub ↗</a>
-  </nav>
-</div></header>
-<main id="main" class="wrap">
-  <section class="hero">
-    <span class="eyebrow reveal"><i></i>Claude 웹세션 아카이브 · 정책 포트폴리오 · 2026-12-06</span>
-    <h1 class="reveal d1">미국에 잠든 한국 기록을,<br><span class="grad">500만 페이지 지식</span>으로.</h1>
-    <p class="lede reveal d2">KARA(Korean Archives Recovery from America)는 미국 국립문서기록관리청(NARA) 등 해외 문서고에 남아 있는 한국 관련 1차 사료를 발굴해 디지털화하고, 15차원 메타데이터로 재카탈로깅해 공개하는 사업 설계입니다. 국가서지 3,254,748쪽에 신규 200만 쪽을 더해 500만 페이지 규모를 상정합니다.</p>
-    <div class="actions reveal d3"><a class="btn primary" href="./home.html">웹사이트 보기<span class="ar">↗</span></a><a class="btn " href="https://github.com/changgi/kara-project#readme">README · 문서<span class="ar">↗</span></a></div>
-    <div class="stats reveal d4"><div class="stat"><b>5,000,000+</b><span>상정 페이지 규모</span></div><div class="stat"><b>15차원</b><span>메타데이터 스키마</span></div><div class="stat"><b>6년</b><span>사업 로드맵</span></div><div class="stat"><b>3.1</b><span>OpenAPI 명세</span></div></div>
-  </section>
 
-  <section id="features">
-    <div class="shead"><span class="snum">01 / FEATURES</span><h2>기획만이 아니라, 제안 패키지 전체</h2><p>문서·스키마·API·발표물이 한 저장소에</p></div>
-    <div class="grid">      <article class="card"><div class="ic">🗺️</div><h3>사업 총괄 가이드</h3><p>ULTIMATE GUIDE·MASTER DOCUMENT·PROJECT_CONTEXT로 인수인계까지 한 번에 이어지는 문서 체계.</p><span class="tag">docs/</span></article>
-      <article class="card"><div class="ic">🧬</div><h3>15차원 메타데이터</h3><p>출처·소장처·생산자·연대·언어·권리까지 15개 축으로 재카탈로깅하는 설계.</p><span class="tag">database/</span></article>
-      <article class="card"><div class="ic">🔌</div><h3>OpenAPI 3.1</h3><p>검색·메타데이터·분류·통계 API를 명세로 고정해 구현과 무관하게 계약을 유지.</p><span class="tag">api/</span></article>
-      <article class="card"><div class="ic">🗄️</div><h3>PostgreSQL 18.4 + PostGIS</h3><p>공간 질의·전문 검색(Elasticsearch/Mecab-ko)까지 docker compose 한 줄로.</p><span class="tag">docker compose up -d</span></article>
-      <article class="card"><div class="ic">🎤</div><h3>발표·학술 패키지</h3><p>5분 발표 스크립트, 학술논문 초록, 다큐멘터리 시놉시스, 정부제안서 보완자료.</p><span class="tag">assets/</span></article>
-      <article class="card"><div class="ic">🖼️</div><h3>웹사이트·포스터</h3><p>정적 사이트 6개 페이지와 90×140cm 인쇄용 학회 포스터, 인포그래픽.</p><span class="tag">site/</span></article></div>
-  </section>
-
-  <section id="stack">
-    <div class="shead"><span class="snum">02 / STRUCTURE</span><h2>구조와 규모</h2></div>
-    <div class="split">
-      <div class="panel">
-        <div class="ph"><span class="dots"><i></i><i></i><i></i></span><b>kara-project/</b></div>
-        <pre>kara-project/
-├── CLAUDE.md              # 프로젝트 지침·불변 수치·디자인 토큰
-├── docs/                  # 기획·발표·학술·다큐·제안서 10종
-│   ├── PROJECT_CONTEXT.md # 인수인계 문서
-│   ├── ULTIMATE_GUIDE.md
-│   └── MASTER_DOCUMENT.md
-├── database/              # PostgreSQL 18.4 + PostGIS + ES
-├── api/openapi.yaml       # OpenAPI 3.1
-├── site/                  # 정적 사이트 (/, /v2.1, /mobile, /papers)
-├── assets/                # PPTX 13장 · 포스터 · 인포그래픽
-└── scripts/               # 재생성 파이프라인</pre>
-      </div>
-      <div class="panel">
-        <div class="ph"><span class="dots"><i></i><i></i><i></i></span><b>실측 규모</b></div>
-        <table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>페이지</td><td>5,000,000+ (NLK 3,254,748 + 신규 2,000,000)</td></tr><tr><td>문서 산출</td><td>ULTIMATE GUIDE·MASTER·발표·논문·다큐·제안서 10종</td></tr><tr><td>DB</td><td>PostgreSQL 18.4 · PostGIS 3.6 · pgAdmin 9 · Elasticsearch</td></tr><tr><td>사이트</td><td>6개 경로 (한/영·모바일·논문·제안)</td></tr><tr><td>발표물</td><td>PPTX 13장 · 학회 포스터 1800×2800</td></tr><tr><td>상태</td><td>설계·시연 산출물 (실서비스 코드 아님)</td></tr></tbody></table>
-      </div>
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">K<span>·</span>A<span>·</span>R<span>·</span>A</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/archive/">Archive</a></li>
+            <li><a href="/papers/">Research</a></li>
+            <li><a href="/api/">API</a></li>
+            <li><a href="/mobile/">Mobile</a></li>
+            <li><a href="/proposal/">Proposal</a></li>
+        </ul>
+        <a href="/en/" class="nav-lang" hreflang="en" lang="en">EN</a>
+        <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
     </div>
-  </section>
+</nav>
 
-  <section id="start">
-    <div class="shead"><span class="snum">03 / GET STARTED</span><h2>문서부터 DB까지, 5분 안에</h2><p>Claude Code로 이어서 작업할 수 있는 구조</p></div>
-    <div class="split">
-      <div class="panel">
-        <div class="ph"><span class="dots"><i></i><i></i><i></i></span><b>terminal</b></div>
-        <pre><span class="c"># 1) 웹사이트 미리보기</span>
-<span class="k">$</span> cd site &amp;&amp; python -m http.server 8000
+<section class="hero">
+    <div class="container">
+        <div class="hero-tag">— KOREAN ARCHIVES RECOVERY FROM AMERICA —</div>
+        <h1>
+            미국에 잠든 한국 기록을,<br>
+            <em>500만 페이지 지식</em>으로.
+        </h1>
+        <p class="hero-subtitle">
+            KARA는 미국 국립문서기록관리청(NARA) 등 해외 문서고에 남아 있는 한국 관련 1차 사료를 발굴해
+            디지털화하고, 15차원 메타데이터로 다시 기술해 공개하는 6년 사업 설계입니다.
+            국가서지 3,254,748쪽에 신규 200만 쪽을 더해 500만 페이지 규모를 상정합니다.
+        </p>
+        <div class="hero-cta">
+            <a href="/archive/" class="btn btn-primary">아카이브 체험</a>
+            <a href="/proposal/" class="btn btn-secondary">정부 제안서</a>
+        </div>
 
-<span class="c"># 2) 데이터베이스 기동</span>
-<span class="k">$</span> cd database
-<span class="k">$</span> cp .env.example .env      # POSTGRES_PASSWORD 지정
-<span class="k">$</span> docker compose up -d      # pgAdmin 5050 · ES 9200
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-num">5<sup>M+</sup></div>
+                <div class="stat-label">상정 페이지</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">15</div>
+                <div class="stat-label">메타데이터 차원</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">6</div>
+                <div class="stat-label">사업 연차</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">3.1</div>
+                <div class="stat-label">OpenAPI 명세</div>
+            </div>
+        </div>
 
-<span class="c"># 3) 문서 읽는 순서</span>
-<span class="k">$</span> CLAUDE.md → docs/PROJECT_CONTEXT.md
-<span class="k">$</span> → docs/CLAUDE_CODE_시작가이드.md</pre>
-      </div>
-      <div class="panel">
-        <div class="ph"><span class="dots"><i></i><i></i><i></i></span><b>바로 보는 것</b></div>
-        <table><thead><tr><th>자료</th><th>내용</th></tr></thead><tbody><tr><td>site/</td><td>사업 소개 웹사이트 (한국어·영어·모바일)</td></tr><tr><td>docs/발표스크립트_5분.md</td><td>5분 발표 원고</td></tr><tr><td>docs/학술논문초록_패키지.md</td><td>학술 초록 패키지</td></tr><tr><td>api/openapi.yaml</td><td>검색·분류·통계 API 계약</td></tr><tr><td>assets/presentation.pptx</td><td>13장 발표 자료</td></tr></tbody></table>
-      </div>
+        <div class="xref">
+            <a href="https://changgi.archives.ai.kr/hub/">제품군 218점 →</a>
+            <a href="https://changgi.archives.ai.kr/architecture.html">구조도 3장 →</a>
+            <a href="https://github.com/changgi/kara-project" rel="noopener">GitHub 저장소 →</a>
+        </div>
     </div>
-  </section>
+</section>
 
-
-
-  <div class="note">
-    <div class="shield">🔒</div>
-    <div>
-      <h3>공개 전 점검</h3>
-      <p>공개 전 전수 스캔에서 실제 API 키·토큰·개인정보는 발견되지 않았습니다. DB 비밀번호는 <code>.env.example</code>의 자리표시자만 남겼습니다. 이 저장소는 <b>public</b>이며 소스와 문서를 모두 열람할 수 있습니다.</p>
+<section class="container">
+    <div class="section-header">
+        <div class="label">— ABOUT THE PROJECT —</div>
+        <h2>잃어버린 <em>기억의 회복</em></h2>
+        <p>1882년 조미수호통상조약 이후 144년. 한국 근현대사의 결정적 순간들이 미국 외교관·군인·정보요원의 보고서로 기록되어 NARA 서고에 남아 있습니다.</p>
     </div>
-  </div>
-</main>
+
+    <p class="lede">
+        그 자료는 메릴랜드주 칼리지 파크의 서고에 흩어져 있고, 영어로 적혀 있으며, 무엇이 어디에 있는지 종합 목록조차 없습니다.
+        KARA는 그 자리에 목록을 세우고, 판독 가능한 이미지와 15개 축의 기술 정보를 붙여, 한국의 연구자와 시민이 자기 역사를 자기 언어로 읽게 하는 일을 설계합니다.
+    </p>
+
+    <div class="quote">
+        "우리는 우리의 역사를 다른 나라의 도서관에서 빌려 읽고 있다."
+        <span class="quote-attribution">— 한국근현대사 연구자의 증언</span>
+    </div>
+</section>
+
+<section class="container section-tight">
+    <div class="section-header">
+        <div class="label">— SIX AREAS —</div>
+        <h2>제안 패키지 <em>여섯 영역</em></h2>
+        <p>문서·스키마·API·발표물이 한 저장소에서 이어집니다.</p>
+    </div>
+
+    <div class="pillars">
+        <div class="pillar" data-fade>
+            <div class="pillar-num">01</div>
+            <h3>사업 총괄 문서</h3>
+            <p>ULTIMATE GUIDE·MASTER DOCUMENT·PROJECT_CONTEXT 세 층으로 인수인계까지 끊기지 않게 잇는 문서 체계.</p>
+        </div>
+        <div class="pillar" data-fade>
+            <div class="pillar-num">02</div>
+            <h3>15차원 메타데이터</h3>
+            <p>출처·소장처·생산자·연대·언어·권리까지 15개 축으로 다시 기술하는 재카탈로깅 설계.</p>
+        </div>
+        <div class="pillar" data-fade>
+            <div class="pillar-num">03</div>
+            <h3>OpenAPI 3.1</h3>
+            <p>검색·메타데이터·분류·통계 API를 명세로 고정해 구현이 바뀌어도 계약을 지키는 구조.</p>
+        </div>
+        <div class="pillar" data-fade>
+            <div class="pillar-num">04</div>
+            <h3>PostgreSQL 18.4 + PostGIS</h3>
+            <p>공간 질의와 전문 검색(Elasticsearch·Mecab-ko)을 docker compose 한 줄로 세우는 데이터 계층.</p>
+        </div>
+        <div class="pillar" data-fade>
+            <div class="pillar-num">05</div>
+            <h3>발표·학술 패키지</h3>
+            <p>5분 발표 원고, 학술논문 초록, 다큐멘터리 시놉시스, 정부제안서 보완자료를 한 묶음으로.</p>
+        </div>
+        <div class="pillar" data-fade>
+            <div class="pillar-num">06</div>
+            <h3>웹사이트·포스터</h3>
+            <p>한국어·영어·모바일 정적 사이트와 90×140cm 인쇄용 학회 포스터, 인포그래픽.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container section-tight">
+    <div class="section-header">
+        <div class="label">— SCALE —</div>
+        <h2>실측 <em>규모</em></h2>
+        <p>저장소에 들어 있는 값 그대로입니다.</p>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th scope="col">항목</th><th scope="col">내용</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>페이지</td><td>5,000,000+ (국가서지 3,254,748 + 신규 2,000,000)</td></tr>
+                <tr><td>문서 산출</td><td>가이드·마스터·발표·논문·다큐·제안서 10종</td></tr>
+                <tr><td>데이터베이스</td><td>PostgreSQL 18.4 · PostGIS 3.6 · pgAdmin 9 · Elasticsearch</td></tr>
+                <tr><td>웹사이트</td><td>한국어·영어·모바일·논문·제안·v2.1 여섯 경로</td></tr>
+                <tr><td>발표물</td><td>PPTX 13장 · 학회 포스터 1800×2800</td></tr>
+                <tr><td>성격</td><td>설계·시연 산출물 (실서비스 코드 아님)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="container section-tight">
+    <div class="section-header">
+        <div class="label">— 12 CANONICAL CASES —</div>
+        <h2>되찾은 <em>장면</em></h2>
+        <p>NARA에서 발굴한 한국 현대사의 결정적 순간들.</p>
+    </div>
+
+    <div class="card-grid">
+        <article class="card">
+            <div class="card-num">RG59-4501-F2-D3 · TOP SECRET</div>
+            <h3>트루먼–애치슨 <em>전화</em></h3>
+            <p>1950년 6월 24일 21시(EST). 애치슨 국무장관이 트루먼 대통령에게 한국전쟁 발발을 알린 720단어·47문장 통화 기록. 1980년 비밀 해제.</p>
+        </article>
+        <article class="card">
+            <div class="card-num">RG59-3303-F5-D1 · SECRET</div>
+            <h3>광주 <em>전문</em></h3>
+            <p>1980년 5월 21일. 5·18 민주화운동 당시 도청 앞에서 군이 시민에게 발포했다고 보고한 글리스트린 대사의 긴급 전문. 2005년 비밀 해제.</p>
+        </article>
+        <article class="card">
+            <div class="card-num">RG554-1460-F8-D2 · TOP SECRET</div>
+            <h3>크로미트 <em>작전</em></h3>
+            <p>1950년 9월 12일. 인천상륙작전 최종 작전계획. 7만 명 병력과 260척 이상의 함정을 담은 12쪽 문서.</p>
+        </article>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem">
+        <a href="/archive/" class="btn btn-ghost">12건 모두 보기</a>
+    </div>
+</section>
+
+<section class="container section-tight">
+    <div class="section-header">
+        <div class="label">— GET STARTED —</div>
+        <h2>문서부터 DB까지, <em>5분</em></h2>
+        <p>저장소를 클론한 뒤 이 순서대로 이어가면 됩니다.</p>
+    </div>
+
+    <div class="term">
+        <div class="c"># 1) 웹사이트 미리보기</div>
+        <div><b>$</b> cd site &amp;&amp; python -m http.server 8000</div>
+        <div class="c"># 2) 데이터베이스 기동</div>
+        <div><b>$</b> cd database &amp;&amp; cp .env.example .env</div>
+        <div><b>$</b> docker compose up -d          <span class="c"># pgAdmin 5050 · Elasticsearch 9200</span></div>
+        <div class="c"># 3) 문서 읽는 순서</div>
+        <div><b>$</b> CLAUDE.md → docs/PROJECT_CONTEXT.md → docs/CLAUDE_CODE_시작가이드.md</div>
+    </div>
+
+    <div class="note-line">
+        <span class="k">공개 전 점검</span>
+        <p>공개 전 전수 스캔에서 실제 API 키·토큰·개인정보는 나오지 않았습니다. DB 비밀번호는 <strong>.env.example</strong>의 자리표시자만 남겼고, 저장소는 public으로 열려 있습니다.</p>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>열람은 <em>권리</em>입니다</h2>
+        <p>학자·시민·개발자·기관 모두에게 열려 있습니다. 발굴한 기록은 조건 없이 읽을 수 있어야 완성됩니다.</p>
+        <div class="hero-cta" style="justify-content:center">
+            <a href="/archive/" class="btn btn-primary">아카이브 체험</a>
+            <a href="/papers/" class="btn btn-secondary">연구 자료</a>
+            <a href="/api/" class="btn btn-secondary">API 명세</a>
+        </div>
+    </div>
+</section>
+
 <footer>
-<div class="wrap">
-  <div class="fcols">
-    <div class="fcol">
-      <a class="fb" href="https://changgi.archives.ai.kr"><span class="mk">K</span><span>KARA Project v2.1<small>송창기 · Archive</small></span></a>
-      <p class="fdesc">미국 NARA 한국 기록 500만 페이지 발굴·디지털 아카이브</p>
-      <div class="fmeta">© 2026 송창기 · 공개 아카이브 저장소<br>버전 v1.0.0 · 최종 갱신 2026-12-06</div>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">K · A · R · A</div>
+                <p class="footer-tagline">
+                    Korean Archives Recovery from America<br>
+                    미국 NARA 등 해외 소장 한국 기록을 발굴·디지털화·재카탈로깅하는 6년 사업 설계.
+                </p>
+                <div class="fineprint">v2.1 · 최종 갱신 2026-12-11</div>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <ul>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/proposal/">Proposal</a></li>
+                    <li><a href="/archive/">Archive</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="/papers/">Research</a></li>
+                    <li><a href="/api/">API</a></li>
+                    <li><a href="/mobile/">Mobile</a></li>
+                    <li><a href="/v2.1/">v2.1 NLK Foundation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Portfolio</h4>
+                <ul>
+                    <li><a href="https://changgi.archives.ai.kr/hub/">전시장 218점</a></li>
+                    <li><a href="https://changgi.archives.ai.kr/architecture.html">구조도 3장</a></li>
+                    <li><a href="https://github.com/changgi/kara-project" rel="noopener">GitHub</a></li>
+                    <li><a href="https://www.instagram.com/changgi2021/" rel="noopener">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-sdg">— Soli Deo Gloria —</div>
+            <div>© 2026 송창기 · KARA Project · MIT + CC BY 4.0</div>
+        </div>
     </div>
-    <div class="fcol">
-      <h4>저장소 · 문서</h4>
-      <ul class="flinks">
-        <li><a href="https://github.com/changgi/kara-project">GitHub 저장소</a></li>
-        <li><a href="https://github.com/changgi/kara-project/blob/main/README.md">README 전문</a></li>
-        <li><a href="https://github.com/changgi/kara-project/commits/main">변경 이력</a></li>
-        <li><a href="https://changgi.archives.ai.kr">포트폴리오</a></li>
-      </ul>
-    </div>
-    <div class="fcol">
-      <h4>실행 안내</h4>
-      <p class="fsmall">이 페이지는 <code>docs/</code>의 정적 쇼케이스입니다. 저장소를 클론한 뒤 위 <b>03 / GET STARTED</b>의 명령과 <code>README.md</code> 절차를 그대로 따르면 됩니다.</p>
-      <h4>출처 · 고지</h4>
-      <p class="fsmall">Claude 웹세션 산출물을 정리한 공개 아카이브 · 원본 저장소 <code>changgi/kara-project</code> · GitHub Pages(<code>docs/</code>)로 게시</p>
-    </div>
-  </div>
-  <div class="fbot">
-    <span>CLAUDE WEB SESSION ARCHIVE · TOP 10</span>
-    <span class="fbot-links"><a href="#features">기능</a><a href="#stack">구조</a><a href="#start">실행</a><a href="https://github.com/changgi">GitHub</a></span>
-  </div>
-</div>
 </footer>
+
+<script src="/assets/js/main.js" defer></script>
 </body>
 </html>

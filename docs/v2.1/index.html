@@ -6,16 +6,18 @@
 <meta name="theme-color" content="#8b1a1a">
 <title>v2.1 NLK Foundation · KARA Project</title>
 <meta name="description" content="KARA Project v2.1: 국립중앙도서관의 20년 노고 위에 KARA가 6년을 더한다. NLK 3.25M + KARA 2.0M = 통합 5M+ 페이지.">
+<meta property="og:site_name" content="KARA Project">
+<meta property="og:url" content="https://kara-project.archives.ai.kr/v2.1/">
+<meta property="og:image" content="https://kara-project.archives.ai.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kara-project.archives.ai.kr/og.png">
+<link rel="canonical" href="https://kara-project.archives.ai.kr/v2.1/">
 
 <meta property="og:title" content="KARA v2.1 · NLK Foundation">
 <meta property="og:description" content="우리는 혼자가 아닙니다. NLK 325만 + KARA 200만 = 통합 500만 페이지">
-<meta property="og:image" content="https://kara-project.archives.ai.kr/assets/img/nlk_foundation.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/assets/css/main.css">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238b1a1a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="../apple-touch-icon.png">
 
@@ -255,7 +257,10 @@
 }
 
 .tech-tile-icon {
-    font-size: 1.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    color: var(--brand-accent-ink);
     margin-bottom: 0.5rem;
 }
 
@@ -347,7 +352,7 @@
             <li><a href="/api/">API</a></li>
             <li><a href="/mobile/">Mobile</a></li>
             <li><a href="/proposal/">Proposal</a></li>
-            <li><a href="/v2.1/" class="active">v2.1 ✨</a></li>
+            <li><a href="/v2.1/" class="active">v2.1</a></li>
         </ul>
         <a href="/en/" class="nav-lang">EN</a>
         <button class="nav-toggle">☰</button>
@@ -458,8 +463,8 @@
         <div class="infographic-display">
             <img src="/assets/img/nlk_foundation.png" alt="KARA v2.1 NLK Foundation 인포그래픽" width="1024" height="1536" loading="lazy" style="aspect-ratio:1024/1536;height:auto;">
             <div class="download-row">
-                <a href="/assets/img/nlk_foundation.png" download class="btn btn-primary">⬇ PNG 다운로드</a>
-                <a href="https://www.instagram.com/changgi2021/" class="btn btn-secondary">📱 SNS 공유</a>
+                <a href="/assets/img/nlk_foundation.png" download class="btn btn-primary">PNG 다운로드</a>
+                <a href="https://www.instagram.com/changgi2021/" class="btn btn-secondary">SNS 공유</a>
             </div>
         </div>
         
@@ -469,49 +474,49 @@
         
         <div class="tech-stack-grid">
             <div class="tech-tile">
-                <div class="tech-tile-icon">🗄️</div>
+                <div class="tech-tile-icon">01</div>
                 <div class="tech-tile-name">PostgreSQL</div>
                 <div class="tech-tile-version">18.4 · 2026.05.14</div>
                 <div class="tech-tile-desc">메인 RDBMS. 5년 지원 (2030년까지)</div>
             </div>
             <div class="tech-tile">
-                <div class="tech-tile-icon">🗺️</div>
+                <div class="tech-tile-icon">02</div>
                 <div class="tech-tile-name">PostGIS</div>
                 <div class="tech-tile-version">3.6</div>
                 <div class="tech-tile-desc">한반도 GIS, 38선 시각화</div>
             </div>
             <div class="tech-tile">
-                <div class="tech-tile-icon">🤖</div>
+                <div class="tech-tile-icon">03</div>
                 <div class="tech-tile-name">Claude Opus 4.7</div>
                 <div class="tech-tile-version">2026.04.16</div>
                 <div class="tech-tile-desc">메인 AI 분석. SWE-bench Pro 64.3% (1위)</div>
             </div>
             <div class="tech-tile">
-                <div class="tech-tile-icon">⚡</div>
+                <div class="tech-tile-icon">04</div>
                 <div class="tech-tile-name">GPT-5.5</div>
                 <div class="tech-tile-version">2026.04.23</div>
                 <div class="tech-tile-desc">보조 분석. 1M context, Terminal-Bench 82.7%</div>
             </div>
             <div class="tech-tile">
-                <div class="tech-tile-icon">🌐</div>
+                <div class="tech-tile-icon">05</div>
                 <div class="tech-tile-name">Gemini 3.1 Pro</div>
                 <div class="tech-tile-version">2026.03</div>
                 <div class="tech-tile-desc">다국어 번역. GPQA 94.3% (1위)</div>
             </div>
             <div class="tech-tile">
-                <div class="tech-tile-icon">🔍</div>
+                <div class="tech-tile-icon">06</div>
                 <div class="tech-tile-name">Elasticsearch</div>
                 <div class="tech-tile-version">8.16</div>
                 <div class="tech-tile-desc">한국어 형태소 (Mecab-ko)</div>
             </div>
             <div class="tech-tile">
-                <div class="tech-tile-icon">🧬</div>
+                <div class="tech-tile-icon">07</div>
                 <div class="tech-tile-name">Weaviate</div>
                 <div class="tech-tile-version">1.27</div>
                 <div class="tech-tile-desc">벡터 검색 (의미 유사도)</div>
             </div>
             <div class="tech-tile">
-                <div class="tech-tile-icon">🎯</div>
+                <div class="tech-tile-icon">08</div>
                 <div class="tech-tile-name">DeepSeek V4</div>
                 <div class="tech-tile-version">2026.04</div>
                 <div class="tech-tile-desc">대량 처리 ($0.14/M tokens, 최저가)</div>
@@ -522,7 +527,7 @@
         <h2>시급한 <em>우선 과제</em></h2>
         
         <div class="urgency-box">
-            <div class="urgency-tag">🚨 URGENT · 2026.10까지</div>
+            <div class="urgency-tag">URGENT · 2026.10까지</div>
             <h3>글라이스틴 전 주한 미국 대사 인터뷰</h3>
             <p><strong>현재 나이 94세.</strong> 5·18 광주 발포 전문의 가장 중요한 증언자.<br>다큐멘터리 2부의 핵심 장면. 마지막 인터뷰 기회일 수 있습니다.<br>2026년 10월까지 인터뷰 완료가 절대 필수입니다.</p>
         </div>
@@ -564,19 +569,19 @@
         <p>v2.1 Final Bundle에는 다음이 포함됩니다:</p>
         
         <ul>
-            <li>📜 <strong>ULTIMATE_GUIDE_v2.1.md</strong> (10,000+ 단어 종합 가이드)</li>
-            <li>📜 <strong>Master_Document_v2.1.md</strong> (마스터 기획 문서)</li>
-            <li>🎤 <strong>5분발표스크립트_v2.1.md</strong> (국회 보고용)</li>
-            <li>📚 <strong>학술논문초록_패키지_v2.1.md</strong> (4트랙 학술 초록)</li>
-            <li>🎬 <strong>다큐멘터리_시놉시스_v2.1.md</strong> (3부작)</li>
-            <li>🖼️ <strong>NLK_Foundation_Infographic.png</strong> (인포그래픽)</li>
-            <li>🗄️ <strong>Database_v2.1/</strong> (PostgreSQL 18.4 docker-compose)</li>
-            <li>📋 <strong>CHANGELOG.md</strong> (v2.0 → v2.1 변경사항)</li>
+            <li><strong>ULTIMATE_GUIDE_v2.1.md</strong> (10,000+ 단어 종합 가이드)</li>
+            <li><strong>Master_Document_v2.1.md</strong> (마스터 기획 문서)</li>
+            <li><strong>5분발표스크립트_v2.1.md</strong> (국회 보고용)</li>
+            <li><strong>학술논문초록_패키지_v2.1.md</strong> (4트랙 학술 초록)</li>
+            <li><strong>다큐멘터리_시놉시스_v2.1.md</strong> (3부작)</li>
+            <li><strong>NLK_Foundation_Infographic.png</strong> (인포그래픽)</li>
+            <li><strong>Database_v2.1/</strong> (PostgreSQL 18.4 docker-compose)</li>
+            <li><strong>CHANGELOG.md</strong> (v2.0 → v2.1 변경사항)</li>
         </ul>
         
         <div style="text-align: center; margin-top: 2rem;">
-            <a href="https://github.com/changgi/kara-project/tree/main/docs" class="btn btn-primary">⬇ v2.1 문서·번들 (GitHub)</a>
-            <a href="/archive/" class="btn btn-secondary">📂 데모 체험</a>
+            <a href="https://github.com/changgi/kara-project/tree/main/docs" class="btn btn-primary">v2.1 문서·번들 (GitHub)</a>
+            <a href="/archive/" class="btn btn-secondary">데모 체험</a>
         </div>
         
         <!-- Closing Quote -->
@@ -614,6 +619,8 @@
                 <ul>
                     <li><a href="https://github.com/changgi/kara-project">GitHub</a></li>
                     <li><a href="https://www.instagram.com/changgi2021/">Instagram</a></li>
+                    <li><a href="https://changgi.archives.ai.kr/hub/">전시장 218점</a></li>
+                    <li><a href="https://changgi.archives.ai.kr/architecture.html">구조도 3장</a></li>
                 </ul>
             </div>
         </div>
