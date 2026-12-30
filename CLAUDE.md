@@ -22,7 +22,7 @@ KARA가 **200만 페이지를 신규 발굴**하고, 통합 **500만+ 페이지*
 | NLK 수집량 | **3,254,748 페이지** (2023년 말 기준) |
 | KARA 신규 목표 | 2,000,000+ 페이지 |
 | 통합 목표 | 5,000,000+ (최종 5,358,037) |
-| NARA 전체 | 130억 페이지 (2026.04.08 기준) |
+| NARA 전체 | 약 135억 페이지 (2026.04.08 기준) |
 | 사업 기간·예산·인력 | 6년(2026.06-2032.05) · ₩4,200,000,000 · 25명 |
 | Record Groups / 박스 | 150+ / 20,000 |
 | 시기 범위 | 1882-1990 (108년) |
@@ -57,11 +57,11 @@ KARA가 **200만 페이지를 신규 발굴**하고, 통합 **500만+ 페이지*
 
 | 레이어 | 선택 | 이유 |
 |--------|------|------|
-| RDBMS | PostgreSQL **18.4** | 2030년까지 5년 지원. 16 아님! |
+| RDBMS | PostgreSQL **18.x** | 2030년까지 5년 지원. 16 아님! |
 | GIS | PostGIS 3.6 | |
 | 검색 | Elasticsearch 8.16 + **Mecab-ko** | 한국어 형태소 |
 | 벡터 | Weaviate 1.27 | |
-| AI 메인 | **Claude Opus 4.7** (claude-opus-4-7) | SWE-bench Pro 64.3% |
+| AI 메인 | **Claude Opus 4.7(2026.06 분석 시점 모델; 현행 Claude 5.6 세대)** (claude-opus-4-7) | SWE-bench Pro 64.3% |
 | AI 보조 | GPT-5.5 · Gemini 3.1 Pro(번역) · Sonnet 4.6(대량) · DeepSeek V4(저비용) | Multi-LLM routing |
 | 백엔드 | FastAPI 0.115 / Python 3.13 / Node 22 LTS | |
 | 프론트 | Next.js 15 (React 19) / React Native 0.77 | |
@@ -78,8 +78,9 @@ kara-project/
 │   ├── MASTER_DOCUMENT.md
 │   ├── CHANGELOG.md
 │   └── ...
-├── database/              ← PostgreSQL 18.4 docker-compose + README
-├── api/                   ← kara_openapi_v2.1.yaml (OpenAPI 3.1)
+├── database/              ← docker-compose + schema/ (15차원 SQL, 10/10 검증)
+├── api/                   ← openapi.yaml + reference_impl/ (FastAPI, 15/15 검증)
+├── pipeline/              ← D4/D5 실계산 모듈 (E2E 검증)
 ├── site/                  ← GitHub Pages 사이트 (index + /v2.1/ 페이지)
 ├── assets/                ← 인포그래픽·포스터·SNS 카드 PNG
 ├── scripts/               ← build_pptx.js 등 생성 스크립트
@@ -95,6 +96,7 @@ kara-project/
 5. **한국어 우선**: 산출물 본문은 한국어, 학술 초록은 한/영 병기.
 6. **모든 산출물 하단**: "— Soli Deo Gloria —" + 버전 + 날짜 + @카일의_AI_기록관리.
 7. **커밋 메시지**: 한국어, `[영역] 요약` 형식 (예: `[docs] 정부제안서 v2.2 예산표 갱신`).
+8. **품질 게이트**: 산출물을 수정·추가한 턴의 끝에는 반드시 `python3 scripts/check_invariants.py .` 를 실행해 FAIL 0을 확인한다. 코드 수정 시에는 `python3 -m pytest tests/` (28항목)도 함께. GitHub에 올리면 .github/workflows/ci.yml이 push마다 둘 다 자동 실행한다. 거짓 양성이 나오면 문서가 아니라 게이트 규칙을 고치고 그 이력을 00_QA/README(마스터) 주석에 남긴다.
 
 ## Windows 환경 주의 (사용자 로컬)
 
@@ -102,13 +104,39 @@ kara-project/
 - PowerShell 인코딩: 한국어 파일명 다룰 때 `chcp 65001` 또는 UTF-8 강제
 - npm 글로벌 경로 이슈 시 `npm root -g`로 NODE_PATH 명시
 
-## 다음 단계 백로그 (v2.2 후보)
+## 백로그 현황 (2026.12 기준)
 
-- [ ] Live Demo HTML v2.1 갱신 (NLK 통합 검색 데모)
-- [ ] Mobile UI Mockups에 NLK Foundation 화면 추가
-- [ ] NARA MOU 체결 후 v2.2 전면 갱신
-- [ ] 글라이스틴 인터뷰(2026.10) 결과 반영
-- [ ] D3.js 기반 NLK vs KARA 인터랙티브 비교 차트
-- [ ] 국·영문 논문 본문 집필 (초록 4트랙은 완료)
+### 완료 (기술 루프 라운드, 2026.12 후반)
+- [x] 투고 패키지 (docs/투고패키지_커버레터.md)
+- [x] 15차원 스키마 실구현 (database/schema/ — PG16 검증 10/10)
+- [x] FastAPI 참조 구현 (api/reference_impl/ — 실호출 15/15)
+- [x] D4/D5 실계산 파이프라인 (pipeline/ — E2E 검증)
+- [x] 품질 게이트 (scripts/check_invariants.py — 산출물 수정 후 반드시 실행)
 
-— Soli Deo Gloria — · v2.1 · 2026.05.16 · @카일의_AI_기록관리
+### 완료 (v2.1 Final)
+- [x] Live Demo v2.1 (assets/live_demo.html) — NLK 소스 필터 + Multi-LLM 셀렉터
+- [x] Mobile UI Mockups v2.1 (assets/mobile_mockups.html) — SCREEN 09 NLK Foundation
+- [x] D3.js 성장 곡선 (assets/growth_chart.html) — 시리즈 팔레트 #4178B5/#C24444/#B8860B (색각 검증 통과; 브랜드 원색은 UI 전용)
+- [x] 논문 본문 기록학 트랙 (docs/논문본문_기록학트랙.md) — 국내 선행연구 5건 원문 대조 반영
+- [x] v2.2 계획 수립 (docs/V2.2_PLAN.md) — 트리거 기반 갱신 로드맵
+
+### 대기 (트리거 발생 시 — docs/V2.2_PLAN.md 참조)
+- [ ] T1 글라이스틴 인터뷰 결과 반영 (성사/불발 분기 설계 완료)
+- [ ] T2 NLK 공식 협약 → v2.2 발행 (단독 성립 시에도 발행)
+- [ ] T3 NARA MOU → 리스크 표·NAID 연계 갱신
+- [x] 논문 영문 본문 (docs/Paper_Body_EN.md) — American Archivist 투고용 약 3,200단어
+
+### 완료 (공개 준비 라운드, 2026.12 말)
+- [x] 접근성 교정 (docs/A11Y_REPORT.md — serious 148→0)
+- [x] 제작과정 백서 (docs/MAKING_OF.md) + SNS 카드 10
+- [x] 발표 덱 14장(S13 기술 검증) + 스크립트 브릿지·Q12
+- [x] 시연 영상 3종 (16:9 녹화 · GIF · 9:16 릴스)
+- [x] README 현행화(관문 문서) + 사이트 검증 섹션(국/영)
+- [x] Drive 백업·픽시티 검증 + 세션 원문 115턴 복원
+
+### v2.2 발행 시 필수 체크
+- NLK 3,254,748 수치를 nl.go.kr에서 재확인 (2024–2026 추가 수집분 가능)
+- AI 모델·PostgreSQL 버전 웹 재검증
+- 불변 수치 정합 스크립트 통과 후 Master ZIP 재패키징 + 태그 `v2.2`
+
+— Soli Deo Gloria — · v2.1 Final · 2026.12 · @카일의_AI_기록관리

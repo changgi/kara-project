@@ -38,7 +38,7 @@ NARA(National Archives and Records Administration)는 미국 연방정부의 공
 ### 보유 자료 규모
 - **시설 수**: 40개 (17개 주 + DC)
 - **직원**: 2,384명
-- **종이 자료**: 130억 페이지
+- **종이 자료**: 약 135억 페이지
 - **유물**: 725,000개+
 - **필름**: 4억 5천만 피트 (85,302마일)
 - **사진**: 4,100만 장
@@ -86,7 +86,7 @@ NARA(National Archives and Records Administration)는 미국 연방정부의 공
 | 수집 페이지 | 3,254,748 | 5,000,000+ |
 | 메타데이터 | Dublin Core 기반 | **15차원 시스템** |
 | 질의 가능 필드 | ~15개 | **200+개** |
-| AI 분석 | 없음 | **Claude Opus 4.7 통합** |
+| AI 분석 | 없음 | **Claude Opus 4.7(2026.06 분석 시점 모델; 현행 Claude 5.6 세대) 통합** |
 | GIS 지리 검색 | 제한적 | **PostGIS 3.6 풀스택** |
 | 시민 접근성 | 도서관 내 열람 | **웹·모바일·API 무료** |
 | 한↔영 동의어 매핑 | 없음 | **50+ 자동 매핑** |
@@ -172,7 +172,7 @@ NARA 150개+ Record Groups 한국 관련 자료의 체계적 전수조사
 ## 3. Database (데이터베이스) - v2.1 업데이트
 
 ### 기술 스택
-- **RDBMS**: **PostgreSQL 18.4** (2026.05.14 출시)
+- **RDBMS**: **PostgreSQL 18.x** (2026.05.14 출시)
 - **GIS**: **PostGIS 3.6**
 - **Search**: **Elasticsearch 8.16** + Mecab-ko
 - **Vector**: **Weaviate 1.27** (의미 검색)

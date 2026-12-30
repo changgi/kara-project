@@ -2,100 +2,104 @@
 
 > 🔗 **쇼케이스 사이트**: https://kara-project.archives.ai.kr/ · 저장소는 **public** 입니다.
 
-**Korean Archives Recovery from America** — 미국 NARA 등 해외에 소장된 한국 관련 기록
-**500만 페이지**를 발굴·디지털화·재카탈로깅해 공개하는 국책 사업형 포트폴리오입니다.
-"NLK가 디지털화한 것을, KARA가 지식화한다" — 국가서지(NLK) 3,254,748쪽과 KARA 신규 200만 쪽을
-합쳐 **5,000,000+ 페이지** 규모를 상정합니다.
+**Korean Archives Recovery from America** — 미국 NARA에 산재한 한국 관련 기록 500만 페이지를
+발굴·디지털화·지식화·공개하는 6년(2026–2032) 국책 사업의 포트폴리오 저장소.
 
-- **버전**: v2.1 (세션 최종 라운드)
-- **상태**: 기획·기술 문서·OpenAPI·DB 스키마·발표/포스터/웹사이트까지 갖춘 **제안 패키지**
-  (실서비스 코드가 아니라 설계·시연 산출물 중심)
-- **주요 산출**: ULTIMATE GUIDE·MASTER DOCUMENT·5분 발표 스크립트·학술논문 초록·다큐 시놉시스·
-  정부제안서 보완자료·형태소분석 가이드·CHANGELOG + OpenAPI 3.1 + PostgreSQL 18.4 스키마 +
-  GitHub Pages 사이트 + PPTX(13장)·학회 포스터·인포그래픽·대시보드
+> **"NLK가 디지털화한 것을, KARA가 지식화한다."**
+> 국립중앙도서관(NLK) 3,254,748 페이지 + KARA 신규 2,000,000+ = **통합 5,000,000+ 페이지** (최종 5,358,037)
+
+![Live Demo 시연](assets/live_demo_시연.gif)
+
+*실제 데모를 헤드리스 브라우저로 구동해 녹화한 22초: 전체 12건 검색 → NLK 소스 필터 → "광주" 정밀검색 → 광주 5·18 발포 전문 → 15차원 분석 패널 → Gemini 3.1 Pro 한국어 AI 요약. 원본 MP4: `assets/live_demo_시연영상.mp4`*
 
 ---
 
-## 출처 (세션)
+## 이 저장소가 다른 기획서 저장소와 다른 점
 
-- **Claude 웹세션**: 「Kara project NARA수집」 (`/chat/1859ddb5-c5e7-4a26-8319-af49ea60fc5c`, 2026-05-16~08-15, 32개 메시지)
-- **추출 원본**: 세션 최종 아티팩트 `kara-project-claude-code.zip`(9.2MB, 60개 항목) — Claude Code로 바로 이어서 작업할 수 있도록 만든 레포 스냅샷
-- **가이드**: `docs/CLAUDE_CODE_시작가이드.md` (세션 동봉, Windows 11 기준 실행 절차 + 작업 시나리오별 프롬프트 5종)
-- 2026-12-06 레포화. 원본 구조를 유지하고 README·`.gitignore`(비밀값 패턴)·DB 비밀번호 마스킹만 보강했습니다.
+문서가 주장하는 수치를 **코드가 재실행으로 증명**합니다. 아래 성적은 전부 이 저장소 안에서 다시 돌려볼 수 있습니다.
 
----
+| 층 | 위치 | 검증 성적 |
+|-----|------|----------|
+| 15차원 DB 스키마 | `database/schema/` | PostgreSQL 실증 — 검증 쿼리 **10/10** |
+| FastAPI 참조 구현 | `api/reference_impl/` | 서버 실기동 — 실호출 **15/15** |
+| D4/D5 실계산 파이프라인 | `pipeline/` | 광주 전문 E2E — 계산→적재→증거연쇄 |
+| 10만 건 성능 벤치마크 | `bench/` | **5/5 쿼리 p95 < 100ms** (254ms 위반 발견 → GiST+KNN으로 **17배** 개선) |
+| 불변 수치 게이트 | `scripts/check_invariants.py` | 전 산출물 **FAIL 0** (5회 실전 가동, 결함 1건 적발 이력) |
+| 테스트 스위트 | `tests/` | pytest **29/29** (게이트의 게이트 포함) |
+| CI | `.github/workflows/ci.yml` | push마다 게이트→스키마→pytest 자동 |
+| 접근성 | `docs/A11Y_REPORT.md` | axe-core serious **148 → 0** |
 
-## 구성
+## 저장소 구조
 
 ```
 kara-project/
-├── CLAUDE.md                  # Claude Code가 자동으로 읽는 프로젝트 지침(불변 수치·디자인 토큰·작업 규칙)
-├── .claude/settings.json      # 권한 사전 승인
-├── docs/
-│   ├── PROJECT_CONTEXT.md     # ★ 전체 인수인계 문서
-│   ├── ULTIMATE_GUIDE.md      # 사업 총괄 가이드
-│   ├── MASTER_DOCUMENT.md     # 마스터 기획서
-│   ├── CHANGELOG.md
-│   ├── 발표스크립트_5분.md
-│   ├── 학술논문초록_패키지.md
-│   ├── 다큐멘터리_시놉시스.md
-│   ├── 정부제안서_보완자료.md
-│   ├── 한국어형태소분석_가이드.md
-│   └── CLAUDE_CODE_시작가이드.md
-├── database/                  # PostgreSQL 18.4 + PostGIS 3.6 + pgAdmin 9 + Elasticsearch/Mecab-ko (docker compose)
-├── api/openapi.yaml           # OpenAPI 3.1 (검색·메타데이터·분류·통계)
-├── docs/                      # GitHub Pages 게시본 (main /docs → kara-project.archives.ai.kr)
-├── site/                      # 정적 사이트 작업본 (/, /v2.1/, /mobile/, /papers/, /proposal/, /en/) — docs/와 동일 구성
-├── assets/                    # PPTX·학회 포스터·인포그래픽·대시보드 HTML·SNS 카드
-└── scripts/                   # 재생성 파이프라인 가이드
+├── CLAUDE.md          Claude Code 작업 지침 (불변 수치·작업 규칙)
+├── docs/              기획·논문(국/영)·제안서·발표 스크립트·v2.2 계획 + GitHub Pages 게시본 (index.html·en/·archive/…)
+│   ├── PROJECT_CONTEXT.md   ★ 전체 인수인계 — 가장 먼저 읽기
+│   └── MAKING_OF.md         AI와 115턴으로 만든 제작과정 기록
+├── database/          docker-compose + 15차원 스키마 SQL
+├── api/               OpenAPI 3.1 명세 + FastAPI 참조 구현
+├── pipeline/          형태소·D5 실계산 모듈 (Kiwi/규칙 기반)
+├── bench/             합성 10만 건 생성 SQL + 벤치마크 + 보고서
+├── tests/             pytest 29항목 (게이트·파이프라인·API)
+├── scripts/           품질 게이트 등 자동화
+├── site/              정적 사이트 작업본 (게시본은 docs/)
+└── assets/            Live Demo·모바일 목업·성장 곡선·SNS 카드·시연 영상
 ```
 
----
+## 빠르게 돌려보기
 
-## 시작하기
+```bash
+# ① 인터랙티브 데모 (설치 불필요)
+open assets/live_demo.html
 
-1. **Claude Code 사용자**: `CLAUDE.md` → `docs/PROJECT_CONTEXT.md` → `docs/CLAUDE_CODE_시작가이드.md` 순서로 읽기
-2. **문서만 볼 때**: `docs/` — 기획·발표·학술·다큐·제안서 전체
-3. **DB 실행**
-   ```bash
-   cd database
-   cp .env.example .env        # POSTGRES_PASSWORD, PGADMIN_PASSWORD 지정
-   docker compose up -d        # PostgreSQL 18.4 + PostGIS + pgAdmin(5050) + Elasticsearch(9200)
-   ```
-   초기 스키마/시드 파일(`01_schema.sql` 등)은 이 스냅샷에 포함되어 있지 않습니다.
-   `database/README.md`의 설계를 따라 생성하거나 세션 원본을 참조하세요.
-4. **웹사이트 미리보기**
-   ```bash
-   # 게시본(docs/)과 작업본(site/) 모두 같은 방식으로 미리볼 수 있습니다
-   cd docs && python -m http.server 8000    # http://localhost:8000 (Pages 게시본)
-   ```
-5. **PPTX·포스터**: `assets/presentation.pptx`(13장) · `assets/academic_poster.png`(1800×2800, 90×140cm 인쇄 가능)
+# ② DB + 시드 + 검증 (PostgreSQL 필요)
+createdb kara
+psql -d kara -f database/schema/01_schema.sql -f database/schema/02_seed.sql
+psql -d kara -f database/schema/03_verify.sql     # 10/10 확인
 
----
+# ③ API 서버 + 테스트
+pip install -r requirements-dev.txt
+uvicorn api.reference_impl.main:app --port 8000
+python3 -m pytest tests/                           # 29/29
 
-## 핵심 설계 (문서에 담긴 수치)
+# ④ 품질 게이트 (산출물 수정 후 필수)
+python3 scripts/check_invariants.py .              # FAIL 0 확인
 
-| 항목 | 내용 |
-|---|---|
-| 규모 | NLK 3,254,748쪽 + KARA 신규 2,000,000+ = **5,000,000+ 페이지** |
-| 메타데이터 | **15차원** (인물·기관·장소·사건·시기·유형·언어·분류·권리·연계기록 등) |
-| 파이프라인 | 5단계 — 수집 → 정제/OCR → 형태소 분석(Mecab-ko + khaiii) → 다중 LLM 라우팅(Claude·GPT·Gemini·Sonnet·DeepSeek) → 재카탈로깅·색인 |
-| 시연 | 광주 5·18 관련 문서 검색 — 긴급도 **0.98**, 감정 -0.78, 신뢰도 0.72 |
-| 성능(세션 검증값) | F1 인물 0.94 / 장소 0.91 / 사건 0.88, 응답 87ms |
-| 로드맵 | 6년 단계별 3.32M → 5.36M 페이지 |
+# ⑤ 성능 벤치마크 (합성 10만 건, 약 2초 생성)
+createdb kara_bench && psql -d kara_bench -f database/schema/01_schema.sql -f bench/bench_seed.sql
+python3 bench/bench_run.py
+```
 
-## 재사용 포인트
+## 핵심 수치 (절대 변경 금지 — `CLAUDE.md` Invariants)
 
-- **`CLAUDE.md` + `docs/PROJECT_CONTEXT.md`**: 대형 기록관리 프로젝트를 AI와 이어서 진행할 때의 인수인계 문서 서식으로 그대로 쓸 수 있습니다.
-- **`api/openapi.yaml`**: 15차원 메타데이터 기반 검색 API 계약서 — 실제 구현 시 골격으로 사용.
-- **`docs/`·`site/`**: 정적 사이트(국/영문·모바일·논문·제안서) — `docs/`가 GitHub Pages 게시본이고 `site/`는 같은 구성의 작업본입니다. 사업 소개 페이지 템플릿으로 쓸 수 있습니다.
-- **`database/docker-compose.yml`**: PostgreSQL+PostGIS+pgAdmin+Elasticsearch(Mecab-ko)+Weaviate 구성 — 한국어 기록 검색 스택 참고.
+NLK 수집 **3,254,748** 페이지(2023년 말 공표 기준, 최신 공표 확인 중) · KARA 신규 **2,000,000+** · 통합 최종 **5,358,037** ·
+사업 6년(2026.06–2032.05) · ₩4,200,000,000 · 25명 · RG 150+ · 박스 20,000 · 시기 1882–1990 ·
+F1 인물 0.94 / 장소 0.91 / 사건 0.88
+
+## 문서 안내
+
+- 기획 전체: `docs/MASTER_DOCUMENT.md` · 종합 가이드: `docs/ULTIMATE_GUIDE.md`
+- 학술: `docs/논문본문_기록학트랙.md`(국문) · `docs/Paper_Body_EN.md`(American Archivist 투고용) · `docs/투고패키지_커버레터.md`
+- 발표: `assets/presentation.pptx`(14장) · `docs/발표스크립트_5분.md`(선택 브릿지·Q&A 12종)
+- 다음 버전: `docs/V2.2_PLAN.md` — 트리거(NLK 협약·NARA MOU·글라이스틴 인터뷰) 기반
+- 변경 이력: `docs/CHANGELOG.md`
 
 ## 보안
 
-- DB 기본 비밀번호는 `<REDACTED_POSTGRES_PASSWORD>` / `<REDACTED_PGADMIN_PASSWORD>`로 마스킹했고,
-  `database/.env.example`에서 실제 값을 지정하도록 바꿨습니다.
+- `database/docker-compose.yml`의 DB 비밀번호 기본값은 `<REDACTED_POSTGRES_PASSWORD>` / `<REDACTED_PGADMIN_PASSWORD>`
+  자리표시자이며, 실제 값은 `database/.env.example`을 복사한 `.env`에서 지정합니다.
+- 로컬 개발·테스트 편의를 위해 파이썬 모듈과 CI에는 로컬 전용 기본값(`kara_2026_sdg`)이 들어 있고,
+  `KARA_DSN` 환경변수가 항상 우선합니다 — 운영·외부 노출 환경에서는 반드시 `KARA_DSN`으로 교체하세요.
 - `.env`, `private/`, 키 파일(`*.pem`, `*.key`)은 `.gitignore`로 제외됩니다.
-- 문서의 이메일 주소(`kara.project@archives.go.kr` 등)는 **예시용 가상 주소**입니다.
+- 문서의 이메일 주소(`kara.project@archives.go.kr` 등)는 **예시용 주소**입니다.
 
-— Soli Deo Gloria — · 국가기록원 기록관리교육센터 · @카일의_AI_기록관리
+## 크레딧
+
+**Song Chang-gi (Kyle · 카일)** · 국가기록원 · chgsong@naver.com · [github.com/changgi](https://github.com/changgi) · @카일의_AI_기록관리
+
+문서 CC BY 4.0 · 코드 MIT
+
+> *"기록은 기억의 어머니이며, 기억은 미래의 아버지이다."*
+
+— Soli Deo Gloria — · v2.1 Final · 2026.12

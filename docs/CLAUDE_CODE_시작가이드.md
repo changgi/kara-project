@@ -57,7 +57,7 @@ kara-project/
 │   ├── MASTER_DOCUMENT.md   ← 사업 기획서
 │   ├── 발표스크립트_5분.md / 학술논문초록_패키지.md / 다큐멘터리_시놉시스.md
 │   ├── 정부제안서_보완자료.md / 한국어형태소분석_가이드.md / CHANGELOG.md
-├── database/                ← PostgreSQL 18.4 docker-compose (즉시 실행 가능)
+├── database/                ← PostgreSQL 18.x docker-compose (즉시 실행 가능)
 ├── api/openapi.yaml         ← OpenAPI 3.1 사양
 ├── site/                    ← GitHub Pages 웹사이트 (/v2.1/ 페이지 포함)
 ├── assets/                  ← 인포그래픽·포스터·PPTX·대시보드

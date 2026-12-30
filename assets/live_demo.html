@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARA Archive — Live Demo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Serif+KR:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-primary: #faf7f2;
+    --bg-secondary: #f0ebe1;
+    --bg-paper: #f5f0e6;
+    --bg-dark: #1a1612;
+    --bg-card: #ffffff;
+    --ink-primary: #1a1612;
+    --ink-secondary: #4a3f33;
+    --ink-tertiary: #6B5E4D;
+    --ink-light: #b8aa95;
+    --accent-red: #8b1a1a;
+    --accent-red-dim: #b85a5a;
+    --accent-gold: #b8860b;
+    --accent-blue: #1e3a5f;
+    --accent-green: #2c5f2d;
+    --line: #d4c8b0;
+    --line-light: #e8ddc8;
+    --shadow-soft: rgba(26, 22, 18, 0.06);
+    --shadow-deep: rgba(26, 22, 18, 0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Noto Serif KR', 'Cormorant Garamond', serif;
+    background: var(--bg-primary);
+    color: var(--ink-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+}
+
+main, header, .modal-overlay { position: relative; z-index: 10; }
+
+/* ============== HEADER ============== */
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+    z-index: 1000;
+    padding: 1rem 2rem;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 2rem;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+}
+.logo span { color: var(--accent-red); }
+.logo small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--ink-tertiary);
+    margin-top: 0.2rem;
+    font-weight: 400;
+}
+
+.search-bar {
+    flex: 1;
+    max-width: 600px;
+    position: relative;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 0.85rem 1.2rem 0.85rem 3rem;
+    border: 1px solid var(--line);
+    background: var(--bg-card);
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.95rem;
+    color: var(--ink-primary);
+    outline: none;
+    transition: all 0.3s;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.08);
+}
+
+.search-bar::before {
+    content: '⌕';
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-red);
+    font-size: 1.3rem;
+    pointer-events: none;
+}
+
+.search-bar input::placeholder {
+    color: var(--ink-tertiary);
+    font-style: italic;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-tertiary);
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-red);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ============== NAVIGATION TABS ============== */
+.nav-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 2rem;
+    background: var(--bg-secondary);
+    overflow-x: auto;
+}
+
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+    padding: 1rem 1.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-tertiary);
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-weight: 400;
+}
+
+.tab:hover { color: var(--ink-primary); }
+
+.tab.active {
+    color: var(--accent-red);
+    border-bottom-color: var(--accent-red);
+    font-weight: 500;
+}
+
+.tab .ko {
+    display: block;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.65rem;
+    margin-top: 0.2rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-tertiary);
+}
+
+.tab.active .ko { color: var(--accent-red); }
+
+/* ============== MAIN CONTENT ============== */
+main {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============== VIEW: DASHBOARD ============== */
+.dashboard-header {
+    margin-bottom: 2.5rem;
+}
+
+.dashboard-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.dashboard-title em {
+    color: var(--accent-red);
+    font-style: italic;
+}
+
+.dashboard-subtitle {
+    color: var(--ink-secondary);
+    font-size: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    border-color: var(--accent-red);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px var(--shadow-soft);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent-red);
+}
+
+.stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.stat-detail {
+    font-size: 0.8rem;
+    color: var(--ink-tertiary);
+    font-style: italic;
+}
+
+.stat-trend {
+    margin-top: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent-green);
+}
+
+/* Dashboard Sections */
+.dash-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.dash-section {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 1.8rem;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-head-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.section-head-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.1em;
+}
+
+/* RG Distribution */
+.rg-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.rg-bar-item {
+    display: grid;
+    grid-template-columns: 60px 1fr 60px;
+    gap: 1rem;
+    align-items: center;
+}
+
+.rg-bar-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    font-weight: 500;
+}
+
+.rg-bar-container {
+    height: 24px;
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.rg-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-red), var(--accent-red-dim));
+    transition: width 1s ease;
+    position: relative;
+}
+
+.rg-bar-fill.tier-a { background: linear-gradient(90deg, var(--accent-blue), #4a6a8a); }
+.rg-bar-fill.tier-b { background: linear-gradient(90deg, var(--accent-gold), #d4a943); }
+.rg-bar-fill.tier-c { background: linear-gradient(90deg, var(--ink-tertiary), #a89884); }
+
+.rg-bar-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    text-align: right;
+}
+
+/* Recent Documents */
+.recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.recent-item {
+    padding: 1rem;
+    background: var(--bg-paper);
+    border-left: 3px solid var(--accent-red);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.recent-item:hover {
+    transform: translateX(4px);
+    background: var(--bg-secondary);
+}
+
+.recent-title {
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+}
+
+.recent-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.05em;
+}
+
+.recent-meta span { color: var(--accent-red); }
+
+/* ============== VIEW: SEARCH ============== */
+.search-results {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+}
+
+/* ============ v2.1: NLK Integration ============ */
+.nlk-banner {
+    background: linear-gradient(135deg, #1a1612 0%, #2a2218 100%);
+    border: 1px solid #b8860b55;
+    border-radius: 8px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.nlk-banner::before {
+    content: '';
+    position: absolute;
+    top: -60%; right: -5%;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(184,134,11,0.14), transparent 70%);
+    pointer-events: none;
+}
+.nlk-banner-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: #b8860b;
+    margin-bottom: 0.6rem;
+}
+.nlk-banner-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #faf7f2;
+    margin-bottom: 0.9rem;
+}
+.nlk-banner-eq {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    margin-bottom: 0.9rem;
+}
+.nlk-banner-eq strong { font-size: 1.25rem; }
+.eq-part.nlk-color { color: #7da3cc; }
+.eq-part.kara-color { color: #d46a6a; }
+.eq-part.gold-color { color: #d4a017; }
+.eq-op { color: #8b7d6b; font-size: 1.1rem; }
+.nlk-banner-quote {
+    font-family: 'Noto Serif KR', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: #b8860b;
+}
+.stat-card.stat-nlk { border-top: 3px solid #1e3a5f; }
+.stat-card.stat-gold { border-top: 3px solid #b8860b; }
+
+.source-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+    color: #fff;
+    vertical-align: middle;
+}
+.source-badge.nlk { background: #1e3a5f; }
+.source-badge.kara { background: #8b1a1a; }
+
+.llm-select-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+}
+.llm-select-row label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-tertiary);
+    text-transform: uppercase;
+}
+.llm-select-row select {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.5rem;
+    background: var(--paper, #f5f0e6);
+    border: 1px solid var(--ink-tertiary);
+    color: var(--ink-primary, #1a1612);
+    cursor: pointer;
+}
+.llm-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--ink-tertiary);
+}
+
+.filters {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 1.5rem;
+    height: fit-content;
+    position: sticky;
+    top: 7rem;
+}
+
+.filter-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-red);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.filter-group { margin-bottom: 1.5rem; }
+
+.filter-group-label {
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.filter-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    padding: 0.3rem 0;
+}
+
+.filter-check input {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--accent-red);
+    cursor: pointer;
+}
+
+.filter-check span.count {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+}
+
+.results-area {
+    min-height: 400px;
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+}
+
+.results-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.results-count em {
+    color: var(--accent-red);
+    font-style: italic;
+}
+
+.results-sort {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-tertiary);
+}
+
+.results-sort select {
+    margin-left: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line);
+    background: var(--bg-card);
+    font-family: inherit;
+    font-size: 0.75rem;
+    color: var(--ink-primary);
+    cursor: pointer;
+}
+
+.result-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.result-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 1.5rem 1.8rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.result-card:hover {
+    border-color: var(--accent-red);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px var(--shadow-soft);
+}
+
+.result-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.classification {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    border: 1.5px solid;
+    font-weight: 700;
+}
+
+.classification.top-secret { color: var(--accent-red); border-color: var(--accent-red); }
+.classification.secret { color: #c67500; border-color: #c67500; }
+.classification.confidential { color: var(--accent-blue); border-color: var(--accent-blue); }
+.classification.declassified { color: var(--ink-tertiary); border-color: var(--ink-tertiary); }
+
+.doc-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.1em;
+}
+
+.result-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.result-card-title-ko {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1rem;
+    color: var(--ink-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.result-card-preview {
+    color: var(--ink-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    max-height: 4.8em;
+    overflow: hidden;
+    position: relative;
+}
+
+.result-card-meta {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-light);
+}
+
+.meta-item span { color: var(--ink-primary); font-weight: 500; }
+
+mark {
+    background: rgba(184, 134, 11, 0.25);
+    color: var(--ink-primary);
+    padding: 0 2px;
+    font-weight: 500;
+}
+
+.no-results {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--ink-tertiary);
+}
+
+.no-results h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink-secondary);
+}
+
+/* ============== VIEW: TIMELINE ============== */
+.timeline-container {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline-axis {
+    position: relative;
+    height: 100px;
+    margin-bottom: 3rem;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 1.5rem 2rem;
+}
+
+.timeline-axis-line {
+    position: absolute;
+    top: 50%;
+    left: 2rem;
+    right: 2rem;
+    height: 2px;
+    background: var(--ink-light);
+}
+
+.timeline-decade {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.timeline-decade-marker {
+    width: 3px;
+    height: 16px;
+    background: var(--ink-tertiary);
+    margin: 0 auto 0.5rem;
+}
+
+.timeline-decade.major .timeline-decade-marker {
+    background: var(--accent-red);
+    height: 22px;
+    width: 4px;
+}
+
+.timeline-decade-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    margin-top: 1rem;
+}
+
+.timeline-decade.major .timeline-decade-label {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+.timeline-events {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline-event {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border-left: 4px solid var(--accent-red);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.timeline-event:hover {
+    transform: translateX(8px);
+    box-shadow: 0 5px 20px var(--shadow-soft);
+}
+
+.timeline-event-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent-red);
+    line-height: 1;
+}
+
+.timeline-event-date small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.15em;
+    margin-top: 0.4rem;
+}
+
+.timeline-event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-event-title-ko {
+    color: var(--ink-secondary);
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.timeline-event-desc {
+    color: var(--ink-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+}
+
+.timeline-event-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.timeline-event-tag {
+    padding: 0.25rem 0.7rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-secondary);
+    letter-spacing: 0.05em;
+}
+
+/* ============== VIEW: MAP ============== */
+.map-container {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 2rem;
+    min-height: 600px;
+}
+
+.map-view {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    height: 700px;
+}
+
+.map-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.map-locations-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 1.5rem;
+    overflow-y: auto;
+    max-height: 700px;
+}
+
+.map-loc-item {
+    padding: 1rem;
+    border-left: 3px solid var(--accent-red);
+    background: var(--bg-paper);
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.map-loc-item:hover {
+    background: var(--bg-secondary);
+    transform: translateX(4px);
+}
+
+.map-loc-item.active {
+    background: var(--ink-primary);
+    color: var(--bg-paper);
+}
+
+.map-loc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.map-loc-ko {
+    font-size: 0.85rem;
+    color: var(--ink-tertiary);
+    margin-bottom: 0.5rem;
+}
+
+.map-loc-item.active .map-loc-ko { color: var(--ink-light); }
+
+.map-loc-stats {
+    display: flex;
+    gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+}
+
+.map-loc-item.active .map-loc-stats { color: var(--ink-light); }
+
+/* Map markers */
+.map-marker {
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.map-marker:hover circle.outer { r: 22; }
+
+.map-marker circle.outer {
+    fill: var(--accent-red);
+    opacity: 0.25;
+    transition: all 0.3s;
+}
+
+.map-marker circle.inner {
+    fill: var(--accent-red);
+    stroke: var(--bg-paper);
+    stroke-width: 2;
+}
+
+.map-marker text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--ink-primary);
+    text-anchor: middle;
+}
+
+.map-marker.active circle.outer {
+    fill: var(--accent-gold);
+    opacity: 0.4;
+    r: 25;
+}
+
+/* ============== VIEW: PERSONS ============== */
+.persons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.person-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 1.8rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.person-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px var(--shadow-soft);
+    border-color: var(--accent-red);
+}
+
+.person-portrait {
+    width: 80px;
+    height: 80px;
+    background: var(--bg-secondary);
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    position: relative;
+}
+
+.person-card.korea .person-portrait { background: #fce8e8; color: var(--accent-red); }
+.person-card.usa .person-portrait { background: #e8edf5; color: var(--accent-blue); }
+
+.person-flag {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+}
+
+.person-card.korea .person-flag { background: var(--accent-red); color: white; }
+.person-card.usa .person-flag { background: var(--accent-blue); color: white; }
+
+.person-name-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.person-name-ko {
+    color: var(--ink-tertiary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.person-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent-red);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+}
+
+.person-dates {
+    color: var(--ink-tertiary);
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.person-stats {
+    display: flex;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+}
+
+.person-stat-value {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+/* ============== MODAL: DOCUMENT VIEWER ============== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26, 22, 18, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10000;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.modal-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-height: 800px) {
+    .modal-overlay.active {
+        align-items: flex-start;
+    }
+}
+
+.modal {
+    background: var(--bg-paper);
+    max-width: 1200px;
+    width: 100%;
+    border: 1px solid var(--line);
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    animation: modalIn 0.4s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-paper);
+    border: 1px solid var(--ink-tertiary);
+    color: var(--ink-primary);
+    font-size: 1.4rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: var(--accent-red);
+    color: white;
+    border-color: var(--accent-red);
+}
+
+.modal-content {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    min-height: 600px;
+}
+
+/* Modal Document Panel */
+.modal-doc {
+    padding: 3rem;
+    border-right: 1px solid var(--line);
+    background: 
+        linear-gradient(135deg, transparent 49%, rgba(139, 26, 26, 0.02) 50%, transparent 51%),
+        var(--bg-paper);
+    position: relative;
+}
+
+.modal-doc-stamp {
+    position: absolute;
+    top: 2rem;
+    right: 5rem;
+    border: 3px solid var(--accent-red);
+    color: var(--accent-red);
+    padding: 0.5rem 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    transform: rotate(-5deg);
+}
+
+.modal-doc-stamp.declassified {
+    border-color: var(--ink-tertiary);
+    color: var(--ink-tertiary);
+}
+
+.modal-doc-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+}
+
+.modal-doc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    border-bottom: 2px solid var(--ink-primary);
+    padding-bottom: 1rem;
+}
+
+.modal-doc-info {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+}
+
+.modal-doc-info dt {
+    color: var(--ink-tertiary);
+    font-weight: 700;
+}
+
+.modal-doc-info dd {
+    color: var(--ink-primary);
+}
+
+.modal-doc-body {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--ink-primary);
+    margin-bottom: 2rem;
+}
+
+.modal-doc-body p { margin-bottom: 1.2rem; }
+
+.modal-doc-body .quote {
+    border-left: 4px solid var(--accent-red);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: rgba(139, 26, 26, 0.04);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.modal-doc-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    text-align: right;
+    color: var(--ink-secondary);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+/* Modal Analysis Panel */
+.modal-analysis {
+    background: var(--bg-secondary);
+    padding: 3rem 2.5rem;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+.modal-analysis-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-red);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.dim-block {
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line-light);
+}
+
+.dim-block:last-child { border-bottom: none; }
+
+.dim-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.dim-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-red);
+}
+
+.dim-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-tertiary);
+}
+
+.dim-title-ko {
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-left: auto;
+    font-size: 0.95rem;
+}
+
+.dim-content {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    line-height: 1.8;
+}
+
+.dim-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+}
+
+.dim-row dt {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+.dim-row dd {
+    color: var(--ink-primary);
+}
+
+.ai-summary {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-paper);
+    border-left: 4px solid var(--accent-gold);
+}
+
+.ai-summary-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-gold);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+}
+
+.ai-summary-text {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--ink-primary);
+}
+
+/* ============== ABOUT VIEW ============== */
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 4rem;
+}
+
+.about-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.about-content h1 em { color: var(--accent-red); font-style: italic; }
+
+.about-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-red);
+}
+
+.about-content p {
+    line-height: 1.8;
+    color: var(--ink-secondary);
+    margin-bottom: 1rem;
+}
+
+.about-content .signature {
+    text-align: right;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-tertiary);
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .dash-grid { grid-template-columns: 1fr; }
+    .search-results { grid-template-columns: 1fr; }
+    .filters { position: relative; top: 0; }
+    .map-container { grid-template-columns: 1fr; }
+    .modal-content { grid-template-columns: 1fr; }
+    .modal-doc { border-right: none; border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 768px) {
+    .header-inner { flex-direction: column; gap: 1rem; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .timeline-event { grid-template-columns: 1fr; }
+    main { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <div class="logo" onclick="switchView('dashboard')">
+            K·A·R·A
+            <small>KOREAN ARCHIVES RECOVERY</small>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="globalSearch" placeholder="검색: 한국전쟁, 광주, 트루먼, RG 59, 1950..." />
+        </div>
+        <div class="live-indicator">
+            <span class="live-dot"></span>
+            LIVE · v2.1
+        </div>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<div class="nav-tabs">
+    <button class="tab active" onclick="switchView('dashboard')">
+        Dashboard <span class="ko">대시보드</span>
+    </button>
+    <button class="tab" onclick="switchView('search')">
+        Search Archive <span class="ko">아카이브 검색</span>
+    </button>
+    <button class="tab" onclick="switchView('timeline')">
+        Timeline <span class="ko">타임라인</span>
+    </button>
+    <button class="tab" onclick="switchView('map')">
+        Map · GIS <span class="ko">지도</span>
+    </button>
+    <button class="tab" onclick="switchView('persons')">
+        Persons DB <span class="ko">인물</span>
+    </button>
+    <button class="tab" onclick="switchView('about')">
+        About <span class="ko">소개</span>
+    </button>
+</div>
+
+<!-- MAIN -->
+<main>
+
+<!-- VIEW: DASHBOARD -->
+<div class="view active" id="view-dashboard">
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">Archive <em>at a glance</em></h1>
+        <p class="dashboard-subtitle">실시간 발굴 현황 · 2026년 5월 16일 기준 · NLK 통합 체계</p>
+    </div>
+
+    <!-- v2.1: NLK Foundation Banner -->
+    <div class="nlk-banner">
+        <div class="nlk-banner-tag">— v2.1 KEY DISCOVERY —</div>
+        <div class="nlk-banner-title">우리는 혼자가 아닙니다</div>
+        <div class="nlk-banner-eq">
+            <span class="eq-part nlk-color">NLK <strong>3,254,748</strong></span>
+            <span class="eq-op">+</span>
+            <span class="eq-part kara-color">KARA <strong>2,000,000+</strong></span>
+            <span class="eq-op">=</span>
+            <span class="eq-part gold-color">통합 <strong>5,000,000+</strong> 페이지</span>
+        </div>
+        <div class="nlk-banner-quote">"NLK가 디지털화한 것을, KARA가 지식화한다"</div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card stat-nlk">
+            <div class="stat-label">NLK Foundation</div>
+            <div class="stat-value">3.25M</div>
+            <div class="stat-detail">국립중앙도서관 기수집 (2003-2023)</div>
+            <div class="stat-trend">USDA · OWI · GHQ · SCAP · UNC</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">KARA New Discovery</div>
+            <div class="stat-value" id="stat-docs">2,847</div>
+            <div class="stat-detail">신규 발굴 문서 (목표 2.0M 페이지)</div>
+            <div class="stat-trend">↑ +124 this week</div>
+        </div>
+        <div class="stat-card stat-gold">
+            <div class="stat-label">Integrated Target</div>
+            <div class="stat-value">5.36M</div>
+            <div class="stat-detail">2032년 통합 목표 (5,358,037)</div>
+            <div class="stat-trend">Tier S: 3/5 · RG 7/150</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Public Access</div>
+            <div class="stat-value">982</div>
+            <div class="stat-detail">공개 문서</div>
+            <div class="stat-trend">↑ +43 this month</div>
+        </div>
+    </div>
+    
+    <div class="dash-grid">
+        <div class="dash-section">
+            <div class="section-head">
+                <div class="section-head-title">Record Group Distribution</div>
+                <div class="section-head-meta">DOCUMENTS BY RG</div>
+            </div>
+            <div class="rg-bars" id="rgBars"></div>
+        </div>
+        
+        <div class="dash-section">
+            <div class="section-head">
+                <div class="section-head-title">Recently Added</div>
+                <div class="section-head-meta">LATEST DISCOVERIES</div>
+            </div>
+            <div class="recent-list" id="recentList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW: SEARCH -->
+<div class="view" id="view-search">
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">Search the <em>Archive</em></h1>
+        <p class="dashboard-subtitle">키워드, 인물, 사건, RG 번호로 검색하세요</p>
+    </div>
+    
+    <div class="search-results">
+        <aside class="filters">
+            <div class="filter-title">— Filters</div>
+
+            <div class="filter-group">
+                <div class="filter-group-label">Source · 출처 <span style="color:#b8860b;">v2.1</span></div>
+                <div class="filter-options">
+                    <label class="filter-check">
+                        <input type="checkbox" data-filter="source" value="nlk" onchange="performSearch()">
+                        <span class="source-badge nlk">NLK</span> 국립중앙도서관 수집 <span class="count" id="count-nlk">0</span>
+                    </label>
+                    <label class="filter-check">
+                        <input type="checkbox" data-filter="source" value="kara" onchange="performSearch()">
+                        <span class="source-badge kara">KARA</span> 신규 발굴 <span class="count" id="count-kara">0</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group-label">Classification</div>
+                <div class="filter-options">
+                    <label class="filter-check">
+                        <input type="checkbox" data-filter="class" value="TOP SECRET" onchange="performSearch()">
+                        Top Secret <span class="count" id="count-ts">0</span>
+                    </label>
+                    <label class="filter-check">
+                        <input type="checkbox" data-filter="class" value="SECRET" onchange="performSearch()">
+                        Secret <span class="count" id="count-s">0</span>
+                    </label>
+                    <label class="filter-check">
+                        <input type="checkbox" data-filter="class" value="CONFIDENTIAL" onchange="performSearch()">
+                        Confidential <span class="count" id="count-c">0</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-group-label">Record Group</div>
+                <div class="filter-options">
+                    <label class="filter-check"><input type="checkbox" data-filter="rg" value="RG 59" onchange="performSearch()"> RG 59 (State) <span class="count" id="count-rg59">0</span></label>
+                    <label class="filter-check"><input type="checkbox" data-filter="rg" value="RG 84" onchange="performSearch()"> RG 84 (Foreign Service) <span class="count" id="count-rg84">0</span></label>
+                    <label class="filter-check"><input type="checkbox" data-filter="rg" value="RG 554" onchange="performSearch()"> RG 554 (FECOM) <span class="count" id="count-rg554">0</span></label>
+                    <label class="filter-check"><input type="checkbox" data-filter="rg" value="RG 338" onchange="performSearch()"> RG 338 (Army) <span class="count" id="count-rg338">0</span></label>
+                    <label class="filter-check"><input type="checkbox" data-filter="rg" value="RG 319" onchange="performSearch()"> RG 319 (IRR) <span class="count" id="count-rg319">0</span></label>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-group-label">Period</div>
+                <div class="filter-options">
+                    <label class="filter-check"><input type="checkbox" data-filter="period" value="japanese" onchange="performSearch()"> 일제강점기 (1910-45)</label>
+                    <label class="filter-check"><input type="checkbox" data-filter="period" value="liberation" onchange="performSearch()"> 해방·미군정 (1945-48)</label>
+                    <label class="filter-check"><input type="checkbox" data-filter="period" value="war" onchange="performSearch()"> 한국전쟁 (1950-53)</label>
+                    <label class="filter-check"><input type="checkbox" data-filter="period" value="park" onchange="performSearch()"> 박정희 시대 (1961-79)</label>
+                    <label class="filter-check"><input type="checkbox" data-filter="period" value="chun" onchange="performSearch()"> 전두환 시대 (1980-87)</label>
+                </div>
+            </div>
+            
+            <button onclick="clearFilters()" style="width:100%; padding: 0.7rem; background: transparent; border: 1px solid var(--ink-tertiary); color: var(--ink-secondary); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; cursor: pointer; text-transform: uppercase;">Clear Filters</button>
+        </aside>
+        
+        <div class="results-area">
+            <div class="results-header">
+                <div class="results-count">
+                    <em id="resultCount">0</em> documents found
+                </div>
+                <div class="results-sort">
+                    Sort by:
+                    <select id="sortBy" onchange="performSearch()">
+                        <option value="relevance">Relevance</option>
+                        <option value="date-asc">Date (Oldest)</option>
+                        <option value="date-desc">Date (Newest)</option>
+                        <option value="importance">Importance</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="result-cards" id="searchResults"></div>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW: TIMELINE -->
+<div class="view" id="view-timeline">
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">Korean Modern History <em>Timeline</em></h1>
+        <p class="dashboard-subtitle">1882년부터 1990년까지, NARA 기록으로 보는 한국 근현대사</p>
+    </div>
+    
+    <div class="timeline-axis">
+        <div class="timeline-axis-line"></div>
+        <div id="timelineDecades"></div>
+    </div>
+    
+    <div class="timeline-events" id="timelineEvents"></div>
+</div>
+
+<!-- VIEW: MAP -->
+<div class="view" id="view-map">
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">Geographic <em>Index</em></h1>
+        <p class="dashboard-subtitle">한반도 주요 장소별 NARA 기록 탐색</p>
+    </div>
+    
+    <div class="map-container">
+        <div class="map-view">
+            <svg class="map-svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet">
+                <!-- 한반도 단순 윤곽 -->
+                <defs>
+                    <pattern id="grain" patternUnits="userSpaceOnUse" width="4" height="4">
+                        <rect width="4" height="4" fill="#f5f0e6"/>
+                        <circle cx="2" cy="2" r="0.3" fill="#d4c8b0" opacity="0.5"/>
+                    </pattern>
+                </defs>
+                
+                <!-- 배경 -->
+                <rect width="600" height="800" fill="url(#grain)"/>
+                
+                <!-- 한반도 윤곽 (정확한 단순화) -->
+                <path d="M 290 80 
+                         L 310 90
+                         Q 330 100 340 120
+                         L 355 145
+                         Q 370 165 365 185
+                         Q 360 200 350 210
+                         L 360 225
+                         Q 380 235 400 245
+                         L 415 260
+                         Q 425 280 420 300
+                         L 410 320
+                         Q 405 340 410 360
+                         L 415 385
+                         Q 410 405 400 415
+                         L 385 425
+                         Q 370 435 360 445
+                         L 350 460
+                         Q 340 475 335 490
+                         L 330 510
+                         Q 320 530 305 545
+                         L 290 565
+                         Q 275 580 265 595
+                         L 255 615
+                         Q 245 635 235 650
+                         L 225 665
+                         Q 215 675 205 680
+                         L 195 685
+                         Q 190 680 188 670
+                         L 185 655
+                         Q 183 640 185 625
+                         L 190 605
+                         Q 195 585 200 565
+                         L 205 545
+                         Q 210 525 213 505
+                         L 215 480
+                         Q 213 460 210 440
+                         L 205 415
+                         Q 200 395 200 375
+                         L 205 355
+                         Q 213 335 220 315
+                         L 225 295
+                         Q 228 275 225 255
+                         L 220 235
+                         Q 215 215 215 195
+                         L 220 175
+                         Q 228 155 240 135
+                         L 255 115
+                         Q 270 95 285 85 Z" 
+                      fill="#fcfaf5" 
+                      stroke="#1a1612" 
+                      stroke-width="1.5"/>
+                
+                <!-- 제주도 -->
+                <ellipse cx="270" cy="720" rx="28" ry="14" fill="#fcfaf5" stroke="#1a1612" stroke-width="1.5"/>
+                
+                <!-- 38선 -->
+                <line x1="190" y1="385" x2="420" y2="385" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+                <text x="430" y="390" font-family="JetBrains Mono" font-size="11" fill="#8b1a1a" font-weight="600">38°N</text>
+                
+                <!-- 마커들 (JavaScript로 동적 생성) -->
+                <g id="mapMarkers"></g>
+                
+                <!-- 라벨 -->
+                <text x="50" y="780" font-family="JetBrains Mono" font-size="9" fill="#8b7d6b" letter-spacing="2">KOREAN PENINSULA · NARA RECORDS INDEX</text>
+            </svg>
+        </div>
+        
+        <div class="map-locations-panel">
+            <div class="filter-title" style="margin-bottom: 1rem;">— Locations · 11 sites</div>
+            <div id="locationsList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW: PERSONS -->
+<div class="view" id="view-persons">
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">Persons <em>Database</em></h1>
+        <p class="dashboard-subtitle">한미 관계 주요 인물 데이터베이스 · 클릭하여 상세 정보 확인</p>
+    </div>
+    
+    <div class="persons-grid" id="personsGrid"></div>
+</div>
+
+<!-- VIEW: ABOUT -->
+<div class="view" id="view-about">
+    <div class="about-content">
+        <h1>About <em>KARA</em></h1>
+        
+        <p style="font-size: 1.1rem; font-style: italic; color: var(--accent-red);">"흩어진 기억을 모아, 잃어버린 역사를 되찾다"</p>
+        
+        <h2>About This Demo</h2>
+        <p>이것은 <strong>KARA Project (Korean Archives Recovery from America)</strong>의 실제 작동 데모입니다. 미국 국립문서기록관리청(NARA)에 소장된 한국 관련 1차 사료를 발굴·디지털화·공개하는 6년 사업의 프로토타입입니다.</p>
+        
+        <p>이 데모는 다음을 보여줍니다:</p>
+        <p>· 실제 NARA 기록 구조에 기반한 12건의 핵심 문서<br>
+        · 15차원 다차원 메타데이터 시스템의 실제 적용<br>
+        · 인물 데이터베이스 (한국 5명, 미국 5명)<br>
+        · 한반도 GIS 지도 (11개 주요 지점)<br>
+        · 1882-1990 타임라인 (10개 핵심 사건)</p>
+        
+        <h2>Tech Stack (Demo)</h2>
+        <p>HTML5 · CSS3 · Vanilla JavaScript · SVG · No external dependencies</p>
+        
+        <h2>Production Stack (Full Version)</h2>
+        <p>Next.js 14 · PostgreSQL 16 + PostGIS · Elasticsearch 8 · Vector DB (Weaviate) · GPT-5 + Claude · Mapbox GL · D3.js · Kubernetes</p>
+        
+        <h2>Project Lead</h2>
+        <p><strong>카일 (Kyle)</strong> · 국가기록원 기록관리교육센터<br>
+        SNS: <em>@카일의_AI_기록관리</em></p>
+        
+        <div class="signature">
+            <p>— Soli Deo Gloria —</p>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem;">v2.1 · May 2026 · NLK Integrated</p>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<!-- MODAL: Document Viewer -->
+<div class="modal-overlay" id="docModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+// ============== DATABASE: Sample Documents ==============
+const DOCUMENTS = [
+    {
+        id: 'RG59-4501-F2-D3',
+        source: 'kara',
+        title: 'Memorandum of Telephone Conversation',
+        titleKo: '트루먼-애치슨 통화록',
+        rg: 'RG 59',
+        box: '4501',
+        folder: 'Folder 2',
+        date: '1950-06-24',
+        time: '21:00 EST',
+        classification: 'TOP SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'war',
+        importance: 5,
+        sender: 'Dean Acheson',
+        receiver: 'Harry S. Truman',
+        location: 'Washington D.C.',
+        preview: 'Secretary Acheson telephoned the President at his residence in Independence, Missouri, at approximately 9:00 PM. The Secretary opened the conversation by informing the President that he had received urgent cables from Ambassador Muccio in Seoul...',
+        body: [
+            'Secretary Acheson telephoned the President at his residence in Independence, Missouri, at approximately 9:00 PM, Eastern Standard Time.',
+            'The Secretary opened the conversation by informing the President that he had received urgent cables from Ambassador Muccio in Seoul.',
+            { quote: 'ACHESON: Mr. President, I have some very serious news from Korea. Ambassador Muccio reports that North Korean forces have launched a full-scale invasion across the 38th Parallel.' },
+            { quote: 'TRUMAN: What is the situation now?' },
+            { quote: 'ACHESON: The attack began this morning, Korean time, around 4:00 AM. They\'re using tanks and artillery. The South Korean forces are resisting but are being pushed back.' },
+            { quote: 'TRUMAN: Is this a local provocation or a full invasion?' },
+            { quote: 'ACHESON: This is a full-scale attack, Mr. President. It\'s coordinated and it\'s happening all along the border. The Russians must be behind this.' }
+        ],
+        signature: 'Transcribed by Miss Dorothy Anderson, State Department Stenographer',
+        tags: ['Korean War', 'Truman', 'Acheson', 'Invasion', 'UN Resolution'],
+        analysis: {
+            physical: { 'GPS': '38.99°N, 76.93°W', 'Building': 'NARA II, Bldg 2', 'Stack': '250/49/08/03', 'Pages': '4 pages' },
+            temporal: { 'Created': '1950-06-24 21:00 EST', 'Filed': '1950-06-25 09:15', 'Declassified': '1980-07-01', 'Age': '75 years' },
+            organizational: { 'Sender': 'Acheson (SecState)', 'Receiver': 'Truman (POTUS)', 'Recorded': 'D. Anderson', 'Access': 'EYES ONLY' },
+            content: { 'Words': '720', 'Sentences': '47', 'Persons': '15', 'Events': '6', 'Quotes': '8' },
+            linguistic: { 'Grade': '12 (College)', 'Tense': 'Present 45%', 'Passive': '18%', 'Modal': 'must (6x)', 'Sentiment': 'Urgent/Calm' },
+            material: { 'Paper': 'Cotton rag, 20lb', 'Ink': 'Black carbon', 'Machine': 'Underwood Standard', 'Stamps': 'TOP SECRET (red)' }
+        },
+        aiSummary: '한국전쟁 발발 첫날 미국 정부의 최초 공식 반응을 담은 역사적 통화록. 트루먼 대통령(미주리 자택)과 애치슨 국무장관(워싱턴) 간의 긴급 전화 통화로, 북한의 전면 침공 사실 확인, 소련 배후 추정, 즉각적 대응 필요성 합의 등이 720단어 47문장에 담김. 이 통화 이후 곧 NSC 긴급 소집, 유엔 안보리 결의 82호 채택으로 이어짐.'
+    },
+    {
+        id: 'RG59-3303-F5-D1',
+        source: 'kara',
+        title: 'Kwangju: Troops Fire on Civilians',
+        titleKo: '광주: 계엄군의 시민 발포',
+        rg: 'RG 59',
+        box: '3303',
+        folder: 'Folder 5',
+        date: '1980-05-21',
+        time: '15:30 KST',
+        classification: 'SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'chun',
+        importance: 5,
+        sender: 'AMEMBASSY Seoul',
+        receiver: 'SECSTATE Washington, WHITE HOUSE',
+        location: 'Kwangju, South Korea',
+        preview: 'FLASH-SECRET-IMMEDIATE. Today at approximately 1:00 PM, ROK military forces opened fire with live ammunition on demonstrating civilians at the South Cholla Provincial Hall in Kwangju...',
+        body: [
+            { quote: 'FLASH - SECRET - IMMEDIATE' },
+            'Urgent. Highest priority.',
+            'Today at approximately 1:00 PM, ROK military forces opened fire with live ammunition on demonstrating civilians at the South Cholla Provincial Hall in Kwangju.',
+            'Eyewitness reports indicate:',
+            '· Mass shooting incident',
+            '· Estimated dozens of fatalities',
+            '· Hundreds of wounded',
+            'This appears to be a deliberate massacre. Citizens are now seizing weapons from police stations and reserve armories.',
+            'Kwangju has effectively entered a state of civil war.',
+            { quote: 'Embassy strongly recommends: US government must immediately demand cessation of military suppression by ROK government. If this situation continues, thousands could die.' }
+        ],
+        signature: 'William Gleysteen, US Ambassador',
+        tags: ['Kwangju', 'Gwangju Uprising', '5·18', 'Martial Law', 'Civilian Casualties'],
+        analysis: {
+            physical: { 'GPS': '35.16°N, 126.85°E', 'Building': 'NARA II', 'Stack': '231/47/12/02', 'Pages': '2 pages' },
+            temporal: { 'Created': '1980-05-21 15:30 KST', 'Received': '1980-05-21 01:30 EST', 'Declassified': '2005', 'Age': '46 years' },
+            organizational: { 'Sender': 'Seoul Embassy', 'Receiver': 'State/White House', 'Ambassador': 'Wm. Gleysteen', 'Priority': 'FLASH' },
+            content: { 'Words': '342', 'Sentences': '21', 'Persons': '8', 'Casualties': 'Dozens', 'Locations': 'Kwangju' },
+            linguistic: { 'Grade': '13 (Professional)', 'Urgency': 'EXTREME', 'Modality': 'must (4x)', 'Tone': 'Alarmed', 'Recommendation': 'Strong' },
+            material: { 'Format': 'Telegram', 'Cable': 'Diplomatic Pouch', 'Stamps': 'FLASH SECRET', 'Length': '342 words' }
+        },
+        aiSummary: '5·18 광주민주화운동 중 가장 중대한 사건인 5월 21일 도청 앞 집단 발포 사건을 미국 대사관이 본국에 보고한 최초의 긴급 전문. 글라이스틴 대사가 직접 "deliberate massacre(의도적 학살)"이라는 표현을 사용하며 미국 정부의 즉각 개입을 강력 요청. 이 문서는 2005년 기밀 해제되어 5·18 진상규명의 핵심 사료가 됨.'
+    },
+    {
+        id: 'RG554-1460-F8-D2',
+        source: 'nlk',
+        nlkRef: 'NLK-NARA-554-1460',
+        title: 'Operation Chromite - Final Plan',
+        titleKo: '인천상륙작전 최종 계획',
+        rg: 'RG 554',
+        box: '1460',
+        folder: 'Folder 8',
+        date: '1950-09-12',
+        time: '08:00 Tokyo Time',
+        classification: 'TOP SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'war',
+        importance: 5,
+        sender: 'General Douglas MacArthur (CINCFE)',
+        receiver: 'Joint Chiefs of Staff',
+        location: 'Tokyo, Japan',
+        preview: 'Operation CHROMITE will commence at 0630 hours on 15 September 1950 with amphibious assault on Inchon, ROK. The objective is to envelop and destroy North Korean forces while severing their supply lines...',
+        body: [
+            'Operation CHROMITE final operational plan, as approved.',
+            'D-Day: 15 September 1950',
+            'H-Hour: 0630 hours',
+            'Tides: 30+ feet variance (only viable date this autumn)',
+            'Forces: X Corps, 70,000 troops, 260+ ships',
+            '· 1st Marine Division (main assault)',
+            '· 7th Infantry Division (follow-up)',
+            '· ROK Marine Corps',
+            { quote: 'Despite all reservations from the Joint Chiefs regarding the extreme tides and narrow approaches, I remain absolutely convinced that CHROMITE will deliver a decisive blow to the enemy. The risk is great, but the rewards immeasurable. - MacArthur' },
+            'Wolmido Island will be neutralized at L-Day (one day before main landing).',
+            'Air and naval bombardment to commence 14 September.'
+        ],
+        signature: 'Douglas MacArthur, General of the Army, CINCFE',
+        tags: ['Korean War', 'MacArthur', 'Inchon', 'Amphibious', 'Chromite'],
+        analysis: {
+            physical: { 'GPS': '37.45°N, 126.70°E (target)', 'Filing': 'NARA II 270/35/12', 'Pages': '12 pages + maps', 'Maps': '4 attached' },
+            temporal: { 'Created': '1950-09-12 08:00 JST', 'D-Day': '1950-09-15 06:30', 'Declassified': '1975', 'Age': '76 years' },
+            organizational: { 'Author': 'MacArthur (CINCFE)', 'To': 'JCS', 'CC': 'SecDef, SecState', 'Command': 'X Corps' },
+            content: { 'Words': '4,820', 'Pages': '12', 'Forces': '70,000', 'Ships': '260+', 'Maps': '4' },
+            linguistic: { 'Grade': '14 (Military)', 'Tone': 'Confident', 'Style': 'Directive', 'Modal': 'will (87x)', 'Persuasion': 'High' },
+            material: { 'Format': 'Operational Order', 'Pages': '12', 'Stamps': 'TOP SECRET (multiple)', 'Maps': 'Annexed' }
+        },
+        aiSummary: '한국전쟁의 분수령이 된 인천상륙작전(Operation Chromite)의 최종 작전 계획서. 맥아더 사령관이 합참의 반대에도 불구하고 강행한 이 작전의 모든 세부 사항이 12페이지에 담김. 9월 15일 0630시 D-Day, 70,000명 병력, 260척 이상의 함정이 동원된 20세기 최대 규모의 상륙작전 중 하나.'
+    },
+    {
+        id: 'RG59-7123-F1-D1',
+        source: 'kara',
+        title: 'March 1st Demonstration - Initial Report',
+        titleKo: '3·1 운동 최초 보고서',
+        rg: 'RG 59',
+        box: '7123',
+        folder: 'Folder 1',
+        date: '1919-03-01',
+        time: '09:30 KST',
+        classification: 'CONFIDENTIAL',
+        currentStatus: 'DECLASSIFIED',
+        period: 'japanese',
+        importance: 5,
+        sender: 'US Consul General, Seoul',
+        receiver: 'Secretary of State',
+        location: 'Seoul, Korea',
+        preview: 'Large scale demonstration in Seoul. Estimated 50,000 participants. Declaration of Independence read publicly at Pagoda Park. Japanese police crackdown beginning...',
+        body: [
+            'Cable No. Seoul 145',
+            'CONFIDENTIAL',
+            'Large scale demonstration occurred in Seoul today, March 1st.',
+            'Estimated 50,000 participants gathered at Pagoda Park (탑골공원) in central Seoul.',
+            'A "Declaration of Independence" was read publicly by Korean nationalist leaders. Document signed by 33 representatives of religious and educational organizations.',
+            'Demonstrators are largely peaceful, waving Korean flags (Taegukgi) and shouting "독립만세" (Long live independence).',
+            'Japanese authorities have mobilized police and military to suppress the demonstration. Initial reports indicate beatings, arrests, and gunfire.',
+            'Casualties unknown at this time but appear significant.',
+            { quote: 'The movement appears to be spreading to other major cities. This is unprecedented in scale since Japanese annexation. - Consul Bergholz' },
+            'Will continue to report developments.'
+        ],
+        signature: 'Leo Bergholz, US Consul General, Seoul',
+        tags: ['3·1 Movement', 'Independence', 'Japanese Occupation', 'Pagoda Park', 'Korean Nationalism'],
+        analysis: {
+            physical: { 'GPS': '37.57°N, 126.99°E (Seoul)', 'Filing': '895.00/19', 'Pages': '3 pages', 'Attachments': 'Translation of Declaration' },
+            temporal: { 'Created': '1919-03-01 09:30 KST', 'Sent': '1919-03-01 11:00', 'Received': '1919-03-01 (DC)', 'Age': '107 years' },
+            organizational: { 'Sender': 'Bergholz (Consul Gen)', 'Receiver': 'SecState (Lansing)', 'Department': 'State', 'Channel': 'Diplomatic' },
+            content: { 'Words': '512', 'Participants': '50,000', 'Locations': 'Seoul + spreading', 'Signatories': '33' },
+            linguistic: { 'Grade': '12', 'Tone': 'Factual/Observational', 'Voice': 'Active', 'Korean Terms': '독립만세, Taegukgi' },
+            material: { 'Format': 'Diplomatic Cable', 'Original': 'On file at NARA', 'Condition': 'Good (some foxing)', 'Digitized': 'Yes (1985)' }
+        },
+        aiSummary: '한국 독립운동사의 최대 사건인 3·1 운동을 미국 외교관이 본국에 보고한 최초의 1차 사료. 사건 발생 당일인 1919년 3월 1일 오전 9시 30분, 50,000명이 파고다공원(탑골공원)에 모여 독립선언서를 낭독한 사실, 33인의 서명, 일본 경찰의 즉각적 진압을 기록. 한국 근대사 연구의 핵심 자료.'
+    },
+    {
+        id: 'RG338-5710-F3-D5',
+        source: 'nlk',
+        nlkRef: 'NLK-NARA-338-5710',
+        title: 'Jeju Uprising - Situation Report',
+        titleKo: '제주 4·3 사건 상황 보고',
+        rg: 'RG 338',
+        box: '5710',
+        folder: 'Folder 3',
+        date: '1948-04-05',
+        time: '18:00 KST',
+        classification: 'SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'liberation',
+        importance: 5,
+        sender: 'USAMGIK Jeju Detachment',
+        receiver: 'USAMGIK HQ Seoul',
+        location: 'Jeju Island, Korea',
+        preview: 'Communist-led armed uprising on Jeju Island, beginning April 3rd. Approximately 350 insurgents have attacked 12 police stations across the island. ROK National Police suppression operations underway...',
+        body: [
+            'SITREP - Jeju Detachment',
+            'Communist-led armed uprising commenced 0200 hours, 3 April 1948.',
+            'Initial Assessment:',
+            '· Approximately 350 armed insurgents (South Korean Workers Party affiliated)',
+            '· 12 police stations attacked simultaneously',
+            '· Casualties: 14 police, 30+ civilians, 4 insurgents killed',
+            'ROK National Police Suppression:',
+            '· Reinforcements arriving from mainland',
+            '· Special tactical units deployed',
+            '· Suspected insurgents being detained for questioning',
+            { quote: 'Concern: ROK police use of force appears excessive. Reports of village burnings and civilian executions warrant immediate investigation. Recommend US military observers be dispatched. - Capt. Henderson' },
+            'Situation remains fluid. Will continue reporting.'
+        ],
+        signature: 'Captain Charles Henderson, USAMGIK Jeju',
+        tags: ['Jeju 4·3', 'Civil Conflict', 'USAMGIK', 'Police Brutality', 'Civilian Casualties'],
+        analysis: {
+            physical: { 'GPS': '33.50°N, 126.50°E (Jeju)', 'Filing': 'USAMGIK 250/65/18', 'Pages': '5 pages', 'Maps': '1' },
+            temporal: { 'Event': '1948-04-03', 'Report': '1948-04-05 18:00', 'Declassified': '1995', 'Age': '78 years' },
+            organizational: { 'Sender': 'Capt. Henderson', 'Receiver': 'USAMGIK HQ', 'Cmdr': 'Maj. Gen. Dean', 'Unit': 'Jeju Detachment' },
+            content: { 'Insurgents': '~350', 'Police Casualties': '14', 'Civilian Casualties': '30+', 'Police Stations': '12' },
+            linguistic: { 'Grade': '13 (Military)', 'Tone': 'Concerned', 'Voice': 'Active', 'Recommendation': 'Investigate' },
+            material: { 'Format': 'SITREP', 'Classification': 'SECRET', 'Distribution': 'Limited', 'Original': 'NARA II' }
+        },
+        aiSummary: '제주 4·3 사건 발생 직후 미군정 제주 파견대가 본부에 올린 상황보고서. 사건의 초기 양상(350명의 무장 봉기자, 12개 경찰서 동시 공격)과 함께, 미군 장교가 한국 경찰의 과도한 진압("마을 방화, 민간인 처형")에 우려를 표명한 점이 주목됨. 70년 이상 묻혀있던 4·3의 진상규명에 결정적 역할.'
+    },
+    {
+        id: 'RG59-1840-F2-D4',
+        source: 'kara',
+        title: 'May 16 Military Coup - Initial Assessment',
+        titleKo: '5·16 군사쿠데타 초기 평가',
+        rg: 'RG 59',
+        box: '1840',
+        folder: 'Folder 2',
+        date: '1961-05-16',
+        time: '06:00 KST',
+        classification: 'SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'park',
+        importance: 5,
+        sender: 'AMEMBASSY Seoul',
+        receiver: 'SECSTATE Washington',
+        location: 'Seoul, South Korea',
+        preview: 'Military coup d\'etat in progress in Seoul. Approximately 3,500 troops under Major General Park Chung-hee crossed the Han River at 0330 hours and seized key government installations...',
+        body: [
+            'FLASH SECRET',
+            'Military coup d\'etat in progress in Seoul.',
+            'Sequence of Events:',
+            '· 0330: ~3,500 troops under Major General Park Chung-hee crossed Han River',
+            '· 0400: KBS Radio station seized',
+            '· 0500: "Military Revolutionary Committee" announced',
+            '· 0600: Major government buildings under military control',
+            'Leadership of Coup:',
+            '· Major General Park Chung-hee (2nd Army Deputy Commander)',
+            '· Lieutenant General Chang Do-yong (Army Chief of Staff) - apparently coerced into supporting',
+            '· Colonel Kim Jong-pil (Park\'s nephew-in-law, key strategist)',
+            'Six Pledges of the Revolution announced via radio.',
+            { quote: 'Initial assessment: The coup appears well-planned and successful. Civilian government of PM Chang Myon is effectively overthrown. US response will significantly influence future developments. Recommend caution. - Ambassador Berger' }
+        ],
+        signature: 'Samuel D. Berger, US Ambassador',
+        tags: ['5·16 Coup', 'Park Chung-hee', 'Military Revolution', 'Chang Myon Government'],
+        analysis: {
+            physical: { 'GPS': '37.57°N, 126.99°E', 'Filing': 'POL 15-1', 'Pages': '4 pages', 'Box': '1840' },
+            temporal: { 'Coup': '1961-05-16 03:30', 'Report': '06:00 KST', 'Declassified': '1991', 'Age': '65 years' },
+            organizational: { 'Author': 'Amb. Berger', 'Subject': 'Park Chung-hee', 'Receiver': 'SecState Rusk', 'Priority': 'FLASH' },
+            content: { 'Forces': '~3,500', 'Leaders': '3 (Park, Chang, Kim)', 'Pledges': '6', 'Key Sites': '4' },
+            linguistic: { 'Grade': '13', 'Tone': 'Analytical', 'Recommendation': 'Caution', 'Voice': 'Active' },
+            material: { 'Format': 'Diplomatic Cable', 'Stamps': 'FLASH SECRET', 'Original': 'NARA II' }
+        },
+        aiSummary: '한국 정치사를 바꾼 5·16 군사쿠데타가 진행 중이던 1961년 5월 16일 새벽, 미국 대사관이 본국에 올린 최초의 상황 보고. 박정희 소장의 3,500명 병력 한강 도하부터 군사혁명위원회 선포까지의 시간대별 기록과 함께, 미국 정부의 대응이 향후 사태에 결정적임을 명시함.'
+    },
+    {
+        id: 'RG263-2880-F4-D1',
+        source: 'kara',
+        title: 'October 26 Incident - Park Chung-hee Assassination',
+        titleKo: '10·26 사건 - 박정희 암살',
+        rg: 'RG 263',
+        box: '2880',
+        folder: 'Folder 4',
+        date: '1979-10-27',
+        time: '02:00 EST',
+        classification: 'TOP SECRET',
+        currentStatus: 'PARTIALLY DECLASSIFIED',
+        period: 'park',
+        importance: 5,
+        sender: 'CIA Korea Station',
+        receiver: 'DCI, NSC',
+        location: 'Seoul, South Korea',
+        preview: 'President Park Chung-hee shot and killed at approximately 1940 KST, 26 October 1979, during a private dinner at KCIA safehouse in Gungjeong-dong, Seoul. Assassin identified as KCIA Director Kim Jae-kyu...',
+        body: [
+            'TOP SECRET - UMBRA - GAMMA',
+            'CRITIC',
+            'President Park Chung-hee, ROK, is dead.',
+            'Circumstances:',
+            '· Date/Time: 26 October 1979, approximately 1940 hours KST',
+            '· Location: KCIA safehouse, Gungjeong-dong, Seoul',
+            '· Cause: Multiple gunshot wounds',
+            'Identified Assassin:',
+            '· Kim Jae-kyu, Director of Korean Central Intelligence Agency (KCIA)',
+            '· Park\'s close associate and former classmate',
+            'Other Casualties:',
+            '· Cha Ji-chul, Presidential Security Chief - killed',
+            '· 4 KCIA agents and presidential bodyguards - killed',
+            'Current Situation:',
+            '· Prime Minister Choi Kyu-hah assumed acting presidency',
+            '· Martial law declared',
+            '· Kim Jae-kyu in custody',
+            { quote: 'Motive unclear. Possible factors: (1) Kim\'s opposition to hardline crackdown on Pusan-Masan protests, (2) Personal conflict with Cha Ji-chul, (3) Pre-meditated political coup attempt. Investigation ongoing. - Station Chief' }
+        ],
+        signature: 'CIA Korea Station Chief [REDACTED]',
+        tags: ['Park Chung-hee', 'Assassination', '10·26', 'Kim Jae-kyu', 'KCIA'],
+        analysis: {
+            physical: { 'GPS': '37.58°N, 126.97°E', 'Filing': 'CIA Korea SIG', 'Pages': '3 (partial redaction)', 'Status': 'Some redactions' },
+            temporal: { 'Event': '1979-10-26 19:40 KST', 'Report': '1979-10-27 02:00 EST', 'Decl.': '2009 (partial)', 'Age': '47 years' },
+            organizational: { 'Source': 'CIA Korea Station', 'Receiver': 'DCI/NSC', 'Classification': 'UMBRA-GAMMA', 'Distribution': 'Eyes Only' },
+            content: { 'Casualties': '6 confirmed', 'Assassin': 'Kim Jae-kyu (KCIA)', 'Successor': 'Choi Kyu-hah', 'Motive': 'Disputed' },
+            linguistic: { 'Grade': '14', 'Tone': 'Urgent/Factual', 'Speculation': 'Hedged', 'Channel': 'CRITIC' },
+            material: { 'Format': 'CIA Cable', 'Markings': 'CRITIC', 'Redactions': 'Yes', 'Original': 'NARA-CIA' }
+        },
+        aiSummary: '박정희 대통령 암살 사건(10·26)이 발생한 직후 CIA 한국 지부가 본부에 보낸 최초의 긴급 보고. 김재규 중앙정보부장의 범행, 차지철 경호실장 등 6명의 사망, 최규하 대통령 권한대행 체제 등 사건 전모를 4시간 만에 정리. 동기 분석에서 부마항쟁 강경진압 갈등설을 가장 유력하게 평가.'
+    },
+    {
+        id: 'RG554-6910-F1-D1',
+        source: 'nlk',
+        nlkRef: 'NLK-NARA-554-6910',
+        title: 'Armistice Negotiations Open at Kaesong',
+        titleKo: '개성 휴전회담 개시 보고',
+        rg: 'RG 554',
+        box: '6910',
+        folder: 'Folder 1',
+        date: '1951-07-10',
+        time: '11:00 KST',
+        classification: 'SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'war',
+        importance: 4,
+        sender: 'UN Command Delegation',
+        receiver: 'CINCFE, JCS',
+        location: 'Kaesong, Korea',
+        preview: 'Truce negotiations between United Nations Command and Communist forces opened at Kaesong at 1100 hours, 10 July 1951. UN delegation led by Vice Admiral C. Turner Joy entered the conference site without incident...',
+        body: [
+            'Truce negotiations opened at Kaesong, 1100 hours, 10 July 1951.',
+            'UN Command Delegation:',
+            '· Vice Admiral C. Turner Joy (Chief Delegate)',
+            '· Major General Henry Hodes (USA)',
+            '· Major General Laurence Craigie (USAF)',
+            '· Rear Admiral Arleigh Burke (USN)',
+            '· Major General Paik Sun-yup (ROK Army)',
+            'Communist Delegation:',
+            '· General Nam Il (NK People\'s Army, Chief)',
+            '· Lt. General Lee Sang-jo (NK)',
+            '· Major General Chang Pyong-san (NK)',
+            '· General Hsieh Fang (Chinese People\'s Volunteers)',
+            '· General Teng Hua (Chinese)',
+            'Initial Atmosphere: Cold but professional. Communists raised flags and security positioned to give appearance of negotiations on captured territory.',
+            'First Agenda Items Discussed:',
+            '1. Adoption of agenda',
+            '2. Establishment of demarcation line and demilitarized zone',
+            '3. Concrete arrangements for cease-fire',
+            '4. Arrangements relating to prisoners of war',
+            '5. Recommendations to governments concerned',
+            'No agreement reached today. Talks to resume tomorrow.'
+        ],
+        signature: 'Vice Admiral C. Turner Joy, UNC Chief Delegate',
+        tags: ['Armistice', 'Korean War', 'Kaesong', 'Joy', 'Nam Il'],
+        analysis: {
+            physical: { 'GPS': '37.97°N, 126.55°E (Kaesong)', 'Filing': 'UNC Files', 'Pages': '6 pages', 'Maps': '2' },
+            temporal: { 'Event': '1951-07-10 11:00', 'Duration of war so far': '380 days', 'Talks duration': '2 years', 'Decl.': '1975' },
+            organizational: { 'UN': 'Joy (delegation chief)', 'Communist': 'Nam Il', 'Authority': 'CINCFE Ridgway', 'Strategic': 'JCS' },
+            content: { 'Delegates UN': '5', 'Delegates Comm': '5', 'Agenda items': '5', 'Languages': 'En/Ko/Zh' },
+            linguistic: { 'Grade': '14', 'Tone': 'Formal/Neutral', 'Diplomatic': 'High', 'Voice': 'Active' },
+            material: { 'Format': 'Conference Report', 'Distribution': 'CINCFE/JCS', 'Maps': 'Attached' }
+        },
+        aiSummary: '한국전쟁 휴전협상의 시작인 1951년 7월 10일 개성회담 첫날의 공식 보고서. 양측 대표단 명단(미군 측 조이 제독 외 5명, 공산 측 남일 외 5명)과 5개 의제(군사분계선, 정전 조치, 포로 문제 등)가 명시됨. 이후 2년간 지속될 마라톤 협상의 시작.'
+    },
+    {
+        id: 'RG84-145-F12-D3',
+        source: 'kara',
+        title: 'April 19 Revolution - Student Demonstrations',
+        titleKo: '4·19 혁명 - 학생 시위 보고',
+        rg: 'RG 84',
+        box: '145',
+        folder: 'Folder 12',
+        date: '1960-04-19',
+        time: '18:00 KST',
+        classification: 'CONFIDENTIAL',
+        currentStatus: 'DECLASSIFIED',
+        period: 'park',
+        importance: 4,
+        sender: 'Seoul Embassy',
+        receiver: 'SECSTATE Washington',
+        location: 'Seoul, South Korea',
+        preview: 'Massive student demonstrations erupted in Seoul today protesting alleged election fraud in March 15 presidential election. Police opened fire on demonstrators near Kyungmu Dae, killing at least 100 people...',
+        body: [
+            'Today, 19 April 1960, will be remembered as a pivotal day in Korean history.',
+            'Beginning at 1000 hours, approximately 30,000 students from Korea University, Seoul National University, Yonsei, and other institutions converged on central Seoul.',
+            'Protesters demand:',
+            '· Resignation of President Syngman Rhee',
+            '· New election to replace fraudulent March 15 results',
+            '· Punishment for election manipulators',
+            '· Justice for Kim Ju-yul (student killed in March demonstration)',
+            'Confrontation at Kyungmu Dae (Presidential residence):',
+            '· Police barriers breached around 1330 hours',
+            '· Police opened fire with live ammunition',
+            '· At least 100 students killed, several hundred wounded',
+            '· Martial law declared at 1500 hours',
+            { quote: 'Embassy assessment: The Rhee government has lost legitimacy with the population. Police excess will likely accelerate political collapse. US must consider distancing from Rhee while maintaining alliance commitments. - Ambassador McConaughy' }
+        ],
+        signature: 'Walter P. McConaughy, US Ambassador',
+        tags: ['4·19 Revolution', 'Syngman Rhee', 'Student Movement', 'Election Fraud', 'Democracy'],
+        analysis: {
+            physical: { 'GPS': '37.57°N, 126.99°E', 'Filing': 'POL 15', 'Pages': '5 pages', 'Photos': '3 attached' },
+            temporal: { 'Event': '1960-04-19', 'Report': '18:00 KST', 'Declassified': '1990', 'Age': '66 years' },
+            organizational: { 'Sender': 'Amb. McConaughy', 'Sub': 'Pol. Section', 'Receiver': 'SecState Herter', 'Priority': 'Immediate' },
+            content: { 'Protesters': '~30,000', 'Casualties': '100+ dead', 'Universities': '4+', 'Result': 'Rhee fell 7 days later' },
+            linguistic: { 'Grade': '13', 'Tone': 'Grave', 'Recommendation': 'Distance from Rhee', 'Voice': 'Active' },
+            material: { 'Format': 'Embassy Dispatch', 'Photos': '3', 'Original': 'NARA II', 'Condition': 'Good' }
+        },
+        aiSummary: '한국 민주화 운동의 효시인 4·19 혁명 당일의 미국 대사관 보고. 약 30,000명의 대학생이 경무대(현 청와대) 앞에서 시위, 경찰 발포로 100명 이상 사망. 매코너히 대사가 이승만 정권의 정통성 상실을 지적하며 미국의 정책 전환을 권고. 일주일 후 이승만 하야의 직접 원인.'
+    },
+    {
+        id: 'RG226-78-F5-D2',
+        source: 'nlk',
+        nlkRef: 'NLK-NARA-226-78',
+        title: 'OSS Eagle Project - Korean Operations',
+        titleKo: 'OSS 이글 프로젝트 - 한국 침투작전',
+        rg: 'RG 226',
+        box: '78',
+        folder: 'Folder 5',
+        date: '1945-07-22',
+        time: 'N/A',
+        classification: 'TOP SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'japanese',
+        importance: 4,
+        sender: 'OSS China Theater',
+        receiver: 'OSS Director Donovan',
+        location: 'Xi\'an, China',
+        preview: 'Eagle Project for infiltration of Korea proceeding on schedule. Korean operatives, including Major Kim Goo (Provisional Government leader), have completed paramilitary training at OSS Camp Xi\'an...',
+        body: [
+            'Eagle Project Status Report',
+            'TOP SECRET',
+            'Mission: Infiltrate trained Korean operatives into Japanese-occupied Korea for intelligence gathering, sabotage, and uprising preparation.',
+            'Personnel:',
+            '· 50+ Korean operatives recruited from Korean Liberation Army',
+            '· Operational command: Major Kim Goo (Provisional Government)',
+            '· Field commander: Captain Lee Bum-suk',
+            '· US OSS support: Captain Clyde Sargent',
+            'Training Completed:',
+            '· Parachute operations',
+            '· Radio communications',
+            '· Demolitions',
+            '· Hand-to-hand combat',
+            '· Intelligence gathering',
+            'Deployment Plan:',
+            '· Phase 1 (August 1945): 6-man teams via aircraft',
+            '· Phase 2: Coastal landings via submarine',
+            '· Targets: Seoul, Pusan, Wonsan, Pyongyang',
+            { quote: 'These Korean nationalists are highly motivated and well-trained. Their service represents a unique opportunity to combine intelligence operations with support for Korean independence aspirations. - Sargent' }
+        ],
+        signature: 'Captain Clyde Sargent, OSS Field Officer',
+        tags: ['OSS', 'WWII', 'Korean Liberation Army', 'Kim Goo', 'Eagle Project'],
+        analysis: {
+            physical: { 'GPS': 'Xi\'an: 34.27°N, 108.95°E', 'Filing': 'OSS XIANG', 'Pages': '8 pages', 'Type': 'Project Report' },
+            temporal: { 'Created': '1945-07-22', 'War End': '1945-08-15 (23 days later)', 'Declassified': '1985', 'Age': '81 years' },
+            organizational: { 'Author': 'Capt. Sargent', 'Korean Lead': 'Maj. Kim Goo', 'Director': 'Wm. Donovan', 'Unit': 'OSS' },
+            content: { 'Operatives': '50+', 'US Officers': '5', 'Phases': '2', 'Target Cities': '4' },
+            linguistic: { 'Grade': '14 (Military)', 'Tone': 'Optimistic', 'Recommendation': 'Continue', 'Compartmented': 'EAGLE' },
+            material: { 'Format': 'OSS Field Report', 'Markings': 'TOP SECRET-EAGLE', 'Original': 'NARA-OSS' }
+        },
+        aiSummary: '제2차 세계대전 종전 직전 미국 OSS가 한국 광복군과 함께 추진한 한반도 침투작전(이글 프로젝트)의 상세 계획. 김구 임시정부 주석을 비롯한 50여명의 한국인 요원이 미국에서 낙하산·통신·폭파 훈련을 받은 사실 등이 기록됨. 일본 항복으로 실행되지 못했으나 한미 협력의 초기 사례.'
+    },
+    {
+        id: 'RG554-1100-F2-D8',
+        source: 'nlk',
+        nlkRef: 'NLK-NARA-554-1100',
+        title: 'X Corps Hungnam Evacuation Complete',
+        titleKo: '흥남철수작전 완료 보고',
+        rg: 'RG 554',
+        box: '1100',
+        folder: 'Folder 2',
+        date: '1950-12-24',
+        time: '14:36 KST',
+        classification: 'SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'war',
+        importance: 4,
+        sender: 'X Corps Commander',
+        receiver: 'CINCFE Tokyo',
+        location: 'Hungnam, North Korea',
+        preview: 'X Corps amphibious evacuation from Hungnam complete at 1436 hours, 24 December 1950. Last troops embarked, demolitions detonated. Total evacuation: 105,000 troops, 17,500 vehicles, 91,000 refugees, 350,000 tons of cargo...',
+        body: [
+            'X Corps Evacuation - FINAL REPORT',
+            'Operation Christmas Cargo concluded.',
+            'Final Statistics (15-24 December 1950):',
+            'MILITARY:',
+            '· Troops evacuated: 105,000 (US, ROK, Allied)',
+            '· Vehicles: 17,500',
+            '· Cargo: 350,000 tons',
+            '· No combat losses during evacuation',
+            'REFUGEES:',
+            '· Civilians evacuated: ~91,000 (estimates vary 86,000-98,000)',
+            '· Including ~14,000 on SS Meredith Victory (single ship record)',
+            '· Notable: 5 babies born aboard ships during voyage',
+            '· No deaths reported among refugees',
+            'Final Demolitions:',
+            '· Hungnam port facilities destroyed',
+            '· Fuel reserves detonated',
+            '· Total demolition tonnage: 400 tons',
+            { quote: 'This evacuation represents one of the most successful operations of the Korean conflict. The simultaneous rescue of civilian refugees alongside military forces, while under enemy pressure, will stand as a humanitarian achievement of the highest order. - General Almond' }
+        ],
+        signature: 'Major General Edward M. Almond, Commander, X Corps',
+        tags: ['Hungnam Evacuation', 'Korean War', 'X Corps', 'Refugees', 'Meredith Victory'],
+        analysis: {
+            physical: { 'GPS': '39.83°N, 127.62°E (Hungnam)', 'Filing': 'X Corps Files', 'Pages': '6 pages', 'Charts': '4' },
+            temporal: { 'Operation': '1950-12-15 to 12-24', 'Duration': '10 days', 'Report': '1950-12-24 14:36', 'Decl.': '1970' },
+            organizational: { 'Cmdr': 'Maj. Gen. Almond', 'Ships': 'US Navy + Allied', 'Air': '5th Air Force', 'Unit': 'X Corps' },
+            content: { 'Troops': '105,000', 'Refugees': '91,000', 'Vehicles': '17,500', 'Cargo': '350,000 tons' },
+            linguistic: { 'Grade': '14', 'Tone': 'Triumphant', 'Voice': 'Active', 'Statistics': 'Heavy' },
+            material: { 'Format': 'After Action Report', 'Distribution': 'CINCFE', 'Charts': 'Attached' }
+        },
+        aiSummary: '한국전쟁 중 가장 극적인 인도주의 작전이었던 흥남철수작전의 최종 보고서. 1950년 12월 15-24일까지 10일간 진행된 이 작전에서 미군 105,000명, 차량 17,500대, 그리고 무엇보다 민간인 피난민 91,000명이 무사히 철수. 메러디스 빅토리호의 14,000명 단일 선박 구출 기록과 항해 중 신생아 5명 출산 기록 포함.'
+    },
+    {
+        id: 'RG319-IRR-K-285-F1',
+        source: 'kara',
+        title: 'IRR Dossier - Kim Dae-jung',
+        titleKo: 'IRR 문서 - 김대중',
+        rg: 'RG 319',
+        box: 'IRR-K-285',
+        folder: 'Folder 1',
+        date: '1973-08-13',
+        time: 'N/A',
+        classification: 'SECRET',
+        currentStatus: 'DECLASSIFIED',
+        period: 'park',
+        importance: 4,
+        sender: 'Army IRR',
+        receiver: 'JCS, State, CIA',
+        location: 'Tokyo / Seoul',
+        preview: 'Subject: KIM Dae-jung (김대중). Date of Birth: 6 January 1924. Status: Opposition leader, abducted by KCIA from Tokyo Grand Palace Hotel on 8 August 1973. Released alive in Seoul on 13 August 1973...',
+        body: [
+            'IRR Dossier Update - Subject: Kim Dae-jung',
+            'Personal Data:',
+            '· Date of Birth: 6 January 1924, Mokpo, Korea',
+            '· Education: Mokpo Commercial High School (1943)',
+            '· Profession: Politician (DRP-Opposition)',
+            '· Party: New Democratic Party',
+            'Recent Incident:',
+            'On 8 August 1973, Subject was abducted from Grand Palace Hotel in Tokyo by KCIA operatives. Held aboard ship for 5 days during transport to Korea.',
+            'Released alive in front of his Seoul residence on 13 August 1973.',
+            'Background:',
+            '· 1971 Presidential candidate - received 45% of vote against Park Chung-hee',
+            '· Identified as primary opposition to Park regime',
+            '· Suspected target of multiple assassination attempts',
+            { quote: 'Subject has emerged as the principal democratic alternative to Park\'s authoritarian rule. The Tokyo incident has elevated his international profile significantly. The abortive assassination/abduction appears to have been ordered at the highest levels of the ROK government. - IRR Analyst' },
+            'Continued monitoring recommended.'
+        ],
+        signature: 'Investigative Records Repository, US Army Intelligence',
+        tags: ['Kim Dae-jung', 'IRR', 'KCIA Abduction', 'Opposition', 'Park Chung-hee'],
+        analysis: {
+            physical: { 'GPS': 'Tokyo: 35.68°N, 139.69°E', 'Filing': 'IRR-K-285', 'Pages': '12 (1 of many updates)', 'Total Dossier': '500+ pages' },
+            temporal: { 'Event': '1973-08-08 to 08-13', 'Report': '1973-08-13', 'Decl.': '1998', 'Age': '53 years' },
+            organizational: { 'Source': 'US Army IRR', 'Distribution': 'JCS/State/CIA', 'Subject': 'Kim DJ', 'Status': 'Opposition' },
+            content: { 'DOB': '1924-01-06', 'Party': 'New Democratic', '1971 Vote': '45%', 'Incident': 'KCIA Abduction' },
+            linguistic: { 'Grade': '13', 'Tone': 'Analytical', 'Speculation': 'Hedged', 'Recommendation': 'Continue monitoring' },
+            material: { 'Format': 'IRR Dossier', 'Series': 'K-285', 'Volumes': 'Multiple', 'Original': 'NARA II' }
+        },
+        aiSummary: '후일 한국 대통령(15대)이자 노벨평화상 수상자가 되는 김대중에 대한 미군 정보국(IRR)의 개인 신상 파일. 1973년 도쿄에서 발생한 KCIA의 김대중 납치 사건 직후의 평가가 담김. 미국이 박정희 정권에 의한 야당 지도자 납치를 어떻게 분석했는지 보여주는 핵심 사료. 김대중 개인 파일은 500페이지 이상.'
+    }
+];
+
+// ============== DATABASE: Persons ==============
+const PERSONS = [
+    { initials: 'HT', nameEn: 'Harry S. Truman', nameKo: '해리 S. 트루먼', country: 'usa', role: '33rd US President', dates: '1884 — 1972', docs: 47, refs: 23 },
+    { initials: 'DA', nameEn: 'Dean Acheson', nameKo: '딘 애치슨', country: 'usa', role: 'Secretary of State', dates: '1893 — 1971', docs: 38, refs: 31 },
+    { initials: 'DM', nameEn: 'Douglas MacArthur', nameKo: '더글러스 맥아더', country: 'usa', role: 'CINCFE Commander', dates: '1880 — 1964', docs: 124, refs: 67 },
+    { initials: 'WG', nameEn: 'William Gleysteen', nameKo: '윌리엄 글라이스틴', country: 'usa', role: 'Ambassador to ROK', dates: '1926 — 2002', docs: 89, refs: 42 },
+    { initials: 'JM', nameEn: 'John J. Muccio', nameKo: '존 무초', country: 'usa', role: 'First Ambassador', dates: '1900 — 1989', docs: 56, refs: 29 },
+    { initials: '이승', nameEn: 'Syngman Rhee', nameKo: '이승만', country: 'korea', role: '1st President of ROK', dates: '1875 — 1965', docs: 102, refs: 78 },
+    { initials: '박정', nameEn: 'Park Chung-hee', nameKo: '박정희', country: 'korea', role: '3rd President of ROK', dates: '1917 — 1979', docs: 156, refs: 134 },
+    { initials: '김대', nameEn: 'Kim Dae-jung', nameKo: '김대중', country: 'korea', role: 'Opposition Leader → 15th Pres.', dates: '1924 — 2009', docs: 87, refs: 92 },
+    { initials: '전두', nameEn: 'Chun Doo-hwan', nameKo: '전두환', country: 'korea', role: '11-12th President', dates: '1931 — 2021', docs: 64, refs: 58 },
+    { initials: '김구', nameEn: 'Kim Goo', nameKo: '김구', country: 'korea', role: 'Provisional Govt. Leader', dates: '1876 — 1949', docs: 34, refs: 41 }
+];
+
+// ============== DATABASE: Locations ==============
+const LOCATIONS = [
+    { id: 'seoul', nameEn: 'Seoul', nameKo: '서울', x: 285, y: 405, docs: 1247, events: 8, primary: true },
+    { id: 'pyongyang', nameEn: 'Pyongyang', nameKo: '평양', x: 290, y: 280, docs: 487, events: 5, primary: true },
+    { id: 'incheon', nameEn: 'Incheon', nameKo: '인천', x: 255, y: 415, docs: 156, events: 2 },
+    { id: 'busan', nameEn: 'Pusan', nameKo: '부산', x: 340, y: 600, docs: 234, events: 3 },
+    { id: 'kwangju', nameEn: 'Kwangju', nameKo: '광주', x: 270, y: 580, docs: 198, events: 1 },
+    { id: 'jeju', nameEn: 'Jeju Island', nameKo: '제주도', x: 270, y: 720, docs: 87, events: 1 },
+    { id: 'kaesong', nameEn: 'Kaesong', nameKo: '개성', x: 280, y: 370, docs: 124, events: 2 },
+    { id: 'hungnam', nameEn: 'Hungnam', nameKo: '흥남', x: 345, y: 250, docs: 78, events: 1 },
+    { id: 'panmunjom', nameEn: 'Panmunjom', nameKo: '판문점', x: 295, y: 385, docs: 234, events: 2 },
+    { id: 'wonsan', nameEn: 'Wonsan', nameKo: '원산', x: 340, y: 310, docs: 67, events: 1 },
+    { id: 'mokpo', nameEn: 'Mokpo', nameKo: '목포', x: 250, y: 625, docs: 34, events: 1 }
+];
+
+// ============== DATABASE: Timeline Events ==============
+const TIMELINE_EVENTS = [
+    { year: 1882, month: 5, title: 'US-Korea Treaty of Amity and Commerce', titleKo: '조미수호통상조약', desc: '한미 외교 관계의 시작. 미국이 한국과 체결한 최초의 조약.', tags: ['Diplomacy', 'Treaty'], docId: null },
+    { year: 1919, month: 3, title: 'March 1st Independence Movement', titleKo: '3·1 운동', desc: '50,000명이 파고다공원에 모여 독립선언서 낭독. 일본 식민지배에 대한 전국적 저항운동의 시작.', tags: ['Independence', 'Japanese Era'], docId: 'RG59-7123-F1-D1' },
+    { year: 1945, month: 8, title: 'Liberation & US-Soviet Division', titleKo: '해방과 38선 분단', desc: '일본의 항복으로 한국 해방. 38선을 경계로 미국과 소련의 군정이 시작.', tags: ['Liberation', 'Division'], docId: null },
+    { year: 1948, month: 4, title: 'Jeju Uprising (4·3)', titleKo: '제주 4·3 사건', desc: '제주도 무장봉기와 진압 과정에서 민간인 대량 학살. 70년 만에 진상규명.', tags: ['Conflict', 'USAMGIK'], docId: 'RG338-5710-F3-D5' },
+    { year: 1950, month: 6, title: 'Korean War Outbreak', titleKo: '한국전쟁 발발', desc: '6월 25일 새벽 4시, 북한군이 38선 전역에서 남침. 한반도 분단 고착화의 결정적 사건.', tags: ['Korean War', 'Invasion'], docId: 'RG59-4501-F2-D3' },
+    { year: 1950, month: 9, title: 'Inchon Landing (Chromite)', titleKo: '인천상륙작전', desc: '맥아더 사령관의 인천 상륙작전 성공. 전쟁의 흐름을 완전히 뒤바꾼 분수령.', tags: ['Korean War', 'MacArthur'], docId: 'RG554-1460-F8-D2' },
+    { year: 1950, month: 12, title: 'Hungnam Evacuation', titleKo: '흥남철수작전', desc: '중공군 개입 후 X군단 105,000명 + 민간인 피난민 91,000명 해상 철수.', tags: ['Korean War', 'Humanitarian'], docId: 'RG554-1100-F2-D8' },
+    { year: 1951, month: 7, title: 'Armistice Negotiations Begin', titleKo: '휴전회담 개시', desc: '개성에서 휴전회담 시작. 2년에 걸친 마라톤 협상의 시작.', tags: ['Armistice', 'Negotiations'], docId: 'RG554-6910-F1-D1' },
+    { year: 1960, month: 4, title: 'April 19 Revolution', titleKo: '4·19 혁명', desc: '학생 주도의 민중봉기로 이승만 정권 붕괴. 한국 민주화 운동의 효시.', tags: ['Revolution', 'Democracy'], docId: 'RG84-145-F12-D3' },
+    { year: 1961, month: 5, title: 'May 16 Military Coup', titleKo: '5·16 군사쿠데타', desc: '박정희 소장의 군사쿠데타. 18년에 걸친 박정희 시대의 시작.', tags: ['Coup', 'Park Era'], docId: 'RG59-1840-F2-D4' },
+    { year: 1979, month: 10, title: 'October 26 Incident', titleKo: '10·26 사건', desc: '김재규 중앙정보부장에 의한 박정희 대통령 암살. 18년 군사독재의 종식.', tags: ['Assassination', 'Park'], docId: 'RG263-2880-F4-D1' },
+    { year: 1980, month: 5, title: 'Gwangju Uprising (5·18)', titleKo: '5·18 광주민주화운동', desc: '계엄군의 무차별 발포로 민간인 다수 사망. 한국 민주화 운동사의 비극.', tags: ['Democracy', 'Chun'], docId: 'RG59-3303-F5-D1' }
+];
+
+// ============== STATE ==============
+let currentView = 'dashboard';
+let currentSearchQuery = '';
+let currentFilters = { class: [], rg: [], period: [] };
+
+// ============== VIEW SWITCHING ==============
+function switchView(viewName) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(`view-${viewName}`).classList.add('active');
+    event && event.target && event.target.closest('.tab') && event.target.closest('.tab').classList.add('active');
+    
+    // Fallback: find tab by viewName
+    document.querySelectorAll('.tab').forEach(t => {
+        if (t.getAttribute('onclick')?.includes(`'${viewName}'`)) {
+            t.classList.add('active');
+        }
+    });
+    
+    currentView = viewName;
+    
+    // Render view-specific content
+    if (viewName === 'dashboard') renderDashboard();
+    if (viewName === 'search') performSearch();
+    if (viewName === 'timeline') renderTimeline();
+    if (viewName === 'map') renderMap();
+    if (viewName === 'persons') renderPersons();
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============== DASHBOARD ==============
+function renderDashboard() {
+    // RG distribution bars
+    const rgData = [
+        { rg: 'RG 59', count: 1247, max: 1500, tier: '' },
+        { rg: 'RG 84', count: 487, max: 1500, tier: 'a' },
+        { rg: 'RG 554', count: 542, max: 1500, tier: '' },
+        { rg: 'RG 338', count: 198, max: 1500, tier: 'b' },
+        { rg: 'RG 319', count: 156, max: 1500, tier: 'a' },
+        { rg: 'RG 263', count: 124, max: 1500, tier: 'a' },
+        { rg: 'RG 226', count: 93, max: 1500, tier: 'c' }
+    ];
+    
+    document.getElementById('rgBars').innerHTML = rgData.map(d => `
+        <div class="rg-bar-item">
+            <div class="rg-bar-label">${d.rg}</div>
+            <div class="rg-bar-container">
+                <div class="rg-bar-fill ${d.tier ? 'tier-' + d.tier : ''}" style="width: ${(d.count / d.max) * 100}%"></div>
+            </div>
+            <div class="rg-bar-value">${d.count.toLocaleString()}</div>
+        </div>
+    `).join('');
+    
+    // Recent items (latest 5 from DOCUMENTS)
+    const recent = DOCUMENTS.slice(0, 5);
+    document.getElementById('recentList').innerHTML = recent.map(d => `
+        <div class="recent-item" onclick="openDoc('${d.id}')">
+            <div class="recent-title">${d.titleKo}</div>
+            <div class="recent-meta">
+                <span>${d.rg}</span> · ${d.date} · ${d.classification}
+            </div>
+        </div>
+    `).join('');
+    
+    // Animated counter
+    animateCounter('stat-docs', 0, 2847, 1500);
+}
+
+function animateCounter(id, start, end, duration) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const startTime = performance.now();
+    function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const value = Math.floor(start + (end - start) * easeOut);
+        el.textContent = value.toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+}
+
+// ============== KEYWORD SYNONYMS (한↔영 매핑) ==============
+const SYNONYMS = {
+    '한국전쟁': ['korean war', 'korea war', '6.25', '6·25'],
+    '한국 전쟁': ['korean war'],
+    '광주': ['kwangju', 'gwangju', '5.18', '5·18'],
+    '광주민주화운동': ['kwangju', 'gwangju uprising', 'kwangju uprising'],
+    '인천상륙': ['inchon', 'chromite', 'inchon landing'],
+    '인천상륙작전': ['inchon', 'chromite'],
+    '3.1운동': ['march 1st', 'march first', 'independence movement'],
+    '3·1운동': ['march 1st', 'independence movement'],
+    '삼일운동': ['march 1st', 'independence movement'],
+    '독립운동': ['independence movement'],
+    '제주': ['jeju', 'cheju'],
+    '제주4.3': ['jeju uprising', 'cheju 4.3'],
+    '4.3': ['jeju uprising'],
+    '4·3': ['jeju uprising'],
+    '5.16': ['may 16', 'military coup'],
+    '5·16': ['may 16', 'military coup'],
+    '4.19': ['april 19', 'april 19 revolution'],
+    '4·19': ['april 19'],
+    '10.26': ['october 26', 'park chung-hee assassination'],
+    '10·26': ['october 26'],
+    '박정희': ['park chung-hee', 'park chung hee', 'park'],
+    '이승만': ['syngman rhee', 'rhee'],
+    '김대중': ['kim dae-jung', 'kim dae jung'],
+    '김구': ['kim goo', 'kim koo'],
+    '전두환': ['chun doo-hwan', 'chun doo hwan'],
+    '트루먼': ['truman', 'harry truman'],
+    '맥아더': ['macarthur', 'douglas macarthur'],
+    '애치슨': ['acheson', 'dean acheson'],
+    '글라이스틴': ['gleysteen', 'william gleysteen'],
+    '무초': ['muccio'],
+    '서울': ['seoul'],
+    '평양': ['pyongyang'],
+    '부산': ['pusan', 'busan'],
+    '인천': ['inchon', 'incheon'],
+    '개성': ['kaesong'],
+    '판문점': ['panmunjom'],
+    '흥남': ['hungnam'],
+    '흥남철수': ['hungnam evacuation'],
+    '휴전': ['armistice', 'truce'],
+    '휴전협상': ['armistice', 'truce negotiations'],
+    '미군정': ['usamgik', 'us military government'],
+    '국무부': ['state department', 'state'],
+    '쿠데타': ['coup', 'military coup'],
+    '암살': ['assassination', 'assassinate'],
+    '발포': ['fire', 'shooting', 'opened fire'],
+    '학살': ['massacre', 'killing'],
+    '시위': ['demonstration', 'protest'],
+    '혁명': ['revolution'],
+    '민주화': ['democratization', 'democracy'],
+    '정전': ['armistice', 'ceasefire'],
+    '대통령': ['president'],
+    '대사': ['ambassador'],
+    '장관': ['secretary']
+};
+
+function expandQuery(query) {
+    if (!query) return [];
+    const q = query.toLowerCase().trim();
+    const expanded = [q];
+    
+    // Exact match in synonyms
+    if (SYNONYMS[q]) {
+        expanded.push(...SYNONYMS[q]);
+    }
+    
+    // Korean → English: search Korean key
+    for (const [ko, ens] of Object.entries(SYNONYMS)) {
+        if (ko.toLowerCase() === q || ko === query) {
+            expanded.push(...ens);
+        }
+        // Partial match
+        if (ko.toLowerCase().includes(q) || q.includes(ko.toLowerCase())) {
+            expanded.push(...ens);
+        }
+        // English → Korean
+        for (const en of ens) {
+            if (en.toLowerCase() === q) {
+                expanded.push(ko);
+            }
+        }
+    }
+    
+    return [...new Set(expanded)];
+}
+
+// ============== SEARCH ==============
+function performSearch() {
+    const query = (document.getElementById('globalSearch').value || '').toLowerCase().trim();
+    currentSearchQuery = query;
+    
+    // Expand query with synonyms
+    const expandedTerms = query ? expandQuery(query) : [];
+    
+    // Collect filters (v2.1: + source)
+    const filters = { class: [], rg: [], period: [], source: [] };
+    document.querySelectorAll('[data-filter]').forEach(cb => {
+        if (cb.checked) filters[cb.dataset.filter].push(cb.value);
+    });
+    currentFilters = filters;
+    
+    // Filter documents
+    let results = DOCUMENTS.filter(doc => {
+        // Text search with expanded terms
+        if (query) {
+            const searchable = [
+                doc.title, doc.titleKo, doc.rg, doc.box, doc.preview,
+                doc.sender, doc.receiver, doc.location, doc.classification,
+                doc.id, ...(doc.tags || []),
+                doc.aiSummary || ''
+            ].join(' ').toLowerCase();
+            
+            // Match if any expanded term is found
+            const hasMatch = expandedTerms.some(term => searchable.includes(term));
+            if (!hasMatch) return false;
+        }
+        
+        // Classification filter
+        if (filters.class.length && !filters.class.includes(doc.classification)) return false;
+        
+        // RG filter
+        if (filters.rg.length && !filters.rg.includes(doc.rg)) return false;
+        
+        // Period filter
+        if (filters.period.length && !filters.period.includes(doc.period)) return false;
+
+        // Source filter (v2.1: NLK/KARA)
+        if (filters.source.length && !filters.source.includes(doc.source)) return false;
+
+        return true;
+    });
+    
+    // Sort
+    const sortBy = document.getElementById('sortBy')?.value || 'relevance';
+    if (sortBy === 'date-asc') results.sort((a, b) => a.date.localeCompare(b.date));
+    if (sortBy === 'date-desc') results.sort((a, b) => b.date.localeCompare(a.date));
+    if (sortBy === 'importance') results.sort((a, b) => b.importance - a.importance);
+    
+    // Update counts
+    document.getElementById('resultCount').textContent = results.length;
+    document.getElementById('count-ts').textContent = DOCUMENTS.filter(d => d.classification === 'TOP SECRET').length;
+    document.getElementById('count-s').textContent = DOCUMENTS.filter(d => d.classification === 'SECRET').length;
+    document.getElementById('count-c').textContent = DOCUMENTS.filter(d => d.classification === 'CONFIDENTIAL').length;
+    ['rg59', 'rg84', 'rg554', 'rg338', 'rg319'].forEach(rg => {
+        const rgName = 'RG ' + rg.replace('rg', '');
+        const el = document.getElementById('count-' + rg);
+        if (el) el.textContent = DOCUMENTS.filter(d => d.rg === rgName).length;
+    });
+    // v2.1: source counts
+    const cntNlk = document.getElementById('count-nlk');
+    const cntKara = document.getElementById('count-kara');
+    if (cntNlk) cntNlk.textContent = DOCUMENTS.filter(d => d.source === 'nlk').length;
+    if (cntKara) cntKara.textContent = DOCUMENTS.filter(d => d.source === 'kara').length;
+    
+    // Render results
+    const container = document.getElementById('searchResults');
+    if (results.length === 0) {
+        container.innerHTML = `
+            <div class="no-results">
+                <h3>No documents found</h3>
+                <p>검색어를 변경하거나 필터를 조정해보세요.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = results.map(doc => `
+        <div class="result-card" onclick="openDoc('${doc.id}')">
+            <div class="result-card-header">
+                <span class="classification ${doc.classification.toLowerCase().replace(' ', '-')}">${doc.classification}</span>
+                <span class="source-badge ${doc.source}">${doc.source === 'nlk' ? 'NLK 수집' : 'KARA 발굴'}</span>
+                <span class="doc-id">${doc.id}</span>
+            </div>
+            <h3 class="result-card-title">${highlight(doc.title, query)}</h3>
+            <div class="result-card-title-ko">${highlight(doc.titleKo, query)}</div>
+            <p class="result-card-preview">${highlight(doc.preview, query)}</p>
+            <div class="result-card-meta">
+                <span class="meta-item"><span>${doc.rg}</span> · Box ${doc.box}</span>
+                <span class="meta-item">${doc.date}</span>
+                <span class="meta-item">${doc.sender} → ${doc.receiver}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function highlight(text, query) {
+    if (!query || !text) return text;
+    const expandedTerms = expandQuery(query);
+    let result = text;
+    expandedTerms.forEach(term => {
+        if (!term) return;
+        const safeQuery = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${safeQuery})`, 'gi');
+        result = result.replace(regex, '<mark>$1</mark>');
+    });
+    return result;
+}
+
+function clearFilters() {
+    document.querySelectorAll('[data-filter]').forEach(cb => cb.checked = false);
+    performSearch();
+}
+
+// ============== TIMELINE ==============
+function renderTimeline() {
+    // Decades
+    const decades = [1880, 1890, 1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990];
+    const majorDecades = [1920, 1950, 1980];
+    const totalRange = 110;
+    
+    document.getElementById('timelineDecades').innerHTML = decades.map(d => {
+        const position = ((d - 1880) / totalRange) * 100;
+        const isMajor = majorDecades.includes(d);
+        return `
+            <div class="timeline-decade ${isMajor ? 'major' : ''}" style="left: ${position}%">
+                <div class="timeline-decade-marker"></div>
+                <div class="timeline-decade-label">${d}s</div>
+            </div>
+        `;
+    }).join('');
+    
+    // Events
+    document.getElementById('timelineEvents').innerHTML = TIMELINE_EVENTS.map(e => `
+        <div class="timeline-event" ${e.docId ? `onclick="openDoc('${e.docId}')"` : ''}>
+            <div class="timeline-event-date">
+                ${String(e.month).padStart(2,'0')}.${e.year}
+                <small>${e.year}</small>
+            </div>
+            <div>
+                <div class="timeline-event-title">${e.title}</div>
+                <div class="timeline-event-title-ko">${e.titleKo}</div>
+                <div class="timeline-event-desc">${e.desc}</div>
+                <div class="timeline-event-tags">
+                    ${e.tags.map(t => `<span class="timeline-event-tag">${t}</span>`).join('')}
+                    ${e.docId ? '<span class="timeline-event-tag" style="background: var(--accent-red); color: white; border-color: var(--accent-red);">→ View Document</span>' : ''}
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============== MAP ==============
+function renderMap() {
+    // Map markers
+    const markersHtml = LOCATIONS.map(loc => `
+        <g class="map-marker" data-id="${loc.id}" onclick="highlightLocation('${loc.id}')">
+            <circle class="outer" cx="${loc.x}" cy="${loc.y}" r="${loc.primary ? 18 : 12}"></circle>
+            <circle class="inner" cx="${loc.x}" cy="${loc.y}" r="${loc.primary ? 6 : 4}"></circle>
+            <text x="${loc.x}" y="${loc.y - (loc.primary ? 24 : 18)}" font-size="${loc.primary ? 13 : 11}">${loc.nameEn}</text>
+        </g>
+    `).join('');
+    document.getElementById('mapMarkers').innerHTML = markersHtml;
+    
+    // Locations panel
+    document.getElementById('locationsList').innerHTML = LOCATIONS
+        .sort((a, b) => b.docs - a.docs)
+        .map(loc => `
+            <div class="map-loc-item" data-id="${loc.id}" onclick="highlightLocation('${loc.id}')">
+                <div class="map-loc-name">${loc.nameEn}</div>
+                <div class="map-loc-ko">${loc.nameKo}</div>
+                <div class="map-loc-stats">
+                    <span>${loc.docs.toLocaleString()} docs</span>
+                    <span>${loc.events} events</span>
+                </div>
+            </div>
+        `).join('');
+}
+
+function highlightLocation(id) {
+    document.querySelectorAll('.map-marker').forEach(m => m.classList.toggle('active', m.dataset.id === id));
+    document.querySelectorAll('.map-loc-item').forEach(m => m.classList.toggle('active', m.dataset.id === id));
+}
+
+// ============== PERSONS ==============
+function renderPersons() {
+    document.getElementById('personsGrid').innerHTML = PERSONS.map(p => `
+        <div class="person-card ${p.country}">
+            <div class="person-portrait">
+                ${p.initials}
+                <span class="person-flag">${p.country === 'korea' ? 'KR' : 'US'}</span>
+            </div>
+            <div class="person-name-en">${p.nameEn}</div>
+            <div class="person-name-ko">${p.nameKo}</div>
+            <div class="person-role">${p.role}</div>
+            <div class="person-dates">${p.dates}</div>
+            <div class="person-stats">
+                <span><span class="person-stat-value">${p.docs}</span> documents</span>
+                <span><span class="person-stat-value">${p.refs}</span> references</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============== DOCUMENT MODAL ==============
+function openDoc(id) {
+    const doc = DOCUMENTS.find(d => d.id === id);
+    if (!doc) return;
+    
+    const modalContent = document.getElementById('modalContent');
+    
+    // Build body HTML
+    const bodyHtml = doc.body.map(p => {
+        if (typeof p === 'string') return `<p>${p}</p>`;
+        if (p.quote) return `<div class="quote">${p.quote}</div>`;
+        return '';
+    }).join('');
+    
+    // Build analysis HTML
+    const dims = [
+        { num: 'D1', en: 'Physical', ko: '물리적', data: doc.analysis.physical },
+        { num: 'D2', en: 'Temporal', ko: '시간적', data: doc.analysis.temporal },
+        { num: 'D3', en: 'Organizational', ko: '조직적', data: doc.analysis.organizational },
+        { num: 'D4', en: 'Content', ko: '내용적', data: doc.analysis.content },
+        { num: 'D5', en: 'Linguistic', ko: '언어적', data: doc.analysis.linguistic },
+        { num: 'D6', en: 'Material', ko: '물질적', data: doc.analysis.material }
+    ];
+    
+    const analysisHtml = dims.map(d => `
+        <div class="dim-block">
+            <div class="dim-header">
+                <span class="dim-number">${d.num}</span>
+                <span class="dim-title">${d.en}</span>
+                <span class="dim-title-ko">${d.ko}</span>
+            </div>
+            <dl class="dim-content">
+                ${Object.entries(d.data).map(([k, v]) => `
+                    <div class="dim-row">
+                        <dt>${k}</dt>
+                        <dd>${v}</dd>
+                    </div>
+                `).join('')}
+            </dl>
+        </div>
+    `).join('');
+    
+    modalContent.innerHTML = `
+        <div class="modal-doc">
+            <div class="modal-doc-stamp ${doc.currentStatus === 'DECLASSIFIED' ? 'declassified' : ''}">
+                ${doc.classification}
+            </div>
+            <div class="modal-doc-meta">${doc.id} · ${doc.rg} · BOX ${doc.box}</div>
+            <h2 class="modal-doc-title">${doc.title}</h2>
+            <dl class="modal-doc-info">
+                <dt>Date:</dt><dd>${doc.date} ${doc.time}</dd>
+                <dt>From:</dt><dd>${doc.sender}</dd>
+                <dt>To:</dt><dd>${doc.receiver}</dd>
+                <dt>Location:</dt><dd>${doc.location}</dd>
+                <dt>Status:</dt><dd>${doc.currentStatus}</dd>
+                <dt>Source:</dt><dd><span class="source-badge ${doc.source}">${doc.source === 'nlk' ? 'NLK 수집' : 'KARA 발굴'}</span>${doc.nlkRef ? ' <span class="llm-meta">' + doc.nlkRef + ' · 국립중앙도서관 해외한국관련기록</span>' : ' <span class="llm-meta">KARA Project 신규 발굴 (2026)</span>'}</dd>
+            </dl>
+            <div class="modal-doc-body">
+                ${bodyHtml}
+            </div>
+            <div class="modal-doc-signature">— ${doc.signature}</div>
+        </div>
+        <div class="modal-analysis">
+            <div class="modal-analysis-title">— 15-Dimensional Analysis</div>
+            ${analysisHtml}
+            <div class="ai-summary">
+                <div class="ai-summary-label">⚡ AI Summary (Korean)</div>
+                <div class="llm-select-row">
+                    <label>Model</label>
+                    <select id="llmSelect" onchange="switchLlm('${doc.id}')">
+                        <option value="opus">Claude Opus 4.7(2026.06 분석 시점 모델; 현행 Claude 5.6 세대) (메인)</option>
+                        <option value="gpt">GPT-5.5 (보조)</option>
+                        <option value="gemini">Gemini 3.1 Pro (다국어)</option>
+                        <option value="sonnet">Claude Sonnet 4.6 (효율)</option>
+                        <option value="deepseek">DeepSeek V4 (대량)</option>
+                    </select>
+                    <span class="llm-meta" id="llmMeta">claude-opus-4-7 · 1.7s · SWE-bench Pro 64.3%</span>
+                </div>
+                <div class="ai-summary-text" id="aiSummaryText">${doc.aiSummary}</div>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('docModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+// ============== v2.1: Multi-LLM Routing (demo mock) ==============
+const LLM_MODELS = {
+    opus:     { meta: 'claude-opus-4-7 · 1.7s · SWE-bench Pro 64.3%',  prefix: '' },
+    gpt:      { meta: 'gpt-5-5 · 2.1s · Terminal-Bench 2.0 82.7%',     prefix: '[GPT-5.5 교차검증] ' },
+    gemini:   { meta: 'gemini-3-1-pro · 2.4s · GPQA Diamond 94.3%',    prefix: '[Gemini 3.1 Pro 다국어 분석] ' },
+    sonnet:   { meta: 'claude-sonnet-4-6 · 0.9s · $3/$15 per MTok',    prefix: '[Sonnet 4.6 요약] ' },
+    deepseek: { meta: 'deepseek-v4 · 3.2s · $0.14/MTok (대량 처리)',    prefix: '[DeepSeek V4 배치 분석] ' }
+};
+
+function switchLlm(docId) {
+    const doc = DOCUMENTS.find(d => d.id === docId);
+    const sel = document.getElementById('llmSelect');
+    const model = LLM_MODELS[sel.value];
+    if (!doc || !model) return;
+    document.getElementById('llmMeta').textContent = model.meta;
+    const textEl = document.getElementById('aiSummaryText');
+    textEl.style.opacity = '0.3';
+    setTimeout(() => {
+        textEl.textContent = model.prefix + doc.aiSummary;
+        textEl.style.opacity = '1';
+    }, 350);
+}
+
+function closeModal() {
+    document.getElementById('docModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// Close modal on overlay click
+document.getElementById('docModal').addEventListener('click', (e) => {
+    if (e.target.id === 'docModal') closeModal();
+});
+
+// Close modal on Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+});
+
+// Search on input
+document.getElementById('globalSearch').addEventListener('input', () => {
+    if (currentView !== 'search') switchViewByName('search');
+    performSearch();
+});
+
+function switchViewByName(viewName) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(`view-${viewName}`).classList.add('active');
+    document.querySelectorAll('.tab').forEach(t => {
+        if (t.getAttribute('onclick')?.includes(`'${viewName}'`)) {
+            t.classList.add('active');
+        }
+    });
+    currentView = viewName;
+}
+
+// ============== INIT ==============
+renderDashboard();
+console.log('%c KARA Archive Demo v2.1 · NLK 3,254,748 + KARA 2,000,000 = 5,000,000+', 'background: #8b1a1a; color: #faf7f2; font-size: 14px; padding: 6px 12px; font-family: serif;');
+console.log('%c Korean Archives Recovery from America', 'color: #8b7d6b; font-style: italic; padding: 4px 0;');
+console.log('%c Soli Deo Gloria', 'color: #b8860b; font-style: italic;');
+</script>
+
+</body>
+</html>

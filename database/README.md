@@ -1,6 +1,6 @@
 # 🗄️ KARA Database Stack v2.1
 
-> **PostgreSQL 18.4 + PostGIS 3.6 + Elasticsearch 8.16 + Weaviate 1.27**
+> **PostgreSQL 18.x + PostGIS 3.6 + Elasticsearch 8.16 + Weaviate 1.27**
 > Updated: 2026.05.16 · 최신 안정 버전 채택
 
 ---
@@ -9,7 +9,7 @@
 
 | 컴포넌트 | v2.0 | v2.1 | 출시일 |
 |---------|------|------|--------|
-| **PostgreSQL** | 16 | **18.4** | 2026.05.14 |
+| **PostgreSQL** | 16 | **18.x** | 2026.05.14 |
 | **PostGIS** | 3.4 | **3.6** | 2026.03 |
 | **pgAdmin** | 8 | **9** | 2026.04 |
 | **Elasticsearch** | 8.x | **8.16** | 2026.04 |
@@ -37,12 +37,12 @@ docker compose up -d
 # 2. 헬스체크 대기 (약 30초)
 docker compose ps
 
-# 3. PostgreSQL 18.4 직접 연결
+# 3. PostgreSQL 18.x 직접 연결
 docker compose exec kara-db psql -U kara_admin -d kara
 
 # 4. 버전 확인
 SELECT version();
--- 결과: PostgreSQL 18.4 on x86_64-pc-linux-musl...
+-- 결과: PostgreSQL 18.x on x86_64-pc-linux-musl...
 
 SELECT PostGIS_Version();
 -- 결과: 3.6 USE_GEOS=1 USE_PROJ=1 USE_STATS=1
@@ -50,20 +50,21 @@ SELECT PostGIS_Version();
 
 ## 📂 스키마 적용
 
-이 스냅샷에는 `01_schema.sql`·`02_seed_data.sql`·`03_queries.sql` 이 **포함되어 있지 않습니다**.
-`docker compose up` 은 빈 `kara` DB 만 만듭니다. 스키마를 쓰려면 직접 준비한 SQL 을 넣으세요.
+15차원 스키마·시드·검증 SQL 은 `database/schema/` 에 포함되어 있습니다.
 
 ```bash
-docker compose exec -T kara-db psql -U kara_admin -d kara < 01_schema.sql
-docker compose exec -T kara-db psql -U kara_admin -d kara < 02_seed_data.sql
-# 또는 여러 파일을 자동 적용하려면 ./init/ 에 넣고 compose 의 init 마운트 주석을 해제
+# 첫 기동 때 자동 적용하려면 docker-compose 의 init 마운트 주석을 해제하고,
+# 아니면 아래처럼 직접 넣습니다.
+docker compose exec -T kara-db psql -U kara_admin -d kara < schema/01_schema.sql
+docker compose exec -T kara-db psql -U kara_admin -d kara < schema/02_seed.sql
+docker compose exec -T kara-db psql -U kara_admin -d kara < schema/03_verify.sql   # 10/10 확인
 ```
 
 ## 🌐 접속 포인트
 
 | 서비스 | URL | 자격증명 |
 |--------|-----|---------|
-| PostgreSQL 18.4 | localhost:5432 | kara_admin / <REDACTED_POSTGRES_PASSWORD> / DB:kara |
+| PostgreSQL 18.x | localhost:5432 | kara_admin / <REDACTED_POSTGRES_PASSWORD> / DB:kara |
 | pgAdmin 9 | http://localhost:5050 | admin@kara.archives.go.kr / <REDACTED_PGADMIN_PASSWORD> |
 | Elasticsearch 8.16 | http://localhost:9200 | (인증 없음, 개발용) |
 | Weaviate 1.27 | http://localhost:8080 | (인증 없음, 개발용) |
@@ -170,7 +171,7 @@ GROUP BY rg.id
 ORDER BY rg.tier, pct_complete DESC;
 ```
 
-### Q9. 언어학적 지표 비교 (Claude Opus 4.7 분석 결과)
+### Q9. 언어학적 지표 비교 (Claude Opus 4.7(2026.06 분석 시점 모델; 현행 Claude 5.6 세대) 분석 결과)
 ```sql
 SELECT 
     title_ko,

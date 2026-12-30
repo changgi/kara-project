@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARA v2.1 · NLK + KARA 성장 곡선 (2003–2032)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --brand-primary: #8B1A1A;
+    --brand-secondary: #1E3A5F;
+    --brand-accent: #B8860B;
+    --brand-ink: #1A1612;
+    --surface-base: #FAF7F2;
+    --surface-paper: #F5F0E6;
+    --line: #D4C8B0;
+    --line-light: #E8DFCA;
+    --text-primary: #1A1612;
+    --text-secondary: #4A3F33;
+    --text-tertiary: #6B5E4D;
+    /* 차트 시리즈 색 — validate_palette.js ALL PASS (light, #FAF7F2) */
+    --series-nlk: #4178B5;
+    --series-kara: #C24444;
+    --series-total: #B8860B;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background: var(--surface-base);
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-primary);
+    padding: 2.5rem 1.5rem 3rem;
+}
+.wrap { max-width: 1060px; margin: 0 auto; }
+
+/* Header */
+.brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.3em; margin-bottom: 1.6rem;
+}
+.brand span { color: var(--brand-primary); }
+.tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.32em;
+    color: var(--brand-primary); font-weight: 700;
+    margin-bottom: 0.7rem;
+}
+h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 700; line-height: 1.25;
+    margin-bottom: 0.4rem;
+}
+h1 em { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brand-primary); }
+.subtitle { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 2rem; }
+
+/* Hero stats */
+.hero-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.2rem; }
+.hero-card {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 10px; padding: 1.1rem 1.3rem;
+    border-top: 3px solid var(--line);
+}
+.hero-card.nlk { border-top-color: var(--series-nlk); }
+.hero-card.kara { border-top-color: var(--series-kara); }
+.hero-card.total { border-top-color: var(--series-total); }
+.hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.22em;
+    color: var(--text-tertiary); margin-bottom: 0.4rem;
+}
+.hero-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 700; line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.hero-desc { font-size: 0.74rem; color: var(--text-secondary); margin-top: 0.4rem; }
+
+/* Chart card */
+.chart-card {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 12px; padding: 1.6rem 1.6rem 1.2rem;
+    margin-bottom: 1.6rem;
+}
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.4rem; }
+.chart-title { font-family: 'Noto Serif KR', serif; font-size: 1.12rem; font-weight: 700; }
+.chart-note { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-tertiary); letter-spacing: 0.08em; }
+
+/* Filter row */
+.filter-row { display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap; padding: 0.55rem 0 0.9rem; }
+.series-toggle {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.78rem; cursor: pointer; user-select: none;
+    color: var(--text-primary);
+}
+.series-toggle input { accent-color: var(--brand-primary); width: 15px; height: 15px; cursor: pointer; }
+.swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.series-toggle.off { opacity: 0.38; }
+
+#chart { width: 100%; }
+#chart svg { display: block; width: 100%; height: auto; font-family: 'Noto Sans KR', sans-serif; }
+
+.axis text { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: var(--text-tertiary); }
+.axis line, .axis path { stroke: var(--line-light); }
+.grid line { stroke: var(--line-light); stroke-dasharray: 2 4; }
+.grid path { display: none; }
+
+/* Tooltip */
+.tooltip {
+    position: fixed; pointer-events: none; z-index: 50;
+    background: var(--brand-ink); color: var(--surface-base);
+    border-radius: 8px; padding: 0.65rem 0.85rem;
+    font-size: 0.74rem; line-height: 1.55;
+    box-shadow: 0 8px 24px rgba(26,22,18,0.3);
+    opacity: 0; transition: opacity 0.12s;
+    max-width: 260px;
+}
+.tooltip .tt-year { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.15em; color: #b8a888; margin-bottom: 0.3rem; }
+.tooltip .tt-row { display: flex; align-items: center; gap: 0.45rem; }
+.tooltip .tt-row .swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.tooltip .tt-val { font-family: 'JetBrains Mono', monospace; margin-left: auto; padding-left: 0.8rem; }
+.tooltip .tt-event { margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px solid rgba(255,255,255,0.18); color: #d4a017; font-size: 0.68rem; }
+
+/* Table view (접근성) */
+details.table-view { margin-bottom: 2rem; }
+details.table-view summary {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.15em; color: var(--text-secondary); cursor: pointer;
+    padding: 0.5rem 0;
+}
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.data-table th, .data-table td { padding: 0.45rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line-light); font-variant-numeric: tabular-nums; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; font-family: 'JetBrains Mono', monospace; }
+.data-table thead th { background: var(--surface-paper); font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; color: var(--text-secondary); }
+.data-table td.est { color: var(--text-tertiary); font-style: italic; }
+
+/* Footer */
+footer { text-align: center; margin-top: 2.4rem; }
+footer .sdg { font-family: 'Cormorant Garamond', serif; font-style: italic; color: #8A6508; letter-spacing: 0.15em; margin-bottom: 0.3rem; }
+footer .meta { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--text-tertiary); letter-spacing: 0.1em; line-height: 1.8; }
+
+@media (max-width: 720px) { .hero-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-palette="#4178B5,#C24444,#B8860B">
+<main class="wrap">
+
+    <div class="brand">K<span>·</span>A<span>·</span>R<span>·</span>A</div>
+    <div class="tag">— GROWTH CURVE · 2003–2032 · v2.1 —</div>
+    <h1>두 기관, <em>하나의 아카이브</em></h1>
+    <p class="subtitle">국립중앙도서관(NLK) 20년의 수집과 KARA 6년의 발굴이 만나 통합 500만 페이지가 되기까지</p>
+
+    <div class="hero-row">
+        <div class="hero-card nlk">
+            <div class="hero-label">NLK FOUNDATION · 2003–2023</div>
+            <div class="hero-num" style="color: var(--series-nlk);">3,254,748</div>
+            <div class="hero-desc">국립중앙도서관이 디지털 수집 완료한 NARA 한국 자료</div>
+        </div>
+        <div class="hero-card kara">
+            <div class="hero-label">KARA NEW · 2026–2032 (계획)</div>
+            <div class="hero-num" style="color: var(--series-kara);">2,103,289</div>
+            <div class="hero-desc">KARA가 신규 발굴·디지털화할 페이지 (목표 200만+)</div>
+        </div>
+        <div class="hero-card total">
+            <div class="hero-label">INTEGRATED · 2032 (목표)</div>
+            <div class="hero-num" style="color: var(--series-total);">5,358,037</div>
+            <div class="hero-desc">15차원 메타데이터로 재구성되는 통합 아카이브</div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <div class="chart-head">
+            <div class="chart-title">누적 디지털화 페이지 · 2003–2032</div>
+            <div class="chart-note">NLK 2003–2023 중간 연도는 선형 추정 보간(점선) · 2026 이후는 사업 계획치</div>
+        </div>
+        <div class="filter-row" id="filterRow"></div>
+        <div id="chart"></div>
+    </div>
+
+    <details class="table-view">
+        <summary>▸ 데이터 테이블로 보기 (연차별 누적 페이지)</summary>
+        <table class="data-table" id="dataTable"></table>
+    </details>
+
+    <footer>
+        <div class="sdg">— Soli Deo Gloria —</div>
+        <div class="meta">
+            KARA PROJECT v2.1 · "NLK가 디지털화한 것을, KARA가 지식화한다"<br>
+            확정점: NLK 2003 수집 개시 · 2023 말 3,254,748 (nl.go.kr) · 2026 이후 KARA 사업계획 연차 목표<br>
+            @카일의_AI_기록관리 · 2026
+        </div>
+    </footer>
+</main>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ============================================================
+// DATA · KARA v2.1 불변 수치
+// NLK: 확정점 2개(2003=0, 2023=3,254,748), 중간은 선형 보간(estimated)
+// KARA/통합: v2.1 사업계획 연차 목표 (2026–2032)
+// ============================================================
+const NLK_FINAL = 3254748;
+
+const nlkSeries = [];
+for (let y = 2003; y <= 2032; y++) {
+    let v, est;
+    if (y <= 2023) {
+        v = Math.round(NLK_FINAL * (y - 2003) / 20);
+        est = (y !== 2003 && y !== 2023);  // 양 끝만 확정
+    } else {
+        v = NLK_FINAL; est = false;        // 2023 이후 유지(확정)
+    }
+    nlkSeries.push({ year: y, value: v, est });
+}
+
+// 통합 연차 목표 (v2.1 로드맵) → KARA 누적 = 통합 − NLK
+const totalPlan = {
+    2026: 3320000, 2027: 3500000, 2028: 4000000,
+    2029: 4400000, 2030: 4700000, 2031: 4950000, 2032: 5358037
+};
+const karaSeries = [], totalSeries = [];
+for (let y = 2026; y <= 2032; y++) {
+    totalSeries.push({ year: y, value: totalPlan[y], est: false });
+    karaSeries.push({ year: y, value: totalPlan[y] - NLK_FINAL, est: false });
+}
+
+const SERIES = [
+    { key: 'nlk',   name: 'NLK 수집',   color: '#4178B5', data: nlkSeries },
+    { key: 'kara',  name: 'KARA 발굴',  color: '#C24444', data: karaSeries },
+    { key: 'total', name: '통합 아카이브', color: '#B8860B', data: totalSeries }
+];
+
+const EVENTS = [
+    { year: 2003, label: 'NLK 수집 개시', series: 'nlk' },
+    { year: 2023, label: 'NLK 3,254,748 페이지 달성', series: 'nlk' },
+    { year: 2026, label: 'KARA 사업 착수 · NLK 통합', series: 'total' },
+    { year: 2027, label: '다큐 1·2부 방송 (광복 82주년)', series: 'total' },
+    { year: 2032, label: '통합 5,358,037 페이지 완성', series: 'total' }
+];
+
+const visible = { nlk: true, kara: true, total: true };
+
+// ============================================================
+// FILTER ROW (series toggles)
+// ============================================================
+const filterRow = document.getElementById('filterRow');
+SERIES.forEach(s => {
+    const label = document.createElement('label');
+    label.className = 'series-toggle';
+    label.id = 'toggle-' + s.key;
+    label.innerHTML = `<input type="checkbox" checked data-key="${s.key}">
+        <span class="swatch" style="background:${s.color}"></span>${s.name}`;
+    label.querySelector('input').addEventListener('change', e => {
+        visible[s.key] = e.target.checked;
+        label.classList.toggle('off', !e.target.checked);
+        render();
+    });
+    filterRow.appendChild(label);
+});
+
+// ============================================================
+// CHART (D3)
+// ============================================================
+const W = 1000, H = 460;
+const M = { top: 24, right: 150, bottom: 42, left: 64 };
+const tooltip = document.getElementById('tooltip');
+
+const svg = d3.select('#chart').append('svg')
+    .attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img')
+    .attr('aria-label', 'NLK, KARA, 통합 아카이브의 2003년부터 2032년까지 누적 디지털화 페이지 성장 곡선');
+
+const x = d3.scaleLinear().domain([2003, 2032]).range([M.left, W - M.right]);
+const y = d3.scaleLinear().domain([0, 5600000]).range([H - M.bottom, M.top]);
+
+const fmtM = v => v === 0 ? '0' : (v / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+const fmtFull = v => v.toLocaleString('ko-KR');
+
+// Grid + axes
+svg.append('g').attr('class', 'grid')
+    .attr('transform', `translate(0,0)`)
+    .call(d3.axisLeft(y).tickValues([1000000,2000000,3000000,4000000,5000000])
+        .tickSize(-(W - M.left - M.right)).tickFormat(''))
+    .attr('transform', `translate(${M.left},0)`);
+
+svg.append('g').attr('class', 'axis')
+    .attr('transform', `translate(${M.left},0)`)
+    .call(d3.axisLeft(y).tickValues([0,1000000,2000000,3000000,4000000,5000000]).tickFormat(fmtM).tickSize(0).tickPadding(10))
+    .call(g => g.select('.domain').remove());
+
+svg.append('g').attr('class', 'axis')
+    .attr('transform', `translate(0,${H - M.bottom})`)
+    .call(d3.axisBottom(x).tickValues([2003,2008,2013,2018,2023,2026,2029,2032])
+        .tickFormat(d3.format('d')).tickSize(0).tickPadding(12))
+    .call(g => g.select('.domain').attr('stroke', '#D4C8B0'));
+
+// y축 단위 라벨
+svg.append('text')
+    .attr('x', M.left).attr('y', 14)
+    .attr('font-size', 10).attr('fill', '#6B5E4D')
+    .attr('font-family', 'JetBrains Mono, monospace')
+    .text('누적 페이지 (M = 백만)');
+
+const plot = svg.append('g').attr('class', 'plot');
+const line = d3.line().x(d => x(d.year)).y(d => y(d.value));
+
+function render() {
+    plot.selectAll('*').remove();
+
+    SERIES.forEach(s => {
+        if (!visible[s.key]) return;
+
+        if (s.key === 'nlk') {
+            // 확정 구간과 추정 구간 분리: 2003–2023 추정 보간은 점선
+            const interp = s.data.filter(d => d.year <= 2023);
+            const solid = s.data.filter(d => d.year >= 2023);
+            plot.append('path').datum(interp)
+                .attr('d', line).attr('fill', 'none')
+                .attr('stroke', s.color).attr('stroke-width', 2)
+                .attr('stroke-dasharray', '5 5').attr('stroke-linecap', 'round');
+            plot.append('path').datum(solid)
+                .attr('d', line).attr('fill', 'none')
+                .attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+        } else {
+            plot.append('path').datum(s.data)
+                .attr('d', line).attr('fill', 'none')
+                .attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+        }
+
+        // 확정점 마커 (est=false인 주요 지점만: 시리즈 양끝 + 이벤트 연도)
+        const eventYears = new Set(EVENTS.filter(e => e.series === s.key || s.key === 'total').map(e => e.year));
+        const keyPts = s.data.filter((d, i) =>
+            !d.est && (i === 0 || i === s.data.length - 1 || eventYears.has(d.year)));
+        plot.selectAll(null).data(keyPts).enter().append('circle')
+            .attr('cx', d => x(d.year)).attr('cy', d => y(d.value))
+            .attr('r', 4.5)
+            .attr('fill', s.color).attr('stroke', '#fff').attr('stroke-width', 2);
+
+        // 직접 라벨 (라인 끝)
+        const last = s.data[s.data.length - 1];
+        plot.append('text')
+            .attr('x', x(last.year) + 10).attr('y', y(last.value) + 4)
+            .attr('font-size', 12.5).attr('font-weight', 700)
+            .attr('fill', '#1A1612')
+            .text(s.name);
+        plot.append('text')
+            .attr('x', x(last.year) + 10).attr('y', y(last.value) + 19)
+            .attr('font-size', 10.5)
+            .attr('font-family', 'JetBrains Mono, monospace')
+            .attr('fill', '#4A3F33')
+            .text(fmtFull(last.value));
+    });
+
+    // 이벤트 마커 (세로 눈금자 틱)
+    EVENTS.forEach(ev => {
+        const s = SERIES.find(sr => sr.key === ev.series);
+        if (!visible[ev.series]) return;
+        const pt = s.data.find(d => d.year === ev.year);
+        if (!pt) return;
+        plot.append('line')
+            .attr('x1', x(ev.year)).attr('x2', x(ev.year))
+            .attr('y1', y(pt.value) - 10).attr('y2', y(pt.value) - 24)
+            .attr('stroke', '#6B5E4D').attr('stroke-width', 1);
+        plot.append('circle')
+            .attr('cx', x(ev.year)).attr('cy', y(pt.value) - 28)
+            .attr('r', 3).attr('fill', 'none')
+            .attr('stroke', '#6B5E4D').attr('stroke-width', 1);
+    });
+
+    drawHoverLayer();
+}
+
+// ============================================================
+// HOVER LAYER (crosshair + tooltip)
+// ============================================================
+let hoverG;
+function drawHoverLayer() {
+    hoverG = plot.append('g').style('display', 'none');
+    hoverG.append('line')
+        .attr('class', 'crosshair')
+        .attr('y1', M.top).attr('y2', H - M.bottom)
+        .attr('stroke', '#1A1612').attr('stroke-width', 1).attr('stroke-dasharray', '3 3').attr('opacity', 0.45);
+
+    svg.on('mousemove', onMove).on('mouseleave', () => {
+        hoverG.style('display', 'none');
+        tooltip.style.opacity = 0;
+    });
+}
+
+function onMove(event) {
+    const [mx] = d3.pointer(event, svg.node());
+    if (mx < M.left || mx > W - M.right) { hoverG.style('display', 'none'); tooltip.style.opacity = 0; return; }
+    const year = Math.round(x.invert(mx));
+    if (year < 2003 || year > 2032) return;
+
+    hoverG.style('display', null);
+    hoverG.select('.crosshair').attr('x1', x(year)).attr('x2', x(year));
+    hoverG.selectAll('.hover-dot').remove();
+
+    let rows = '';
+    SERIES.forEach(s => {
+        if (!visible[s.key]) return;
+        const pt = s.data.find(d => d.year === year);
+        if (!pt) return;
+        hoverG.append('circle').attr('class', 'hover-dot')
+            .attr('cx', x(year)).attr('cy', y(pt.value)).attr('r', 5)
+            .attr('fill', s.color).attr('stroke', '#fff').attr('stroke-width', 2);
+        rows += `<div class="tt-row"><span class="swatch" style="background:${s.color}"></span>${s.name}<span class="tt-val">${fmtFull(pt.value)}${pt.est ? ' <small>(추정)</small>' : ''}</span></div>`;
+    });
+
+    const evs = EVENTS.filter(e => e.year === year && visible[e.series]);
+    const evHtml = evs.map(e => `<div class="tt-event">◈ ${e.label}</div>`).join('');
+
+    tooltip.innerHTML = `<div class="tt-year">${year}</div>${rows}${evHtml}`;
+    tooltip.style.opacity = 1;
+    const pad = 16;
+    let left = event.clientX + pad, top = event.clientY + pad;
+    const r = tooltip.getBoundingClientRect();
+    if (left + r.width > window.innerWidth - 8) left = event.clientX - r.width - pad;
+    if (top + r.height > window.innerHeight - 8) top = event.clientY - r.height - pad;
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+}
+
+// ============================================================
+// TABLE VIEW (접근성)
+// ============================================================
+function buildTable() {
+    const tbl = document.getElementById('dataTable');
+    const years = [2003, 2008, 2013, 2018, 2023, 2026, 2027, 2028, 2029, 2030, 2031, 2032];
+    let html = '<thead><tr><th>연도</th><th>NLK 수집</th><th>KARA 발굴</th><th>통합</th><th>비고</th></tr></thead><tbody>';
+    years.forEach(yr => {
+        const n = nlkSeries.find(d => d.year === yr);
+        const k = karaSeries.find(d => d.year === yr);
+        const t = totalSeries.find(d => d.year === yr);
+        const ev = EVENTS.find(e => e.year === yr);
+        html += `<tr>
+            <td>${yr}</td>
+            <td class="${n && n.est ? 'est' : ''}">${n ? fmtFull(n.value) + (n.est ? ' *' : '') : '—'}</td>
+            <td>${k ? fmtFull(k.value) : '—'}</td>
+            <td>${t ? fmtFull(t.value) : '—'}</td>
+            <td style="text-align:left; font-size:0.7rem; color:var(--text-tertiary);">${ev ? ev.label : ''}</td>
+        </tr>`;
+    });
+    html += '</tbody>';
+    html += '<tfoot><tr><td colspan="5" style="text-align:left; font-size:0.66rem; color:var(--text-tertiary); font-style:italic;">* NLK 중간 연도는 선형 추정 보간 — 확정점은 2003(개시) · 2023(3,254,748, nl.go.kr)</td></tr></tfoot>';
+    tbl.innerHTML = html;
+}
+
+render();
+buildTable();
+console.log('%c KARA Growth Curve v2.1 · NLK 3,254,748 + KARA 2,103,289 = 5,358,037', 'background:#8b1a1a;color:#faf7f2;padding:6px 12px;font-family:serif;');
+</script>
+</body>
+</html>

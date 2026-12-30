@@ -3,12 +3,12 @@ version: '3.9'
 # ======================================================================
 # KARA Project · Database Stack v2.1
 # Updated: 2026.05.16
-# Stack: PostgreSQL 18.4 + PostGIS 3.6 + pgAdmin 9
+# Stack: PostgreSQL 18.x + PostGIS 3.6 + pgAdmin 9
 # ======================================================================
 
 services:
   # ===================================
-  # PostgreSQL 18.4 with PostGIS 3.6
+  # PostgreSQL 18.x with PostGIS 3.6
   # Released: 2026.05.14
   # Support until: 2030.11 (5 years)
   # ===================================
@@ -26,10 +26,10 @@ services:
       - "5432:5432"
     volumes:
       - kara-db-data:/var/lib/postgresql/data
-      # 초기 스키마/시드는 이 스냅샷에 포함되어 있지 않습니다.
-      # 직접 준비한 SQL 은 README 의 「스키마 적용」처럼 psql 로 넣거나,
-      # 아래 주석을 풀고 ./init/ 에 파일을 두세요.
-      # - ./init:/docker-entrypoint-initdb.d:ro
+      # 15차원 스키마·시드 SQL 은 database/schema/ 에 포함되어 있습니다.
+      # 첫 기동 때 자동 적용하려면 아래 주석을 풀고, 아니면 README 의
+      # 「스키마 적용」처럼 psql 로 직접 넣으세요.
+      # - ./schema:/docker-entrypoint-initdb.d:ro
     command:
       - "postgres"
       # PostgreSQL 18 optimized settings
@@ -163,10 +163,12 @@ networks:
 # 2. 로그 확인 (DB 기동 완료 확인)
 #    docker compose logs -f kara-db
 #
-# 2-1. 스키마 적용 (포함되지 않은 SQL 을 직접 준비한 경우)
-#    docker compose exec -T kara-db psql -U kara_admin -d kara < 01_schema.sql
+# 2-1. 스키마 적용 — database/schema/ 의 SQL 을 사용
+#    docker compose exec -T kara-db psql -U kara_admin -d kara < schema/01_schema.sql
+#    docker compose exec -T kara-db psql -U kara_admin -d kara < schema/02_seed.sql
+#    docker compose exec -T kara-db psql -U kara_admin -d kara < schema/03_verify.sql
 #
-# 3. PostgreSQL 18.4 직접 연결
+# 3. PostgreSQL 18.x 직접 연결
 #    docker compose exec kara-db psql -U kara_admin -d kara
 #
 # 4. 첫 쿼리: 광주 관련 문서 검색
@@ -195,7 +197,7 @@ networks:
 # v2.0 → v2.1 변경사항
 # ======================================================================
 #
-# - PostgreSQL: 16 → 18.4 (2026.05.14 출시)
+# - PostgreSQL: 16 → 18.x (2026.05.14 출시)
 # - PostGIS: 3.4 → 3.6
 # - pgAdmin: 8 → 9
 # - Elasticsearch: 8.x → 8.16

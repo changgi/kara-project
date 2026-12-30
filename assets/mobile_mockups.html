@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARA Mobile · UI Mockups</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    /* === Brand Colors === */
+    --brand-primary: #8b1a1a;
+    --brand-secondary: #1e3a5f;
+    --brand-accent: #b8860b;
+    --brand-ink: #1a1612;
+    
+    /* === Surface Colors === */
+    --surface-base: #faf7f2;
+    --surface-elevated: #ffffff;
+    --surface-secondary: #f5f0e6;
+    --surface-tertiary: #f0ebe1;
+    --surface-dark: #1a1612;
+    
+    /* === Text Colors === */
+    --text-primary: #1a1612;
+    --text-secondary: #4a3f33;
+    --text-tertiary: #6B5E4D;
+    --text-quaternary: #b8aa95;
+    --text-inverse: #faf7f2;
+    
+    /* === Semantic === */
+    --classification-top-secret: #8b1a1a;
+    --classification-secret: #8A6508;
+    --classification-confidential: #1e3a5f;
+    --classification-public: #2c5f2d;
+    
+    /* === Layout === */
+    --phone-width: 390px;
+    --phone-height: 844px;
+    --line: #d4c8b0;
+    --line-light: #e8ddc8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', 'Noto Serif KR', sans-serif;
+    background: var(--surface-tertiary);
+    color: var(--text-primary);
+    padding: 4rem 2rem;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* === HEADER === */
+.gallery-header {
+    max-width: 1400px;
+    margin: 0 auto 4rem;
+    text-align: center;
+}
+
+.gallery-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--brand-primary);
+    margin-bottom: 1rem;
+}
+
+.gallery-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.gallery-title em {
+    color: var(--brand-primary);
+    font-style: italic;
+}
+
+.gallery-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.gallery-meta {
+    margin-top: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.15em;
+}
+
+/* === SECTION HEADERS === */
+.section {
+    max-width: 1400px;
+    margin: 0 auto 5rem;
+}
+
+.section-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--brand-primary);
+    margin-bottom: 0.5rem;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.section-title em { color: var(--brand-primary); font-style: italic; }
+
+.section-desc {
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* === PHONE GRID === */
+.phone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+    gap: 3rem;
+    justify-content: center;
+}
+
+.phone-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.phone-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-tertiary);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.phone-label-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+}
+
+.phone-label-title em { color: var(--brand-primary); font-style: italic; }
+
+.phone-label-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.4rem;
+    max-width: 320px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* === iPhone Frame === */
+.phone {
+    width: var(--phone-width);
+    height: var(--phone-height);
+    background: #1a1612;
+    border-radius: 50px;
+    padding: 12px;
+    box-shadow: 
+        0 30px 60px rgba(26, 22, 18, 0.25),
+        0 10px 20px rgba(26, 22, 18, 0.15),
+        inset 0 0 0 2px #2a2622;
+    position: relative;
+    margin: 0 auto;
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--surface-base);
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Dynamic Island */
+.phone-screen::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 35px;
+    background: #1a1612;
+    border-radius: 25px;
+    z-index: 100;
+}
+
+/* Status Bar */
+.status-bar {
+    height: 54px;
+    padding: 16px 30px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    position: relative;
+    z-index: 99;
+}
+
+.status-time { font-weight: 700; }
+
+.status-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.status-icons svg { 
+    width: 18px;
+    height: 12px;
+}
+
+/* === Common Layout Components === */
+.screen-content {
+    height: calc(100% - 54px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.screen-content::-webkit-scrollbar { display: none; }
+
+.app-nav {
+    padding: 0.5rem 1.2rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-nav-back {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--surface-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.app-nav-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-tertiary);
+}
+
+.app-nav-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* === Tab Bar === */
+.tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0.7rem 1rem 1.5rem;
+    z-index: 50;
+}
+
+.tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--text-tertiary);
+    font-size: 0.65rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tab-item.active {
+    color: var(--brand-primary);
+}
+
+.tab-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   SCREEN 1: SPLASH
+   ======================================== */
+.splash-screen {
+    background: linear-gradient(135deg, #1a1612 0%, #2a2218 100%);
+    color: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.splash-screen::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(139, 26, 26, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(184, 134, 11, 0.1) 0%, transparent 50%);
+}
+
+.splash-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: white;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.splash-logo span { color: var(--brand-primary); }
+
+.splash-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 4rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.splash-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: center;
+    color: white;
+    margin-bottom: 0.8rem;
+    position: relative;
+    z-index: 2;
+}
+
+.splash-title em { color: var(--brand-accent); font-style: italic; }
+
+.splash-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 4rem;
+    max-width: 280px;
+    position: relative;
+    z-index: 2;
+}
+
+.splash-loader {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+.splash-loader-bar {
+    width: 60%;
+    height: 100%;
+    background: var(--brand-primary);
+    animation: loading 2s ease infinite;
+}
+
+@keyframes loading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(220%); }
+}
+
+.splash-version {
+    position: absolute;
+    bottom: 4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.2em;
+    z-index: 2;
+}
+
+.splash-sdg {
+    position: absolute;
+    bottom: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--brand-accent);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    z-index: 2;
+}
+
+/* ========================================
+   SCREEN 2: HOME
+   ======================================== */
+.home-header {
+    padding: 1rem 1.2rem 0.5rem;
+}
+
+.home-greeting {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 0.2rem;
+}
+
+.home-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.home-title em { color: var(--brand-primary); font-style: italic; }
+
+.home-search {
+    margin: 1rem 1.2rem;
+    padding: 0.85rem 1rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.home-search input {
+    border: none;
+    background: transparent;
+    flex: 1;
+    font-family: 'Noto Serif KR', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    color: var(--text-primary);
+}
+
+.home-search input::placeholder {
+    color: var(--text-tertiary);
+    font-style: italic;
+}
+
+/* Quick stats */
+.home-stats {
+    margin: 1rem 1.2rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--surface-elevated), var(--surface-secondary));
+    border: 1px solid var(--line-light);
+    border-radius: 16px;
+}
+
+.home-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.home-stat {
+    text-align: center;
+}
+
+.home-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    line-height: 1;
+}
+
+.home-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    margin-top: 0.2rem;
+}
+
+/* Today's pick */
+.home-section-label {
+    margin: 1.5rem 1.2rem 0.7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.home-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.home-section-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--brand-primary);
+}
+
+.home-featured {
+    margin: 0 1.2rem;
+    background: var(--surface-dark);
+    color: white;
+    border-radius: 16px;
+    padding: 1.2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-featured::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--brand-primary);
+}
+
+.home-featured-stamp {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: var(--brand-primary);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    border-radius: 3px;
+    margin-bottom: 0.7rem;
+}
+
+.home-featured-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+}
+
+.home-featured-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.8rem;
+}
+
+.home-featured-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Recent list */
+.home-recent {
+    margin: 0.5rem 1.2rem;
+}
+
+.home-recent-item {
+    padding: 0.9rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+}
+
+.home-recent-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--surface-secondary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.home-recent-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-recent-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.home-recent-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+}
+
+/* ========================================
+   SCREEN 3: SEARCH
+   ======================================== */
+.search-bar-screen {
+    padding: 0.5rem 1.2rem 1rem;
+    background: var(--surface-elevated);
+    border-bottom: 1px solid var(--line-light);
+}
+
+.search-input-container {
+    background: var(--surface-secondary);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.search-input-container input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'Noto Serif KR', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.search-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.search-filters::-webkit-scrollbar { display: none; }
+
+.search-filter-chip {
+    padding: 0.4rem 0.85rem;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    color: var(--text-secondary);
+    background: var(--surface-elevated);
+}
+
+.search-filter-chip.active {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.search-results-screen {
+    padding: 1rem 1.2rem;
+}
+
+.search-result-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+}
+
+.search-result-count strong { color: var(--brand-primary); }
+
+.search-result-card {
+    padding: 1rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 12px;
+    margin-bottom: 0.7rem;
+}
+
+.search-result-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.classification-badge {
+    padding: 0.15rem 0.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-radius: 3px;
+    border: 1.5px solid;
+}
+
+.classification-badge.top-secret { color: var(--classification-top-secret); border-color: var(--classification-top-secret); }
+.classification-badge.secret { color: var(--classification-secret); border-color: var(--classification-secret); }
+.classification-badge.confidential { color: var(--classification-confidential); border-color: var(--classification-confidential); }
+
+.search-result-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+}
+
+.search-result-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.search-result-title-ko {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.search-result-preview {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 0.7rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.search-result-meta {
+    display: flex;
+    gap: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+}
+
+.search-result-meta strong { color: var(--brand-primary); }
+
+/* ========================================
+   SCREEN 4: DOCUMENT DETAIL
+   ======================================== */
+.doc-header {
+    padding: 0.5rem 1.2rem 1rem;
+    background: var(--surface-dark);
+    color: white;
+    position: relative;
+}
+
+.doc-header-back {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.doc-stamp {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    background: var(--brand-primary);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+}
+
+.doc-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+}
+
+.doc-title-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: white;
+    margin-bottom: 0.3rem;
+}
+
+.doc-title-ko {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1rem;
+}
+
+.doc-action-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+}
+
+.doc-action-btn {
+    flex: 1;
+    padding: 0.6rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.doc-action-btn.primary {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+/* Document body */
+.doc-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line-light);
+    background: var(--surface-elevated);
+    padding: 0 1.2rem;
+}
+
+.doc-tab {
+    padding: 0.8rem 0;
+    flex: 1;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    border-bottom: 2px solid transparent;
+}
+
+.doc-tab.active {
+    color: var(--brand-primary);
+    border-bottom-color: var(--brand-primary);
+    font-weight: 700;
+}
+
+.doc-content {
+    padding: 1.2rem;
+    background: var(--surface-elevated);
+}
+
+.doc-info-row {
+    display: flex;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line-light);
+    font-size: 0.85rem;
+}
+
+.doc-info-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    width: 80px;
+    flex-shrink: 0;
+    letter-spacing: 0.1em;
+    padding-top: 0.1rem;
+}
+
+.doc-info-value {
+    color: var(--text-primary);
+    font-weight: 500;
+    flex: 1;
+}
+
+.doc-body-text {
+    margin-top: 1.5rem;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+}
+
+.doc-quote {
+    background: rgba(139, 26, 26, 0.04);
+    border-left: 3px solid var(--brand-primary);
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.doc-ai-summary {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #faf7f2, #f5f0e6);
+    border-left: 3px solid var(--brand-accent);
+    border-radius: 0 8px 8px 0;
+}
+
+.doc-ai-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--brand-accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.doc-ai-text {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+/* ========================================
+   SCREEN 5: MAP
+   ======================================== */
+.map-screen {
+    height: 100%;
+    position: relative;
+    background: linear-gradient(180deg, #f5f0e6 0%, #e8ddc8 100%);
+}
+
+.map-svg-container {
+    height: 60%;
+    padding: 3rem 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-svg {
+    width: 80%;
+    height: 100%;
+}
+
+.map-svg path {
+    fill: #fcfaf5;
+    stroke: var(--brand-ink);
+    stroke-width: 1.5;
+}
+
+.map-marker-circle {
+    fill: var(--brand-primary);
+    stroke: white;
+    stroke-width: 2;
+}
+
+.map-marker-ring {
+    fill: var(--brand-primary);
+    opacity: 0.3;
+}
+
+.map-bottom-sheet {
+    position: absolute;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    background: var(--surface-elevated);
+    border-radius: 20px 20px 0 0;
+    padding: 1rem 1.2rem 1.5rem;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+    max-height: 50%;
+    overflow-y: auto;
+}
+
+.map-bottom-sheet::-webkit-scrollbar { display: none; }
+
+.map-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    margin: 0 auto 1rem;
+}
+
+.map-location-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+}
+
+.map-location-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.map-location-stats {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+}
+
+.map-location-stats strong { color: var(--brand-primary); }
+
+.map-location-list-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--brand-primary);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.7rem;
+}
+
+.map-doc-card {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line-light);
+}
+
+.map-doc-card:last-child { border-bottom: none; }
+
+.map-doc-card-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--brand-primary);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+}
+
+.map-doc-card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ========================================
+   SCREEN 6: TIMELINE
+   ======================================== */
+.timeline-header {
+    padding: 0.5rem 1.2rem 1rem;
+}
+
+.timeline-title-bar {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-title-bar em { color: var(--brand-primary); font-style: italic; }
+
+.timeline-decades {
+    padding: 0 1.2rem;
+    display: flex;
+    overflow-x: auto;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+    -webkit-overflow-scrolling: touch;
+}
+
+.timeline-decades::-webkit-scrollbar { display: none; }
+
+.timeline-decade-chip {
+    padding: 0.4rem 0.8rem;
+    background: var(--surface-secondary);
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.timeline-decade-chip.active {
+    background: var(--brand-primary);
+    color: white;
+}
+
+.timeline-event-list {
+    padding: 0 1.2rem 1rem;
+}
+
+.timeline-event {
+    padding: 1rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-left: 4px solid var(--brand-primary);
+    border-radius: 8px;
+    margin-bottom: 0.7rem;
+    display: flex;
+    gap: 0.7rem;
+}
+
+.timeline-event-date-box {
+    flex-shrink: 0;
+    text-align: center;
+    width: 60px;
+    padding: 0.3rem 0;
+}
+
+.timeline-event-day {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    line-height: 1;
+}
+
+.timeline-event-month {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+}
+
+.timeline-event-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.1em;
+}
+
+.timeline-event-info {
+    flex: 1;
+    min-width: 0;
+    border-left: 1px solid var(--line-light);
+    padding-left: 0.7rem;
+}
+
+.timeline-event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+    line-height: 1.3;
+}
+
+.timeline-event-title-ko {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.timeline-event-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ========================================
+   SCREEN 7: PERSON DETAIL
+   ======================================== */
+.person-screen {
+    background: var(--surface-elevated);
+    min-height: 100%;
+}
+
+.person-hero {
+    padding: 2rem 1.2rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, #f5f0e6 0%, var(--surface-elevated) 100%);
+    border-bottom: 1px solid var(--line-light);
+    position: relative;
+}
+
+.person-hero-back {
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+.person-portrait {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #fce8e8;
+    color: var(--brand-primary);
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    border: 4px solid white;
+    box-shadow: 0 4px 20px rgba(139, 26, 26, 0.15);
+}
+
+.person-flag {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 32px;
+    height: 32px;
+    background: var(--brand-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 3px solid white;
+}
+
+.person-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.person-name-ko {
+    font-size: 0.95rem;
+    color: var(--text-tertiary);
+    margin-bottom: 0.5rem;
+}
+
+.person-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--brand-primary);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+
+.person-dates {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+}
+
+.person-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--line-light);
+    background: var(--surface-secondary);
+}
+
+.person-stat {
+    text-align: center;
+    border-right: 1px solid var(--line-light);
+    padding: 0 0.5rem;
+}
+
+.person-stat:last-child { border-right: none; }
+
+.person-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.person-stat-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+}
+
+.person-section {
+    padding: 1.2rem;
+}
+
+.person-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--brand-primary);
+    margin-bottom: 0.7rem;
+}
+
+.person-bio {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.person-doc-item {
+    padding: 0.8rem;
+    background: var(--surface-secondary);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.7rem;
+}
+
+.person-doc-relation {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    padding: 0.2rem 0.4rem;
+    background: var(--brand-primary);
+    color: white;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+    height: fit-content;
+}
+
+.person-doc-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.person-doc-info-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 0.1rem;
+}
+
+.person-doc-info-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-tertiary);
+}
+
+/* ========================================
+   SCREEN 8: PROFILE
+   ======================================== */
+.profile-screen { padding-bottom: 80px; }
+
+.profile-header {
+    padding: 1rem 1.2rem 1.5rem;
+}
+
+.profile-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.profile-card {
+    margin: 0 1.2rem 1.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--surface-dark), #2a2218);
+    color: white;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at top right, rgba(184, 134, 11, 0.2), transparent 70%);
+}
+
+.profile-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.profile-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.profile-email {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+}
+
+.profile-tier {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    background: var(--brand-accent);
+    color: var(--surface-dark);
+    border-radius: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.profile-section {
+    margin: 0 1.2rem 1rem;
+}
+
+.profile-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-tertiary);
+    margin-bottom: 0.5rem;
+}
+
+.profile-menu {
+    background: var(--surface-elevated);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line-light);
+}
+
+.profile-menu-item {
+    padding: 0.9rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-bottom: 1px solid var(--line-light);
+}
+
+.profile-menu-item:last-child { border-bottom: none; }
+
+.profile-menu-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--surface-secondary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.profile-menu-text {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.profile-menu-chevron {
+    color: var(--text-tertiary);
+    font-size: 1rem;
+}
+
+/* ========================================
+   DESIGN SYSTEM SECTION
+   ======================================== */
+.design-system {
+    background: white;
+    border-radius: 16px;
+    padding: 3rem;
+    margin: 5rem auto;
+    max-width: 1400px;
+    box-shadow: 0 10px 40px rgba(26, 22, 18, 0.06);
+}
+
+.ds-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.ds-title em { color: var(--brand-primary); font-style: italic; }
+
+.ds-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+}
+
+.ds-section {
+    margin-bottom: 3rem;
+}
+
+.ds-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+/* Color tokens */
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.color-token {
+    border: 1px solid var(--line-light);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.color-swatch {
+    height: 80px;
+    width: 100%;
+}
+
+.color-info {
+    padding: 0.7rem;
+    background: var(--surface-base);
+}
+
+.color-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.color-hex {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+}
+
+/* Typography */
+.type-sample {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line-light);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    align-items: baseline;
+}
+
+.type-sample:last-child { border-bottom: none; }
+
+.type-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+}
+
+.type-meta strong {
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.type-text {
+    color: var(--text-primary);
+}
+
+.type-text.display-xl { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 500; }
+.type-text.display-lg { font-family: 'Cormorant Garamond', serif; font-size: 2.25rem; font-weight: 600; }
+.type-text.display-md { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; }
+.type-text.body-lg { font-family: 'Noto Serif KR', serif; font-size: 1.05rem; }
+.type-text.body-md { font-family: 'Noto Serif KR', serif; font-size: 0.9rem; }
+.type-text.body-sm { font-family: 'Noto Serif KR', serif; font-size: 0.8rem; }
+.type-text.mono { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; letter-spacing: 0.05em; }
+.type-text.label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--brand-primary); }
+
+/* Components grid */
+.components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.component-box {
+    padding: 1.5rem;
+    background: var(--surface-base);
+    border: 1px solid var(--line-light);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.component-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+
+/* Example components */
+.btn-primary {
+    padding: 0.8rem 1.5rem;
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    padding: 0.8rem 1.5rem;
+    background: transparent;
+    color: var(--brand-primary);
+    border: 1.5px solid var(--brand-primary);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.input-demo {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: 'Noto Serif KR', sans-serif;
+    font-size: 0.85rem;
+}
+
+.chip-demo {
+    padding: 0.35rem 0.8rem;
+    background: var(--brand-primary);
+    color: white;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.card-demo {
+    width: 100%;
+    padding: 1rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-light);
+    border-radius: 12px;
+}
+
+.card-demo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.card-demo-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-tertiary);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+}
+
+footer .sdg {
+    color: #7A5A07;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+footer .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body { padding: 2rem 1rem; }
+    .phone-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .design-system { padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Gallery Header -->
+<main>
+<div class="gallery-header">
+    <div class="gallery-tag">— iOS 18 · ANDROID 15 · KARA MOBILE v2.1 · NLK INTEGRATED —</div>
+    <h1 class="gallery-title">KARA <em>Mobile</em>.</h1>
+    <p class="gallery-subtitle">
+        500만 페이지의 한국 근현대사 1차 사료를 손 안에서. 
+        한국학 연구와 시민 교양을 위한 모바일 디지털 아카이브 앱의 UI 목업입니다.
+    </p>
+    <div class="gallery-meta">
+        9 SCREENS · 50+ COMPONENTS · DESIGN TOKENS · NLK FOUNDATION · iOS · ANDROID
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 1: ONBOARDING -->
+<!-- ============================================ -->
+<div class="section">
+    <div class="section-header">
+        <div class="section-num">— 01 —</div>
+        <h2 class="section-title">Onboarding & <em>Home</em></h2>
+        <p class="section-desc">앱 진입과 메인 대시보드</p>
+    </div>
+    
+    <div class="phone-grid">
+        
+        <!-- SCREEN 1: SPLASH -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="splash-screen">
+                        <div class="splash-logo">K·A·R·A</div>
+                        <div class="splash-tag">KOREAN ARCHIVES RECOVERY</div>
+                        
+                        <div class="splash-title">
+                            Reclaiming<br>
+                            <em>Korea's Memory</em>
+                        </div>
+                        <p class="splash-subtitle">
+                            한국 근현대사 1차 사료를<br>
+                            손 안에서 만나다
+                        </p>
+                        
+                        <div class="splash-loader">
+                            <div class="splash-loader-bar"></div>
+                        </div>
+                        
+                        <div class="splash-version">v 1.0.0 · 2026</div>
+                        <div class="splash-sdg">— Soli Deo Gloria —</div>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">Splash <em>Screen</em></div>
+                <div class="phone-label">SCREEN 01</div>
+                <div class="phone-label-desc">앱 첫 진입 화면. 1.5초 자동 전환되며 KARA 브랜드 정체성을 강하게 각인시킵니다.</div>
+            </div>
+        </div>
+        
+        <!-- SCREEN 2: HOME -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <div class="status-time">9:41</div>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+                    
+                    <div class="screen-content" style="padding-bottom: 90px;">
+                        <div class="home-header">
+                            <div class="home-greeting">2026년 5월 14일 · 토요일</div>
+                            <h1 class="home-title">안녕하세요, <em>카일님</em></h1>
+                        </div>
+                        
+                        <div class="home-search">
+                            <span style="color: var(--brand-primary); font-size: 1.1rem;">⌕</span>
+                            <input type="text" placeholder="검색: 한국전쟁, 광주, 트루먼...">
+                        </div>
+                        
+                        <div class="home-stats">
+                            <div class="home-stats-row">
+                                <div class="home-stat">
+                                    <div class="home-stat-num">2,847</div>
+                                    <div class="home-stat-label">DOCUMENTS</div>
+                                </div>
+                                <div class="home-stat">
+                                    <div class="home-stat-num">48K</div>
+                                    <div class="home-stat-label">PAGES</div>
+                                </div>
+                                <div class="home-stat">
+                                    <div class="home-stat-num">7</div>
+                                    <div class="home-stat-label">RG ACTIVE</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="home-section-label">
+                            <div class="home-section-title">오늘의 기록</div>
+                            <div class="home-section-link">VIEW ALL →</div>
+                        </div>
+                        
+                        <div class="home-featured">
+                            <span class="home-featured-stamp">TOP SECRET</span>
+                            <div class="home-featured-title">트루먼-애치슨 통화록</div>
+                            <div class="home-featured-subtitle">한국전쟁 발발 첫 통화 · 1950.6.24</div>
+                            <div class="home-featured-meta">RG 59 · BOX 4501 · 720 WORDS</div>
+                        </div>
+                        
+                        <div class="home-section-label">
+                            <div class="home-section-title">최근 발굴</div>
+                            <div class="home-section-link">MORE →</div>
+                        </div>
+                        
+                        <div class="home-recent">
+                            <div class="home-recent-item">
+                                <div class="home-recent-icon">📜</div>
+                                <div class="home-recent-content">
+                                    <div class="home-recent-title">광주: 계엄군의 시민 발포</div>
+                                    <div class="home-recent-meta">RG 59 · 1980-05-21 · SECRET</div>
+                                </div>
+                            </div>
+                            <div class="home-recent-item">
+                                <div class="home-recent-icon">🗺️</div>
+                                <div class="home-recent-content">
+                                    <div class="home-recent-title">인천상륙작전 최종 계획</div>
+                                    <div class="home-recent-meta">RG 554 · 1950-09-12 · TOP SECRET</div>
+                                </div>
+                            </div>
+                            <div class="home-recent-item">
+                                <div class="home-recent-icon">📋</div>
+                                <div class="home-recent-content">
+                                    <div class="home-recent-title">3·1 운동 최초 보고서</div>
+                                    <div class="home-recent-meta">RG 59 · 1919-03-01 · CONFIDENTIAL</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-bar">
+                        <a class="tab-item active">
+                            <div class="tab-icon">⌂</div>
+                            HOME
+                        </a>
+                        <a class="tab-item">
+                            <div class="tab-icon">⌕</div>
+                            SEARCH
+                        </a>
+                        <a class="tab-item">
+                            <div class="tab-icon">⌚</div>
+                            TIMELINE
+                        </a>
+                        <a class="tab-item">
+                            <div class="tab-icon">◎</div>
+                            MAP
+                        </a>
+                        <a class="tab-item">
+                            <div class="tab-icon">◉</div>
+                            ME
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">Home <em>Dashboard</em></div>
+                <div class="phone-label">SCREEN 02</div>
+                <div class="phone-label-desc">개인화된 인사말, 통합 검색, 오늘의 기록, 최근 발굴 콘텐츠를 한눈에.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 2: SEARCH & DETAIL -->
+<!-- ============================================ -->
+<div class="section">
+    <div class="section-header">
+        <div class="section-num">— 02 —</div>
+        <h2 class="section-title">Search & <em>Discovery</em></h2>
+        <p class="section-desc">검색 결과와 문서 상세 보기</p>
+    </div>
+    
+    <div class="phone-grid">
+        
+        <!-- SCREEN 3: SEARCH -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <div class="status-time">9:41</div>
+                        <div class="status-icons"><span>📶</span><span>🔋</span></div>
+                    </div>
+                    
+                    <div class="screen-content" style="padding-bottom: 90px;">
+                        <div class="app-nav">
+                            <div class="app-nav-back">←</div>
+                            <div class="app-nav-title">SEARCH</div>
+                            <div class="app-nav-icon">⚙</div>
+                        </div>
+                        
+                        <div class="search-bar-screen">
+                            <div class="search-input-container">
+                                <span style="color: var(--brand-primary);">⌕</span>
+                                <input type="text" value="광주" placeholder="검색어 입력">
+                                <span style="color: var(--text-tertiary);">✕</span>
+                            </div>
+                            
+                            <div class="search-filters">
+                                <div class="search-filter-chip active">전체</div>
+                                <div class="search-filter-chip">TOP SECRET</div>
+                                <div class="search-filter-chip">SECRET</div>
+                                <div class="search-filter-chip">RG 59</div>
+                                <div class="search-filter-chip">1980년대</div>
+                            </div>
+                        </div>
+                        
+                        <div class="search-results-screen">
+                            <div class="search-result-count">
+                                <strong>3</strong> documents found
+                            </div>
+                            
+                            <div class="search-result-card">
+                                <div class="search-result-header">
+                                    <div class="classification-badge secret">SECRET</div>
+                                    <div class="search-result-id">RG59-3303-F5-D1</div>
+                                </div>
+                                <div class="search-result-title">Kwangju: Troops Fire on Civilians</div>
+                                <div class="search-result-title-ko">광주: 계엄군의 시민 발포</div>
+                                <div class="search-result-preview">
+                                    FLASH-SECRET-IMMEDIATE. Today at approximately 1:00 PM, ROK military forces opened fire on civilians at the South Cholla Provincial Hall...
+                                </div>
+                                <div class="search-result-meta">
+                                    <span><strong>RG 59</strong> · Box 3303</span>
+                                    <span>1980-05-21</span>
+                                </div>
+                            </div>
+                            
+                            <div class="search-result-card">
+                                <div class="search-result-header">
+                                    <div class="classification-badge confidential">CONFIDENTIAL</div>
+                                    <div class="search-result-id">RG554-1502-F3-D2</div>
+                                </div>
+                                <div class="search-result-title">Kwangju Situation Assessment</div>
+                                <div class="search-result-title-ko">광주 상황 평가</div>
+                                <div class="search-result-preview">
+                                    Detailed analysis of military deployment and civilian casualties during the Kwangju Uprising of May 1980...
+                                </div>
+                                <div class="search-result-meta">
+                                    <span><strong>RG 554</strong> · Box 1502</span>
+                                    <span>1980-05-25</span>
+                                </div>
+                            </div>
+                            
+                            <div class="search-result-card">
+                                <div class="search-result-header">
+                                    <div class="classification-badge top-secret">TOP SECRET</div>
+                                    <div class="search-result-id">RG263-1880-F2-D8</div>
+                                </div>
+                                <div class="search-result-title">CIA Assessment: Kwangju</div>
+                                <div class="search-result-title-ko">CIA 광주 평가</div>
+                                <div class="search-result-preview">
+                                    Comprehensive intelligence assessment of the Kwangju events and implications for US-ROK relations...
+                                </div>
+                                <div class="search-result-meta">
+                                    <span><strong>RG 263</strong> · Box 1880</span>
+                                    <span>1980-06-02</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-bar">
+                        <a class="tab-item"><div class="tab-icon">⌂</div>HOME</a>
+                        <a class="tab-item active"><div class="tab-icon">⌕</div>SEARCH</a>
+                        <a class="tab-item"><div class="tab-icon">⌚</div>TIMELINE</a>
+                        <a class="tab-item"><div class="tab-icon">◎</div>MAP</a>
+                        <a class="tab-item"><div class="tab-icon">◉</div>ME</a>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">Search <em>Results</em></div>
+                <div class="phone-label">SCREEN 03</div>
+                <div class="phone-label-desc">한↔영 동의어 자동 매핑, 분류·시기·RG별 필터, 결과 카드 형태.</div>
+            </div>
+        </div>
+        
+        <!-- SCREEN 4: DOCUMENT DETAIL -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <div class="status-time">9:41</div>
+                        <div class="status-icons"><span>📶</span><span>🔋</span></div>
+                    </div>
+                    
+                    <div class="screen-content" style="padding-bottom: 90px;">
+                        <div class="doc-header">
+                            <div class="doc-header-back">←</div>
+                            <div class="doc-stamp">TOP SECRET</div>
+                            <div class="doc-meta">RG59-4501-F2-D3 · RG 59 · BOX 4501</div>
+                            <h2 class="doc-title-en">Memorandum of Telephone Conversation</h2>
+                            <div class="doc-title-ko">트루먼-애치슨 통화록 1950.6.24</div>
+                            
+                            <div class="doc-action-row">
+                                <div class="doc-action-btn primary">📖 READ</div>
+                                <div class="doc-action-btn">⭐ SAVE</div>
+                                <div class="doc-action-btn">↗ SHARE</div>
+                            </div>
+                        </div>
+                        
+                        <div class="doc-tabs">
+                            <div class="doc-tab active">DOCUMENT</div>
+                            <div class="doc-tab">ANALYSIS</div>
+                            <div class="doc-tab">CITATIONS</div>
+                        </div>
+                        
+                        <div class="doc-content">
+                            <div class="doc-info-row">
+                                <div class="doc-info-label">DATE</div>
+                                <div class="doc-info-value">1950-06-24 · 21:00 EST</div>
+                            </div>
+                            <div class="doc-info-row">
+                                <div class="doc-info-label">FROM</div>
+                                <div class="doc-info-value">Dean Acheson</div>
+                            </div>
+                            <div class="doc-info-row">
+                                <div class="doc-info-label">TO</div>
+                                <div class="doc-info-value">Harry S. Truman</div>
+                            </div>
+                            <div class="doc-info-row">
+                                <div class="doc-info-label">LOCATION</div>
+                                <div class="doc-info-value">Washington D.C.</div>
+                            </div>
+                            <div class="doc-info-row">
+                                <div class="doc-info-label">STATUS</div>
+                                <div class="doc-info-value">DECLASSIFIED · 1980-07-01</div>
+                            </div>
+                            
+                            <div class="doc-body-text">
+                                <p>Secretary Acheson telephoned the President at his residence in Independence, Missouri.</p>
+                                
+                                <div class="doc-quote">
+                                    ACHESON: Mr. President, I have very serious news from Korea. North Korean forces have launched a full-scale invasion across the 38th Parallel.
+                                </div>
+                                
+                                <div class="doc-quote">
+                                    TRUMAN: Is this a local provocation or a full invasion?
+                                </div>
+                            </div>
+                            
+                            <div class="doc-ai-summary">
+                                <div class="doc-ai-label">⚡ AI 요약</div>
+                                <div class="doc-ai-text">
+                                    한국전쟁 발발 첫날 트루먼 대통령과 애치슨 국무장관 간의 역사적 긴급 통화. 720단어 47문장으로 미국의 즉각 대응 결정의 토대가 됨.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-bar">
+                        <a class="tab-item"><div class="tab-icon">⌂</div>HOME</a>
+                        <a class="tab-item active"><div class="tab-icon">⌕</div>SEARCH</a>
+                        <a class="tab-item"><div class="tab-icon">⌚</div>TIMELINE</a>
+                        <a class="tab-item"><div class="tab-icon">◎</div>MAP</a>
+                        <a class="tab-item"><div class="tab-icon">◉</div>ME</a>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">Document <em>Detail</em></div>
+                <div class="phone-label">SCREEN 04</div>
+                <div class="phone-label-desc">TOP SECRET 도장 + 메타데이터 + 인용문 + AI 요약. 3개 탭으로 분석 전환.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 3: MAP & TIMELINE -->
+<!-- ============================================ -->
+<div class="section">
+    <div class="section-header">
+        <div class="section-num">— 03 —</div>
+        <h2 class="section-title">Spatial & <em>Temporal</em></h2>
+        <p class="section-desc">지도와 타임라인으로 보는 한국 근현대사</p>
+    </div>
+    
+    <div class="phone-grid">
+        
+        <!-- SCREEN 5: MAP -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <div class="status-time">9:41</div>
+                        <div class="status-icons"><span>📶</span><span>🔋</span></div>
+                    </div>
+                    
+                    <div class="map-screen">
+                        <div class="app-nav">
+                            <div class="app-nav-back">←</div>
+                            <div class="app-nav-title">MAP · GIS</div>
+                            <div class="app-nav-icon">⊕</div>
+                        </div>
+                        
+                        <div class="map-svg-container">
+                            <svg class="map-svg" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid meet">
+                                <!-- 한반도 윤곽 -->
+                                <path d="M 100 30 Q 115 35 125 50 L 132 65 Q 140 80 138 95 L 145 110 Q 155 125 152 140 L 148 155 Q 144 170 145 185 L 142 205 Q 130 220 120 230 L 115 245 Q 105 255 95 260 L 85 260 Q 78 252 75 240 L 72 220 Q 70 200 73 180 L 76 160 Q 78 140 75 120 L 72 100 Q 75 80 82 60 L 90 45 Q 95 35 100 30 Z"/>
+                                
+                                <!-- 제주도 -->
+                                <ellipse cx="93" cy="270" rx="10" ry="5" />
+                                
+                                <!-- 38선 -->
+                                <line x1="70" y1="130" x2="160" y2="130" stroke="#8b1a1a" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.6"/>
+                                <text x="165" y="133" font-family="JetBrains Mono" font-size="6" fill="#8b1a1a">38°N</text>
+                                
+                                <!-- 마커들 -->
+                                <!-- 서울 -->
+                                <circle class="map-marker-ring" cx="98" cy="140" r="8"/>
+                                <circle class="map-marker-circle" cx="98" cy="140" r="3"/>
+                                <text x="102" y="138" font-family="Cormorant Garamond" font-size="5" font-weight="600" fill="#1a1612">Seoul</text>
+                                
+                                <!-- 평양 -->
+                                <circle class="map-marker-ring" cx="103" cy="95" r="7"/>
+                                <circle class="map-marker-circle" cx="103" cy="95" r="3"/>
+                                <text x="107" y="93" font-family="Cormorant Garamond" font-size="5" font-weight="600" fill="#1a1612">Pyongyang</text>
+                                
+                                <!-- 광주 (강조) -->
+                                <circle cx="93" cy="200" r="14" fill="#b8860b" opacity="0.4"/>
+                                <circle cx="93" cy="200" r="4" fill="#b8860b" stroke="white" stroke-width="2"/>
+                                <text x="98" y="198" font-family="Cormorant Garamond" font-size="5" font-weight="700" fill="#b8860b">Kwangju ⓘ</text>
+                                
+                                <!-- 부산 -->
+                                <circle class="map-marker-ring" cx="120" cy="215" r="6"/>
+                                <circle class="map-marker-circle" cx="120" cy="215" r="2.5"/>
+                                <text x="124" y="213" font-family="Cormorant Garamond" font-size="5" font-weight="600" fill="#1a1612">Pusan</text>
+                                
+                                <!-- 인천 -->
+                                <circle class="map-marker-ring" cx="88" cy="140" r="6"/>
+                                <circle class="map-marker-circle" cx="88" cy="140" r="2.5"/>
+                                <text x="60" y="142" font-family="Cormorant Garamond" font-size="5" font-weight="600" fill="#1a1612">Incheon</text>
+                            </svg>
+                        </div>
+                        
+                        <div class="map-bottom-sheet">
+                            <div class="map-handle"></div>
+                            
+                            <div class="map-location-header">
+                                <div>
+                                    <div class="map-location-title">Kwangju</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-tertiary); margin-top: 0.2rem;">광주광역시</div>
+                                </div>
+                                <div class="map-location-stats">
+                                    <strong>198</strong> docs<br>
+                                    <strong>1</strong> event
+                                </div>
+                            </div>
+                            
+                            <div class="map-location-list-title">— RELATED DOCUMENTS</div>
+                            
+                            <div class="map-doc-card">
+                                <div class="map-doc-card-date">1980.05.21 · SECRET</div>
+                                <div class="map-doc-card-title">광주: 계엄군의 시민 발포</div>
+                            </div>
+                            <div class="map-doc-card">
+                                <div class="map-doc-card-date">1980.05.25 · CONFIDENTIAL</div>
+                                <div class="map-doc-card-title">광주 상황 평가</div>
+                            </div>
+                            <div class="map-doc-card">
+                                <div class="map-doc-card-date">1980.06.02 · TOP SECRET</div>
+                                <div class="map-doc-card-title">CIA 광주 평가</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-bar">
+                        <a class="tab-item"><div class="tab-icon">⌂</div>HOME</a>
+                        <a class="tab-item"><div class="tab-icon">⌕</div>SEARCH</a>
+                        <a class="tab-item"><div class="tab-icon">⌚</div>TIMELINE</a>
+                        <a class="tab-item active"><div class="tab-icon">◎</div>MAP</a>
+                        <a class="tab-item"><div class="tab-icon">◉</div>ME</a>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">Map · <em>GIS</em></div>
+                <div class="phone-label">SCREEN 05</div>
+                <div class="phone-label-desc">PostGIS 기반 한반도 인터랙티브 지도. 핀 탭하면 바텀시트에 관련 문서 표시.</div>
+            </div>
+        </div>
+        
+        <!-- SCREEN 6: TIMELINE -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <div class="status-time">9:41</div>
+                        <div class="status-icons"><span>📶</span><span>🔋</span></div>
+                    </div>
+                    
+                    <div class="screen-content" style="padding-bottom: 90px;">
+                        <div class="app-nav">
+                            <div class="app-nav-back">←</div>
+                            <div class="app-nav-title">TIMELINE</div>
+                            <div class="app-nav-icon">⊕</div>
+                        </div>
+                        
+                        <div class="timeline-header">
+                            <h1 class="timeline-title-bar">Korean <em>History</em></h1>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">1882년부터 1990년까지</div>
+                        </div>
+                        
+                        <div class="timeline-decades">
+                            <div class="timeline-decade-chip">1880s</div>
+                            <div class="timeline-decade-chip">1910s</div>
+                            <div class="timeline-decade-chip">1940s</div>
+                            <div class="timeline-decade-chip active">1950s</div>
+                            <div class="timeline-decade-chip">1960s</div>
+                            <div class="timeline-decade-chip">1970s</div>
+                            <div class="timeline-decade-chip">1980s</div>
+                        </div>
+                        
+                        <div class="timeline-event-list">
+                            <div class="timeline-event">
+                                <div class="timeline-event-date-box">
+                                    <div class="timeline-event-day">25</div>
+                                    <div class="timeline-event-month">JUN</div>
+                                    <div class="timeline-event-year">1950</div>
+                                </div>
+                                <div class="timeline-event-info">
+                                    <div class="timeline-event-title">Korean War Outbreak</div>
+                                    <div class="timeline-event-title-ko">한국전쟁 발발</div>
+                                    <div class="timeline-event-desc">
+                                        6월 25일 새벽 4시, 북한군이 38선 전역에서 남침. 한반도 분단의 결정적 사건.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-event">
+                                <div class="timeline-event-date-box">
+                                    <div class="timeline-event-day">15</div>
+                                    <div class="timeline-event-month">SEP</div>
+                                    <div class="timeline-event-year">1950</div>
+                                </div>
+                                <div class="timeline-event-info">
+                                    <div class="timeline-event-title">Inchon Landing</div>
+                                    <div class="timeline-event-title-ko">인천상륙작전</div>
+                                    <div class="timeline-event-desc">
+                                        맥아더 사령관의 인천 상륙작전. 70,000명, 260척 함정 동원.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-event">
+                                <div class="timeline-event-date-box">
+                                    <div class="timeline-event-day">24</div>
+                                    <div class="timeline-event-month">DEC</div>
+                                    <div class="timeline-event-year">1950</div>
+                                </div>
+                                <div class="timeline-event-info">
+                                    <div class="timeline-event-title">Hungnam Evacuation</div>
+                                    <div class="timeline-event-title-ko">흥남철수작전</div>
+                                    <div class="timeline-event-desc">
+                                        X군단 105,000명 + 피난민 91,000명 해상 철수.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-event">
+                                <div class="timeline-event-date-box">
+                                    <div class="timeline-event-day">10</div>
+                                    <div class="timeline-event-month">JUL</div>
+                                    <div class="timeline-event-year">1951</div>
+                                </div>
+                                <div class="timeline-event-info">
+                                    <div class="timeline-event-title">Armistice Begins</div>
+                                    <div class="timeline-event-title-ko">휴전회담 개시</div>
+                                    <div class="timeline-event-desc">
+                                        개성에서 휴전회담 시작. 2년에 걸친 마라톤 협상.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-bar">
+                        <a class="tab-item"><div class="tab-icon">⌂</div>HOME</a>
+                        <a class="tab-item"><div class="tab-icon">⌕</div>SEARCH</a>
+                        <a class="tab-item active"><div class="tab-icon">⌚</div>TIMELINE</a>
+                        <a class="tab-item"><div class="tab-icon">◎</div>MAP</a>
+                        <a class="tab-item"><div class="tab-icon">◉</div>ME</a>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">Timeline <em>Browser</em></div>
+                <div class="phone-label">SCREEN 06</div>
+                <div class="phone-label-desc">10년 단위 칩 네비게이션. 사건별 카드에서 관련 문서로 바로 진입.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 4: PERSON & PROFILE -->
+<!-- ============================================ -->
+<div class="section">
+    <div class="section-header">
+        <div class="section-num">— 04 —</div>
+        <h2 class="section-title">People & <em>Profile</em></h2>
+        <p class="section-desc">인물 데이터베이스와 개인 프로필</p>
+    </div>
+    
+    <div class="phone-grid">
+        
+        <!-- SCREEN 7: PERSON DETAIL -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <div class="status-time">9:41</div>
+                        <div class="status-icons"><span>📶</span><span>🔋</span></div>
+                    </div>
+                    
+                    <div class="person-screen screen-content" style="padding-bottom: 90px;">
+                        <div class="person-hero">
+                            <div class="person-hero-back">←</div>
+                            <div class="person-portrait">
+                                박정
+                                <div class="person-flag">KR</div>
+                            </div>
+                            <div class="person-name">Park Chung-hee</div>
+                            <div class="person-name-ko">박정희</div>
+                            <div class="person-role">3rd—9th President of ROK</div>
+                            <div class="person-dates">1917 — 1979</div>
+                        </div>
+                        
+                        <div class="person-stats-row">
+                            <div class="person-stat">
+                                <div class="person-stat-num">156</div>
+                                <div class="person-stat-lbl">AUTHORED</div>
+                            </div>
+                            <div class="person-stat">
+                                <div class="person-stat-num">134</div>
+                                <div class="person-stat-lbl">RECEIVED</div>
+                            </div>
+                            <div class="person-stat">
+                                <div class="person-stat-num">678</div>
+                                <div class="person-stat-lbl">MENTIONED</div>
+                            </div>
+                        </div>
+                        
+                        <div class="person-section">
+                            <div class="person-section-title">— BIOGRAPHY</div>
+                            <p class="person-bio">
+                                박정희는 5·16 군사쿠데타로 집권하여 18년간 대한민국을 통치했다. 급속한 산업화와 경제 성장을 이끌었으나, 권위주의 통치와 인권 탄압으로 비판받았다. 1979년 KCIA 부장 김재규에 의해 암살됨.
+                            </p>
+                            
+                            <div class="person-section-title">— RELATED DOCUMENTS</div>
+                            
+                            <div class="person-doc-item">
+                                <div class="person-doc-relation">LED</div>
+                                <div class="person-doc-info">
+                                    <div class="person-doc-info-title">5·16 군사쿠데타 평가</div>
+                                    <div class="person-doc-info-meta">RG 59 · 1961-05-16</div>
+                                </div>
+                            </div>
+                            
+                            <div class="person-doc-item">
+                                <div class="person-doc-relation">VICTIM</div>
+                                <div class="person-doc-info">
+                                    <div class="person-doc-info-title">10·26 사건 - 박정희 암살</div>
+                                    <div class="person-doc-info-meta">RG 263 · 1979-10-27</div>
+                                </div>
+                            </div>
+                            
+                            <div class="person-doc-item">
+                                <div class="person-doc-relation">OPPOSED</div>
+                                <div class="person-doc-info">
+                                    <div class="person-doc-info-title">김대중 도쿄 납치 사건</div>
+                                    <div class="person-doc-info-meta">RG 319 · 1973-08-13</div>
+                                </div>
+                            </div>
+                            
+                            <div class="person-doc-item">
+                                <div class="person-doc-relation">MENTIONED</div>
+                                <div class="person-doc-info">
+                                    <div class="person-doc-info-title">유신 헌법 외교적 평가</div>
+                                    <div class="person-doc-info-meta">RG 59 · 1972-10-17</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-bar">
+                        <a class="tab-item"><div class="tab-icon">⌂</div>HOME</a>
+                        <a class="tab-item active"><div class="tab-icon">⌕</div>SEARCH</a>
+                        <a class="tab-item"><div class="tab-icon">⌚</div>TIMELINE</a>
+                        <a class="tab-item"><div class="tab-icon">◎</div>MAP</a>
+                        <a class="tab-item"><div class="tab-icon">◉</div>ME</a>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">Person <em>Detail</em></div>
+                <div class="phone-label">SCREEN 07</div>
+                <div class="phone-label-desc">인물 프로필, 활동 통계, 관련 문서 (관계 라벨 포함).</div>
+            </div>
+        </div>
+        
+        <!-- SCREEN 8: PROFILE -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <div class="status-time">9:41</div>
+                        <div class="status-icons"><span>📶</span><span>🔋</span></div>
+                    </div>
+                    
+                    <div class="profile-screen screen-content">
+                        <div class="profile-header">
+                            <h1 class="profile-title">Profile</h1>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">계정 및 설정</div>
+                        </div>
+                        
+                        <div class="profile-card">
+                            <div class="profile-avatar">카</div>
+                            <div class="profile-name">카일 (Kyle)</div>
+                            <div class="profile-email">kyle@archives.go.kr</div>
+                            <div class="profile-tier">RESEARCHER</div>
+                        </div>
+                        
+                        <div class="profile-section">
+                            <div class="profile-section-title">— ACTIVITY</div>
+                            <div class="profile-menu">
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">⭐</div>
+                                    <div class="profile-menu-text">저장한 문서</div>
+                                    <span style="font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--brand-primary);">23</span>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">⌛</div>
+                                    <div class="profile-menu-text">최근 본 문서</div>
+                                    <span style="font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--text-tertiary);">47</span>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">📥</div>
+                                    <div class="profile-menu-text">다운로드</div>
+                                    <span style="font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--text-tertiary);">12</span>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-section">
+                            <div class="profile-section-title">— RESEARCH</div>
+                            <div class="profile-menu">
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">📊</div>
+                                    <div class="profile-menu-text">내 연구 노트</div>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">📑</div>
+                                    <div class="profile-menu-text">인용 관리</div>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">🔑</div>
+                                    <div class="profile-menu-text">API 키 관리</div>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-section">
+                            <div class="profile-section-title">— SETTINGS</div>
+                            <div class="profile-menu">
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">🌐</div>
+                                    <div class="profile-menu-text">언어</div>
+                                    <span style="font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--text-tertiary);">한국어</span>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">🔔</div>
+                                    <div class="profile-menu-text">알림</div>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                                <div class="profile-menu-item">
+                                    <div class="profile-menu-icon">💡</div>
+                                    <div class="profile-menu-text">정보 · 라이선스</div>
+                                    <div class="profile-menu-chevron">›</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-bar">
+                        <a class="tab-item"><div class="tab-icon">⌂</div>HOME</a>
+                        <a class="tab-item"><div class="tab-icon">⌕</div>SEARCH</a>
+                        <a class="tab-item"><div class="tab-icon">⌚</div>TIMELINE</a>
+                        <a class="tab-item"><div class="tab-icon">◎</div>MAP</a>
+                        <a class="tab-item active"><div class="tab-icon">◉</div>ME</a>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">Profile · <em>Settings</em></div>
+                <div class="phone-label">SCREEN 08</div>
+                <div class="phone-label-desc">RESEARCHER 등급 프로필, 활동·연구·설정 3개 그룹 메뉴.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 5: NLK FOUNDATION (v2.1 NEW) -->
+<!-- ============================================ -->
+<div class="section">
+    <div class="section-header">
+        <div class="section-num">— 05 · v2.1 NEW —</div>
+        <h2 class="section-title">NLK <em>Foundation</em></h2>
+        <p class="section-desc">국립중앙도서관 325만 페이지 기반 통합 현황</p>
+    </div>
+    
+    <div class="phone-grid">
+        
+        <!-- SCREEN 9: NLK FOUNDATION -->
+        <div class="phone-wrapper">
+            <div class="phone">
+                <div class="phone-screen" style="background: #1a1612;">
+                    <div class="status-bar" style="color: #faf7f2;">
+                        <div class="status-time">9:41</div>
+                        <div class="status-icons"><span>📶</span><span>🔋</span></div>
+                    </div>
+                    
+                    <div class="screen-content" style="padding: 0.8rem 1.3rem 100px;">
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.3em; color: #b8860b; margin-bottom: 0.7rem;">— NLK FOUNDATION —</div>
+                        <h1 style="font-family: 'Noto Serif KR', serif; font-size: 1.45rem; font-weight: 700; color: #faf7f2; line-height: 1.3; margin-bottom: 0.3rem;">우리는 혼자가<br>아닙니다</h1>
+                        <div style="font-size: 0.72rem; color: #b8ac99; margin-bottom: 1.1rem;">국립중앙도서관이 20년간 쌓은 기반 위에서</div>
+                        
+                        <!-- Big number card -->
+                        <div style="background: rgba(184,134,11,0.12); border: 1px solid rgba(184,134,11,0.45); border-radius: 14px; padding: 1.1rem; text-align: center; margin-bottom: 0.9rem;">
+                            <div style="font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 700; color: #d4a017; line-height: 1;">3,254,748</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.2em; color: #b8ac99; margin-top: 0.35rem;">PAGES · NLK 수집 완료 (2003–2023)</div>
+                        </div>
+                        
+                        <!-- Equation row -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; margin-bottom: 1.1rem;">
+                            <div style="flex:1; background: rgba(30,58,95,0.35); border: 1px solid #1e3a5f; border-radius: 10px; padding: 0.55rem 0.3rem; text-align: center;">
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: #7da3cc; letter-spacing: 0.1em;">NLK</div>
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: #7da3cc;">3.25M</div>
+                            </div>
+                            <div style="color: #8b7d6b; font-size: 0.9rem;">+</div>
+                            <div style="flex:1; background: rgba(139,26,26,0.3); border: 1px solid #8b1a1a; border-radius: 10px; padding: 0.55rem 0.3rem; text-align: center;">
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: #d46a6a; letter-spacing: 0.1em;">KARA</div>
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: #d46a6a;">2.0M</div>
+                            </div>
+                            <div style="color: #8b7d6b; font-size: 0.9rem;">=</div>
+                            <div style="flex:1.2; background: rgba(184,134,11,0.2); border: 1px solid #b8860b; border-radius: 10px; padding: 0.55rem 0.3rem; text-align: center;">
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: #d4a017; letter-spacing: 0.1em;">통합 2032</div>
+                                <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: #d4a017;">5M+</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Integration progress -->
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.2em; color: #b8ac99; margin-bottom: 0.5rem;">— INTEGRATION STATUS</div>
+                        <div style="margin-bottom: 0.65rem;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.66rem; color:#cfc5b5; margin-bottom:0.25rem;"><span>NLK 메타데이터 연동</span><span style="color:#d4a017;">31%</span></div>
+                            <div style="height:6px; background:rgba(255,255,255,0.08); border-radius:3px;"><div style="width:31%; height:100%; background:linear-gradient(90deg,#1e3a5f,#7da3cc); border-radius:3px;"></div></div>
+                        </div>
+                        <div style="margin-bottom: 1.1rem;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.66rem; color:#cfc5b5; margin-bottom:0.25rem;"><span>15차원 재카탈로깅</span><span style="color:#d4a017;">0.3%</span></div>
+                            <div style="height:6px; background:rgba(255,255,255,0.08); border-radius:3px;"><div style="width:3%; height:100%; background:linear-gradient(90deg,#8b1a1a,#d46a6a); border-radius:3px;"></div></div>
+                        </div>
+                        
+                        <!-- Collection chips -->
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.2em; color: #b8ac99; margin-bottom: 0.5rem;">— NLK COLLECTIONS</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.2rem;">
+                            <span style="font-size:0.62rem; color:#cfc5b5; border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:0.22rem 0.6rem;">USDA·FAS 820K</span>
+                            <span style="font-size:0.62rem; color:#cfc5b5; border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:0.22rem 0.6rem;">OWI·FEA 680K</span>
+                            <span style="font-size:0.62rem; color:#cfc5b5; border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:0.22rem 0.6rem;">GHQ·SCAP 630K</span>
+                            <span style="font-size:0.62rem; color:#cfc5b5; border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:0.22rem 0.6rem;">UNC 290K</span>
+                            <span style="font-size:0.62rem; color:#cfc5b5; border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:0.22rem 0.6rem;">북한 압수문서 240K</span>
+                        </div>
+                        
+                        <!-- CTA -->
+                        <div style="background: #8b1a1a; border-radius: 12px; padding: 0.85rem; text-align: center; font-size: 0.78rem; font-weight: 600; color: #faf7f2; letter-spacing: 0.04em;">NLK 소장 원문 보기 →</div>
+                        <div style="text-align:center; font-family:'Noto Serif KR', serif; font-style:italic; font-size:0.66rem; color:#b8860b; margin-top:0.85rem;">"NLK가 디지털화한 것을, KARA가 지식화한다"</div>
+                    </div>
+                    
+                    <div class="tab-bar" style="background: rgba(26,22,18,0.95); border-top: 1px solid rgba(255,255,255,0.08);">
+                        <a class="tab-item"><div class="tab-icon">⌂</div>HOME</a>
+                        <a class="tab-item"><div class="tab-icon">⌕</div>SEARCH</a>
+                        <a class="tab-item active"><div class="tab-icon">◈</div>NLK</a>
+                        <a class="tab-item"><div class="tab-icon">◎</div>MAP</a>
+                        <a class="tab-item"><div class="tab-icon">◉</div>ME</a>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-label">
+                <div class="phone-label-title">NLK <em>Foundation</em></div>
+                <div class="phone-label">SCREEN 09 · v2.1 NEW</div>
+                <div class="phone-label-desc">국립중앙도서관 325만 페이지 기반 현황. 통합 방정식, 연동 진행률, NLK 컬렉션별 규모, 원문 바로가기.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- DESIGN SYSTEM -->
+<!-- ============================================ -->
+<div class="design-system">
+    <h2 class="ds-title">Design <em>System</em></h2>
+    <p class="ds-subtitle">KARA Mobile의 색상·타이포그래피·컴포넌트 디자인 토큰</p>
+    
+    <!-- Colors -->
+    <div class="ds-section">
+        <h3>Color Tokens</h3>
+        <div class="color-grid">
+            <div class="color-token">
+                <div class="color-swatch" style="background: #8b1a1a;"></div>
+                <div class="color-info">
+                    <div class="color-name">Brand Primary</div>
+                    <div class="color-hex">#8B1A1A</div>
+                </div>
+            </div>
+            <div class="color-token">
+                <div class="color-swatch" style="background: #1e3a5f;"></div>
+                <div class="color-info">
+                    <div class="color-name">Brand Secondary</div>
+                    <div class="color-hex">#1E3A5F</div>
+                </div>
+            </div>
+            <div class="color-token">
+                <div class="color-swatch" style="background: #b8860b;"></div>
+                <div class="color-info">
+                    <div class="color-name">Brand Accent</div>
+                    <div class="color-hex">#B8860B</div>
+                </div>
+            </div>
+            <div class="color-token">
+                <div class="color-swatch" style="background: #1a1612;"></div>
+                <div class="color-info">
+                    <div class="color-name">Brand Ink</div>
+                    <div class="color-hex">#1A1612</div>
+                </div>
+            </div>
+            <div class="color-token">
+                <div class="color-swatch" style="background: #faf7f2;"></div>
+                <div class="color-info">
+                    <div class="color-name">Surface Base</div>
+                    <div class="color-hex">#FAF7F2</div>
+                </div>
+            </div>
+            <div class="color-token">
+                <div class="color-swatch" style="background: #f5f0e6;"></div>
+                <div class="color-info">
+                    <div class="color-name">Surface Secondary</div>
+                    <div class="color-hex">#F5F0E6</div>
+                </div>
+            </div>
+            <div class="color-token">
+                <div class="color-swatch" style="background: #2c5f2d;"></div>
+                <div class="color-info">
+                    <div class="color-name">Public (Decl.)</div>
+                    <div class="color-hex">#2C5F2D</div>
+                </div>
+            </div>
+            <div class="color-token">
+                <div class="color-swatch" style="background: #c67500;"></div>
+                <div class="color-info">
+                    <div class="color-name">Class. Secret</div>
+                    <div class="color-hex">#C67500</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Typography -->
+    <div class="ds-section">
+        <h3>Typography Scale</h3>
+        
+        <div class="type-sample">
+            <div class="type-meta">
+                <strong>Display XL</strong>
+                Cormorant Garamond<br>
+                48px / 500
+            </div>
+            <div class="type-text display-xl">Korean History</div>
+        </div>
+        
+        <div class="type-sample">
+            <div class="type-meta">
+                <strong>Display LG</strong>
+                Cormorant Garamond<br>
+                36px / 600
+            </div>
+            <div class="type-text display-lg">기록은 기억의 어머니</div>
+        </div>
+        
+        <div class="type-sample">
+            <div class="type-meta">
+                <strong>Display MD</strong>
+                Cormorant Garamond<br>
+                24px / 600
+            </div>
+            <div class="type-text display-md">Section Heading</div>
+        </div>
+        
+        <div class="type-sample">
+            <div class="type-meta">
+                <strong>Body LG</strong>
+                Noto Serif KR<br>
+                17px / 400
+            </div>
+            <div class="type-text body-lg">한국 근현대사의 1차 사료를 만나다.</div>
+        </div>
+        
+        <div class="type-sample">
+            <div class="type-meta">
+                <strong>Body MD</strong>
+                Noto Serif KR<br>
+                14px / 400
+            </div>
+            <div class="type-text body-md">15차원 메타데이터 시스템을 통해 검색하세요.</div>
+        </div>
+        
+        <div class="type-sample">
+            <div class="type-meta">
+                <strong>Mono</strong>
+                JetBrains Mono<br>
+                14px / 400
+            </div>
+            <div class="type-text mono">RG59-4501-F2-D3</div>
+        </div>
+        
+        <div class="type-sample">
+            <div class="type-meta">
+                <strong>Label</strong>
+                JetBrains Mono<br>
+                11px / 700
+            </div>
+            <div class="type-text label">— SECTION LABEL</div>
+        </div>
+    </div>
+    
+    <!-- Components -->
+    <div class="ds-section">
+        <h3>Component Library</h3>
+        <div class="components-grid">
+            <div class="component-box">
+                <button class="btn-primary">검색하기</button>
+                <div class="component-label">BUTTON · PRIMARY</div>
+            </div>
+            <div class="component-box">
+                <button class="btn-secondary">취소</button>
+                <div class="component-label">BUTTON · SECONDARY</div>
+            </div>
+            <div class="component-box">
+                <input type="text" class="input-demo" placeholder="검색어 입력">
+                <div class="component-label">INPUT · TEXT</div>
+            </div>
+            <div class="component-box">
+                <div class="chip-demo">TOP SECRET</div>
+                <div class="component-label">CHIP · FILTER</div>
+            </div>
+            <div class="component-box">
+                <div class="classification-badge top-secret">TOP SECRET</div>
+                <div class="classification-badge secret">SECRET</div>
+                <div class="classification-badge confidential">CONFIDENTIAL</div>
+                <div class="component-label">CLASSIFICATION BADGES</div>
+            </div>
+            <div class="component-box">
+                <div class="card-demo">
+                    <div class="card-demo-title">트루먼-애치슨 통화록</div>
+                    <div class="card-demo-meta">RG 59 · 1950-06-24 · TOP SECRET</div>
+                </div>
+                <div class="component-label">CARD · DOCUMENT</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- React Native Code -->
+    <div class="ds-section">
+        <h3>Implementation (React Native)</h3>
+        <div style="background: #1e1b18; color: #e8ddc8; padding: 1.5rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; overflow-x: auto;">
+<pre style="margin: 0; line-height: 1.7;"><span style="color: #A99D8B;">// design-tokens.ts</span>
+<span style="color: #b8860b;">export const</span> <span style="color: #d4a943;">Colors</span> = {
+  brand: {
+    primary: <span style="color: #8fbc8f;">'#8B1A1A'</span>,
+    secondary: <span style="color: #8fbc8f;">'#1E3A5F'</span>,
+    accent: <span style="color: #8fbc8f;">'#B8860B'</span>,
+    ink: <span style="color: #8fbc8f;">'#1A1612'</span>,
+  },
+  surface: {
+    base: <span style="color: #8fbc8f;">'#FAF7F2'</span>,
+    elevated: <span style="color: #8fbc8f;">'#FFFFFF'</span>,
+    secondary: <span style="color: #8fbc8f;">'#F5F0E6'</span>,
+  },
+};
+
+<span style="color: #b8860b;">export const</span> <span style="color: #d4a943;">Typography</span> = {
+  display: {
+    xl: { fontFamily: <span style="color: #8fbc8f;">'CormorantGaramond-Medium'</span>, fontSize: <span style="color: #c67500;">48</span> },
+    lg: { fontFamily: <span style="color: #8fbc8f;">'CormorantGaramond-SemiBold'</span>, fontSize: <span style="color: #c67500;">36</span> },
+  },
+  body: {
+    lg: { fontFamily: <span style="color: #8fbc8f;">'NotoSerifKR-Regular'</span>, fontSize: <span style="color: #c67500;">17</span> },
+    md: { fontFamily: <span style="color: #8fbc8f;">'NotoSerifKR-Regular'</span>, fontSize: <span style="color: #c67500;">14</span> },
+  },
+  mono: { fontFamily: <span style="color: #8fbc8f;">'JetBrainsMono-Regular'</span>, fontSize: <span style="color: #c67500;">14</span> },
+};
+
+<span style="color: #b8860b;">export const</span> <span style="color: #d4a943;">Spacing</span> = {
+  xs: <span style="color: #c67500;">4</span>, sm: <span style="color: #c67500;">8</span>, md: <span style="color: #c67500;">16</span>, lg: <span style="color: #c67500;">24</span>, xl: <span style="color: #c67500;">32</span>, xxl: <span style="color: #c67500;">48</span>,
+};
+
+<span style="color: #b8860b;">export const</span> <span style="color: #d4a943;">Radii</span> = {
+  sm: <span style="color: #c67500;">4</span>, md: <span style="color: #c67500;">8</span>, lg: <span style="color: #c67500;">12</span>, xl: <span style="color: #c67500;">16</span>, full: <span style="color: #c67500;">999</span>,
+};</pre>
+        </div>
+    </div>
+</div>
+
+</main>
+<!-- Footer -->
+<footer>
+    <div class="sdg">— Soli Deo Gloria —</div>
+    <div>KARA Mobile · UI Mockups · 2026</div>
+    <div class="meta">
+        v2.1 · 9 SCREENS · iOS 18 · ANDROID 15 · NLK INTEGRATED<br>
+        DESIGNED BY 카일 · @카일의_AI_기록관리
+    </div>
+</footer>
+
+
+<script>
+/* a11y: 스크롤 영역 키보드 접근 + main 랜드마크 (axe serious/moderate 교정) */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.screen-content, .search-filters, .timeline-decades').forEach(el => {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'group');
+    el.setAttribute('aria-label', '화면 콘텐츠 스크롤 영역');
+  });
+});
+</script>
+</body>
+</html>

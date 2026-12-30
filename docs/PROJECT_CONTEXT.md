@@ -39,11 +39,11 @@
 
 | 사실 | 값 | 출처 |
 |------|-----|------|
-| NARA 전체 보유 | 130억 페이지, 디지털화 500,406,333 | archives.gov (2026.04.08) |
+| NARA 전체 보유 | 약 135억 페이지, 디지털화 500,406,333 | archives.gov (2026.04.08) |
 | NARA FY25 조회수 | 1.29억 회 (+50% YoY) | archives.gov |
 | NLK 수집 | 3,254,748 페이지 | nl.go.kr/EN/contents/EN35401000000.do |
-| PostgreSQL | 18.4 (2026.05.14 출시, ~2030.11 지원) | postgresql.org |
-| Claude Opus 4.7 | 2026.04.16 출시, SWE-bench Pro 64.3% | anthropic |
+| PostgreSQL | 18.x (2026.05.14 출시, ~2030.11 지원) | postgresql.org |
+| Claude Opus 4.7(2026.06 분석 시점 모델; 현행 Claude 5.6 세대) | 2026.04.16 출시, SWE-bench Pro 64.3% | anthropic |
 | GPT-5.5 | 2026.04.23 출시, Terminal-Bench 2.0 82.7%, 1M ctx | openai |
 | Gemini 3.1 Pro | GPQA 94.3% | google |
 | DeepSeek V4 | $0.14/M tokens | deepseek |
@@ -62,7 +62,7 @@
 8. **CHANGELOG** (7KB) — v2.0→v2.1 전체 변경 내역
 
 ### 기술 (database/, api/)
-9. **docker-compose.yml** — PostgreSQL 18.4 + PostGIS 3.6 + ES 8.16 + Weaviate 1.27 + Redis 7.4 풀스택
+9. **docker-compose.yml** — PostgreSQL 18.x + PostGIS 3.6 + ES 8.16 + Weaviate 1.27 + Redis 7.4 풀스택
 10. **Database README** — 실행법 + 실전 쿼리 10종 + 마이그레이션 가이드
 11. **kara_openapi_v2.1.yaml** (24KB) — OpenAPI 3.1, 11 paths, NLK 통합 엔드포인트(/nlk/*), Multi-LLM 라우팅 파라미터
 
@@ -136,3 +136,93 @@ CLAUDE.md와 docs/PROJECT_CONTEXT.md를 읽고 현재 상태를 요약해줘.
 ```
 
 — Soli Deo Gloria — · KARA Project v2.1 · 2026.05.16
+
+---
+
+## 8. v2.1 Final 라운드 추가 기록 (2026.12)
+
+위 §6 백로그는 전량 완료되었다. 완료 산출물과 위치:
+
+| 산출물 | 레포 위치 | 핵심 |
+|--------|----------|------|
+| Live Demo v2.1 | assets/live_demo.html | 12건 문서 source 필드(NLK 5/KARA 7), 출처 필터·배지, 모달 Multi-LLM 셀렉터 |
+| Mobile Mockups v2.1 | assets/mobile_mockups.html | SCREEN 09 NLK Foundation (9화면), 다크 테마 |
+| 성장 곡선 차트 | assets/growth_chart.html | D3 단일축 3시리즈 2003–2032, NLK 추정구간 점선 명시, 시리즈색 #4178B5/#C24444/#B8860B(검증 통과) |
+| 논문 본문 (기록학) | docs/논문본문_기록학트랙.md | 7장 약 11,200자, 국내 문헌 5건(강윤아·오효정 2023, 김엘리 외 2024, 설문원 2004, 정회명·이성숙 2021, 조재은 외 2025) 원문 대조 반영 |
+| v2.2 계획서 | docs/V2.2_PLAN.md | 3대 트리거(T1 인터뷰/T2 NLK 협약/T3 NARA MOU), 시나리오 S1–S4, 24파일 갱신 맵 |
+
+**다음 세션 첫 작업 후보**: V2.2_PLAN.md의 트리거 상태 확인 → 미성립 시 v2.1.x 패치(수치 최신화)만. 논문 영문 본문 번역은 트리거와 무관하게 착수 가능.
+
+**새로 확립된 파이프라인 노트**: 차트류는 dataviz 검증 절차(팔레트 6체크 스크립트)를 먼저 통과시킬 것 — 브랜드 원색 3종은 차트 시리즈로는 FAIL이며, 검증 통과 대체색이 위 표에 기록되어 있다.
+
+---
+
+## 9. 기술 루프 완성 라운드 (2026.12 후반)
+
+§8 이후 다섯 라운드로 '문서가 주장하던 것'을 '실행되는 코드'로 전환했다. 전부 이 환경에서 실제 실행으로 검증됨.
+
+| 산출물 | 레포 위치 | 검증 |
+|--------|----------|------|
+| 투고 패키지 (국·영문 커버레터+체크리스트) | docs/투고패키지_커버레터.md | — |
+| 15차원 스키마 (16테이블+4구체화뷰, PostGIS 조건부) | database/schema/ (4파일) | PG 16.16 실행, 검증 쿼리 10/10 |
+| FastAPI 참조 구현 (OpenAPI 11경로 전부) | api/reference_impl/ (4파일) | 서버 실기동, 실호출 15/15 |
+| D4/D5 실계산 파이프라인 (Kiwi 형태소+규칙 D5) | pipeline/ (4파일) | 광주 발췌 E2E: 계산→적재→증거연쇄 |
+| 품질 게이트 (불변수치 검사 4종) | scripts/check_invariants.py | 3회 실전 가동, 사이트 푸터 v1.0 결함 1건 적발·수정 |
+
+**닫힌 루프**: 텍스트 → pipeline(계산) → schema(적재) → API(서빙) → gate(감시).
+
+**로컬 검증 환경 노트**: 이 레포의 SQL·API·파이프라인은 PostgreSQL 16 + Kiwi로 검증했다. 프로덕션 타깃(PG 18.x+PostGIS, Mecab-ko+khaiii, 실 LLM 호출)과의 차이는 각 README에 명시되어 있으며, 코드는 조건부 블록·engine 필드로 양쪽을 구분한다.
+
+**남은 것은 전부 외부 자원**: 실 LLM API 키, Weaviate 기동, 실 스캔 이미지, 그리고 V2.2_PLAN.md의 3대 트리거.
+
+---
+
+## 10. 공개 준비 라운드 (2026.12 말)
+
+§9 이후 "만들기"에서 "공개 준비"로 전환한 라운드들. 전부 게이트 FAIL 0 상태로 반영됨.
+
+| 산출물 | 위치 | 비고 |
+|--------|------|------|
+| 웹 접근성 교정 | docs/A11Y_REPORT.md | axe-core serious 148→0, 대체색 7종 계산 선정 |
+| 제작과정 백서 | docs/MAKING_OF.md | 세션 원문 115턴 복원본 사료, 수치 기계 집계 |
+| SNS 카드 10 (Making-of) | assets/sns_card_10_making_of.{html,png} | 시리즈 10/10 완결 |
+| 발표 덱 14장 확장 | assets/presentation.pptx | 신규 S13 "실행되는 증거", 페이지 번호 전수 갱신 |
+| 발표 스크립트 S13 대응 | docs/발표스크립트_5분.md | 선택형 +20초 브릿지, Q12(수치 신뢰성) 신설 |
+| 시연 영상 3종 | assets/live_demo_시연영상.mp4 · live_demo_시연.gif · mobile_릴스_9x16.mp4 | 16:9 실조작 녹화 / README용 GIF / 9:16 릴스 |
+| 레포 README 현행화 | README.md | GitHub 관문: 검증 성적 8층 표 + 재현 명령 5종 + GIF 임베드 |
+| 사이트 검증 섹션 | site/index.html · site/en/index.html | "실행되는 증거" / "Not Claims. Running Evidence." |
+
+**백업**: Google Drive `KARA_v2.1_Final_백업_2026-12-29` — 산출물·세션 원문대화 115턴 완전판·픽시티 검증보고서 포함. 세션 기록 복원 방법은 백서 §5 참조.
+
+**공개 3관문 정합**: README · 덱 S13 · 사이트(국/영)가 동일한 검증 성적을 제시한다. 수치를 바꾸면 세 곳을 함께 바꿀 것 (게이트가 불변 수치는 잡지만 성적표 문구까지는 못 잡는다).
+
+**남은 것**: GitHub 푸시(승인 시 CI 가동) · 논문 투고 · V2.2_PLAN.md 트리거 3종.
+
+---
+
+## 11. 투고·정합 마감 라운드 (2026.12.30)
+
+공개 준비(§10) 이후 "투고 가능 상태"와 "정합 부채 0"을 만든 마지막 내부 라운드들. 전부 게이트 FAIL 0.
+
+| 작업 | 결과 | 위치 |
+|------|------|------|
+| 국문 논문 확장 | 68매 → **실측 111매**(공백 포함 22,221자) — 실증 2개 절·반론 절(반증 조건 포함)·재카탈로깅 정식화(상태 모델 ⓪~⑤)·표 4종·영문 초록 | docs/논문본문_기록학트랙.md |
+| JKSARM 분량 판정 | 편집포맷 환산 **약 11.9쪽 — 기준 15쪽 이내**(추가 조판비 미발생), 상한 25쪽까지 여유 13.1쪽 | docs/투고패키지_커버레터.md 추록 2 |
+| 영문 논문 정합 이식 | 3,088 → **4,027단어** — §4.4/§5.3(Table 3)/§5.4(Table 4)/§6.2 Objections+Falsification, 결론 기여 4종. 국·영문 구조 동일 | docs/Paper_Body_EN.md |
+| 블라인드 제출본 재생성 | **20쪽**, TNR 더블스페이스·메타 공란·XSD 통과·렌더 육안 확인 | docs/KARA_AA_Submission_blind.docx |
+| 파생 수치 재검산 | 9/9 전수 통과(17배·2.5배·61:39·통합 산술·F1 3종 등), 배수 주장 11건 전부 근거 부착 확인 | — |
+| Drive 드리프트 청산 | 재구성 ZIP 2종·세션 기록 교체. **세션 jsonl이 14.59MB로 한도 초과 → zip 압축(6.1MB) 전환** | Drive 01·04 폴더 |
+| Master index 수리 | blind.docx 링크 누락 적발·삽입 + 의사결정카드 등재 → **링크 53/53 무결** | Master index.html |
+| 사이트 ZIP 수리 | ① 영문판 검증 섹션 부재 적발(반쪽 정합) → 엔트리 교체, ② **UTF-8 파일명 재패키징**(20엔트리 플래그 누락 0) | 07_Distribution ZIP |
+| v2.2 의사결정 카드 | 사용자 확인 사안 5건(PG 표기·모델 라인업·NARA·NLK·**T1 글라이스틴 재정의**)을 선택지(추천)+영향 범위+자동 반영 경로로 정리 | docs/V2.2_의사결정카드.md |
+
+**이 라운드의 교훈(다음 세션에 유효)**:
+- Drive ID·해시는 기억·요약 전사가 아니라 **재조회·재계산**으로만 쓸 것 — 이번에 전사 오타 3건이 전부 검색·차단 장치로 잡혔다.
+- 파일을 Master에 추가하면 **index.html 재생성(또는 링크-실파일 전수 대조)**까지가 한 단위다.
+- 사이트 ZIP은 site/ 수정 때 **국·영문 양쪽 반영 후 재패키징**까지가 한 단위다.
+- 이 환경은 로케일이 비어 있어 `zip` 명령이 한글 파일명에 UTF-8 플래그를 안 세운다 — **모든 ZIP은 `scripts/pack_zip.py`로 패키징할 것**(플래그 자체 검증 내장).
+
+**다음 세션이 집어들 것 (우선순위순)**:
+1. **V2.2_의사결정카드.md의 5건 결정** — 사용자가 A/B/C 선택 시 카드 말미의 자동 반영 경로대로 진행
+2. 외부 행동(명시 승인 필요): GitHub 푸시(github.com/changgi, CI 가동) · AA 투고(2027년 초 창) · JKSARM 투고(JAMS 회원 확인+한글 서식 이식, 한글 프로그램 필요) · v2.2 트리거
+3. 레포 현황: 61파일 · Master 42파일 · 게이트 FAIL 0 · 3관문(레포·Master·Drive) 현행 일치 (2026-12-30 KST 기준)

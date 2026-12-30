@@ -23,7 +23,7 @@
 
 ### 🆕 외부 환경 변화 반영
 - **NARA 통계 갱신** (2026.04.08 기준)
-  - 전체 보관 자료: 130억 페이지 (8,498 cubic feet 신규 등록 / FY2024)
+  - 전체 보관 자료: 약 135억 페이지 (8,498 cubic feet 신규 등록 / FY2024)
   - 디지털화 완료: 500,406,333 페이지
   - 전자 기록: 33억+ 건 (1 petabyte)
 - **국립중앙도서관 NARA 수집 현황** (2023년 말 기준)
@@ -36,9 +36,9 @@
   - 제48차 세계유산위원회 협력 (2026.02.27)
 
 ### 🆕 기술 스택 최신화
-- **PostgreSQL 16 → 18.4** (2026.05.14 릴리즈)
+- **PostgreSQL 16 → 18.x** (2026.05.14 릴리즈)
 - **PostGIS 3.4 → 3.6**
-- **Claude Sonnet → Claude Opus 4.7** (2026.04.16 출시)
+- **Claude Sonnet → Claude Opus 4.7(2026.06 분석 시점 모델; 현행 Claude 5.6 세대)** (2026.04.16 출시)
 - **GPT-5 → GPT-5.5 / GPT-5.5 Pro** (2026.04.23 출시)
 - **Gemini 1.5 → Gemini 3.1 Pro**
 - **추가 AI**: Claude Sonnet 4.6, Haiku 4.5, DeepSeek V4
@@ -84,7 +84,7 @@ KARA_Ultimate/
 │   └── KARA_Archive_Live_Demo.html
 │
 ├── 📁 03_Implementation/              [Phase 3: 구현]
-│   ├── Database/                      ─ PostgreSQL 18.4 + PostGIS 3.6
+│   ├── Database/                      ─ PostgreSQL 18.x + PostGIS 3.6
 │   ├── Government_Proposal/           ─ 27p 정부 제안서 PDF
 │   └── API/                           ─ OpenAPI 3.0 + 개발자 포털
 │
@@ -128,7 +128,7 @@ KARA_Ultimate/
 └────────────────────────────────────────────────────────┘
 ```
 
-**KARA Project의 의미**: NARA 전체 130억 페이지 중 한국 관련 500만 페이지(0.04%)에 집중. **세계 최초의 국가 단위 해외 기록 전수조사**.
+**KARA Project의 의미**: NARA 전체 약 135억 페이지 중 한국 관련 500만 페이지(0.04%)에 집중. **세계 최초의 국가 단위 해외 기록 전수조사**.
 
 ## 국립중앙도서관 NARA 수집 현황 (2023년 말 기준)
 
@@ -149,7 +149,7 @@ KARA_Ultimate/
 ## 최신 기술 스택 (2026.05 기준)
 
 ### 데이터베이스
-- **PostgreSQL 18.4** (2026.05.14 출시) — 메인 RDBMS
+- **PostgreSQL 18.x** (2026.05.14 출시) — 메인 RDBMS
   - PostgreSQL 14는 2026.11.12 EOL 예정
   - 18.x 시리즈 5년 지원 (2030년까지)
 - **PostGIS 3.6** — 지리 정보 (한반도 GIS)
@@ -249,24 +249,24 @@ KARA Ultimate v2.1은 **8가지 사용자 그룹**을 위해 설계되었습니�
 
 ### v2.1 업데이트된 실행 명령
 ```bash
-# Database 즉시 실행 (PostgreSQL 18.4 + PostGIS 3.6)
+# Database 즉시 실행 (PostgreSQL 18.x + PostGIS 3.6)
 cd 03_Implementation/Database
 docker compose up -d
-# (docker-compose.yml에서 postgres:18.4-alpine 사용)
+# (docker-compose.yml에서 postgres:18.x-alpine 사용)
 
 # AI 분석 (Claude Opus 4.7)
-export ANTHROPIC_API_KEY="<REDACTED_ANTHROPIC_API_KEY>"
+export ANTHROPIC_API_KEY="sk-ant-..."
 python ai_analyze.py --model claude-opus-4-7
 
 # 또는 GPT-5.5
-export OPENAI_API_KEY="<REDACTED_OPENAI_API_KEY>"
+export OPENAI_API_KEY="sk-..."
 python ai_analyze.py --model gpt-5.5
 ```
 
 ### 기술 스택 매트릭스 (2026.05 기준)
 | 레이어 | 기술 | 버전 | 출시일 |
 |--------|------|------|--------|
-| DB | PostgreSQL | 18.4 | 2026.05.14 |
+| DB | PostgreSQL | 18.x | 2026.05.14 |
 | GIS | PostGIS | 3.6 | 2026.03 |
 | Search | Elasticsearch | 8.16 | 2026.04 |
 | Vector | Weaviate | 1.27 | 2026.05 |
@@ -382,9 +382,9 @@ python ai_analyze.py --model gpt-5.5
 
 ## v2.1 추가 사항 (2026.05.16)
 
-- ✅ 모든 산출물의 NARA 통계 최신화 (130억 페이지 기준)
+- ✅ 모든 산출물의 NARA 통계 최신화 (약 135억 페이지 기준)
 - ✅ NLK 3.25M 페이지 수집 사실 추가
-- ✅ PostgreSQL 18.4 + PostGIS 3.6 기술 스택
+- ✅ PostgreSQL 18.x + PostGIS 3.6 기술 스택
 - ✅ Claude Opus 4.7 + GPT-5.5 + Gemini 3.1 통합
 - ✅ 국가기록원 2026 최신 활동 반영
 
@@ -439,7 +439,7 @@ F1 인물 0.94, 장소 0.91, 사건 0.88.
 - VS Code (마크다운 미리보기)
 
 ## 개발자 사양 (UPDATED)
-- **PostgreSQL 18.4+** (또는 Docker)
+- **PostgreSQL 18.x+** (또는 Docker)
 - **Python 3.13+**
 - **Node.js 22 LTS+**
 - **Docker Desktop 4.30+**
@@ -565,12 +565,12 @@ F1 인물 0.94, 장소 0.91, 사건 0.88.
 | 영역 | v2.0 | v2.1 |
 |------|------|------|
 | 작성일 | 2026.05.16 (초안) | 2026.05.16 (최신 정보) |
-| PostgreSQL | 16 | **18.4** |
+| PostgreSQL | 16 | **18.x** |
 | PostGIS | 3.4 | **3.6** |
 | AI Primary | Claude Sonnet | **Claude Opus 4.7** |
 | AI Secondary | GPT-5 | **GPT-5.5 / Pro** |
 | AI Tertiary | (없음) | **Gemini 3.1 Pro** |
-| NARA 페이지 (전체) | (언급 없음) | **130억 페이지** |
+| NARA 페이지 (전체) | (언급 없음) | **약 135억 페이지** |
 | NLK 기존 수집 | (언급 없음) | **3,254,748 페이지** |
 | 국가기록원 활동 | (일반론) | **2026년 5월 활동 반영** |
 | Python | 3.12 | **3.13** |

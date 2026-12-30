@@ -8,6 +8,7 @@ slide-*.jpg
 Thumbs.db
 .env
 *.log
+.pytest_cache/
 
 # secrets
 .env

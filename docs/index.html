@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#8b1a1a">
 <title>KARA Project v2.1 — 미국 NARA 한국 기록 500만 페이지 발굴·디지털 아카이브</title>
-<meta name="description" content="미국 NARA 등 해외 소장 한국 관련 기록 500만 페이지를 발굴·디지털화·재카탈로깅하는 6년 사업 설계. OpenAPI 3.1, PostgreSQL 18.4, 15차원 메타데이터, 기획·발표·학술 문서 패키지.">
+<meta name="description" content="미국 NARA 등 해외 소장 한국 관련 기록 500만 페이지를 발굴·디지털화·재카탈로깅하는 6년 사업 설계. OpenAPI 3.1, PostgreSQL 18.x, 15차원 메타데이터, 기획·발표·학술 문서 패키지.">
 <meta property="og:site_name" content="KARA Project">
 <meta property="og:url" content="https://kara-project.archives.ai.kr/">
 <meta property="og:image" content="https://kara-project.archives.ai.kr/og.png">
@@ -17,7 +17,7 @@
 <meta name="author" content="송창기">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KARA Project — 미국에 잠든 한국 기록 500만 페이지">
-<meta property="og:description" content="해외 소장 한국 관련 1차 사료를 발굴·디지털화·재카탈로깅하는 6년 국책 사업 설계. 15차원 메타데이터, OpenAPI 3.1, PostgreSQL 18.4.">
+<meta property="og:description" content="해외 소장 한국 관련 1차 사료를 발굴·디지털화·재카탈로깅하는 6년 국책 사업 설계. 15차원 메타데이터, OpenAPI 3.1, PostgreSQL 18.x.">
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" hreflang="ko" href="https://kara-project.archives.ai.kr/">
 <link rel="alternate" hreflang="en" href="https://kara-project.archives.ai.kr/en/">
@@ -160,7 +160,7 @@ html,body{overflow-x:clip}
         </div>
         <div class="pillar" data-fade>
             <div class="pillar-num">04</div>
-            <h3>PostgreSQL 18.4 + PostGIS</h3>
+            <h3>PostgreSQL 18.x + PostGIS</h3>
             <p>공간 질의와 전문 검색(Elasticsearch·Mecab-ko)을 docker compose 한 줄로 세우는 데이터 계층.</p>
         </div>
         <div class="pillar" data-fade>
@@ -191,12 +191,45 @@ html,body{overflow-x:clip}
             <tbody>
                 <tr><td>페이지</td><td>5,000,000+ (국가서지 3,254,748 + 신규 2,000,000)</td></tr>
                 <tr><td>문서 산출</td><td>가이드·마스터·발표·논문·다큐·제안서 10종</td></tr>
-                <tr><td>데이터베이스</td><td>PostgreSQL 18.4 · PostGIS 3.6 · pgAdmin 9 · Elasticsearch</td></tr>
+                <tr><td>데이터베이스</td><td>PostgreSQL 18.x · PostGIS 3.6 · pgAdmin 9 · Elasticsearch</td></tr>
                 <tr><td>웹사이트</td><td>한국어·영어·모바일·논문·제안·v2.1 여섯 경로</td></tr>
-                <tr><td>발표물</td><td>PPTX 13장 · 학회 포스터 1800×2800</td></tr>
-                <tr><td>성격</td><td>설계·시연 산출물 (실서비스 코드 아님)</td></tr>
+                <tr><td>발표물</td><td>PPTX 14장 · 학회 포스터 1800×2800</td></tr>
+                <tr><td>성격</td><td>설계 문서 + 실행 검증 코드 (DB 스키마·API·파이프라인·벤치·테스트)</td></tr>
             </tbody>
         </table>
+    </div>
+</section>
+
+<section class="container section-tight">
+    <div class="section-header">
+        <div class="label">— ENGINEERED &amp; VERIFIED —</div>
+        <h2>문서가 아니라, <em>실행되는 증거</em></h2>
+        <p>이 사이트의 모든 기술 수치는 저장소에서 같은 명령으로 재실행해 확인할 수 있습니다.</p>
+    </div>
+
+    <div class="card-grid">
+        <article class="card" data-fade>
+            <div class="card-num">DATABASE · 10/10</div>
+            <h3>15차원 <em>스키마 실증</em></h3>
+            <p>16테이블 + 구체화 뷰 4종을 실제 PostgreSQL에 적용. 15차원 검증 쿼리 10건 전부 통과 — 설계도가 아니라 돌아가는 스키마입니다.</p>
+        </article>
+
+        <article class="card" data-fade>
+            <div class="card-num">API · 15/15</div>
+            <h3>참조 구현 <em>서버 실기동</em></h3>
+            <p>OpenAPI 11경로 전부를 FastAPI로 구현해 서버를 띄우고, 계약 테스트 15항목을 전수 통과. Multi-LLM 라우팅 포함.</p>
+        </article>
+
+        <article class="card" data-fade>
+            <div class="card-num">PERFORMANCE · 5/5 &lt;100ms</div>
+            <h3>10만 건 <em>벤치마크</em></h3>
+            <p>유사검색 254ms 기준 위반을 실측으로 먼저 찾아내 GiST+KNN 처방으로 14.7ms — 17배 개선. 결함을 찾아 고친 기록이 곧 증거입니다.</p>
+        </article>
+    </div>
+
+    <div class="note-line">
+        <span class="k">품질 게이트</span>
+        <p><strong>FAIL 0</strong> · pytest 29/29 · CI 자동 검증 · 접근성 serious 0 — 전부 저장소에서 재실행 가능합니다.</p>
     </div>
 </section>
 

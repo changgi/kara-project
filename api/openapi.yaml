@@ -11,10 +11,10 @@ info:
     
     ## v2.1 주요 변경사항
     - 🆕 NLK 통합 검색 엔드포인트 (`/v1/nlk-integrated`)
-    - 🆕 AI 분석 엔드포인트에 Claude Opus 4.7 명시
+    - 🆕 AI 분석 엔드포인트에 Claude Opus 4.7(2026.06 분석 시점 모델; 현행 Claude 5.6 세대) 명시
     - 🆕 멀티 LLM 라우팅 옵션
     - 🆕 한국어 형태소 분석 결과 노출 (Mecab-ko)
-    - 🔄 PostgreSQL 18.4 백엔드로 업그레이드
+    - 🔄 PostgreSQL 18.x 백엔드로 업그레이드
     - 🔄 OpenAPI 3.0 → 3.1
     
     ## 인증 단계
@@ -45,7 +45,7 @@ servers:
   - url: https://api-staging.kara-project.go.kr/v1
     description: Staging
   - url: http://localhost:8000/v1
-    description: Local Development (PostgreSQL 18.4)
+    description: Local Development (PostgreSQL 18.x)
 
 # ======================================================================
 # Tags

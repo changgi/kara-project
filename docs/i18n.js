@@ -41,8 +41,8 @@
 "OpenAPI 3.1": "OpenAPI 3.1",
 "OpenAPI 명세": "OpenAPI spec",
 "PPTX 13장 · 학회 포스터 1800×2800": "13 PPTX slides · conference poster 1800×2800",
-"PostgreSQL 18.4 + PostGIS": "PostgreSQL 18.4 + PostGIS",
-"PostgreSQL 18.4 · PostGIS 3.6 · pgAdmin 9 · Elasticsearch": "PostgreSQL 18.4 · PostGIS 3.6 · pgAdmin 9 · Elasticsearch",
+"PostgreSQL 18.x + PostGIS": "PostgreSQL 18.x + PostGIS",
+"PostgreSQL 18.x · PostGIS 3.6 · pgAdmin 9 · Elasticsearch": "PostgreSQL 18.x · PostGIS 3.6 · pgAdmin 9 · Elasticsearch",
 "README · 문서": "README · docs",
 "README · 문서 ↗": "README · docs ↗",
 "README 전문": "Full README",
@@ -80,7 +80,7 @@
 "바로 보는 것": "Where to look first",
 "발표·학술 패키지": "Presentation & academic package",
 "발표물": "Presentation material",
-"버전 v1.0.0 · 최종 갱신 2026-12-06": "Version v1.0.0 · last updated 6 Dec 2026",
+"버전 v2.1 · 최종 갱신 2026-12-11": "Version v2.1 · last updated 11 Dec 2026",
 "변경 이력": "Change log",
 "본문으로 건너뛰기": "Skip to content",
 "사업 로드맵": "roadmap",
@@ -118,7 +118,7 @@
 };
   var RULES = [["#\\s*프로젝트 지침·불변 수치·디자인 토큰", "g", "# project rules · fixed figures · design tokens"], ["#\\s*기획·발표·학술·다큐·제안서 10종", "g", "# 10 planning / presentation / academic / documentary / proposal docs"], ["#\\s*인수인계 문서", "g", "# handover document"], ["#\\s*정적 사이트 \\(/, /v2\\.1, /mobile, /papers\\)", "g", "# static site (/, /v2.1, /mobile, /papers)"], ["#\\s*PPTX 13장 · 포스터 · 인포그래픽", "g", "# 13 PPTX slides · poster · infographic"], ["#\\s*재생성 파이프라인", "g", "# regeneration pipeline"]];
   var TITLE_EN = "KARA Project v2.1 — 5 Million Pages of Korean Records in the U.S. NARA";
-  var META_EN = {"description": "A six-year national-project portfolio to discover, digitise and re-catalogue five million pages of Korean-related records held at the U.S. NARA and other overseas repositories. OpenAPI 3.1, PostgreSQL 18.4 schema, and the planning, presentation and academic document set.", "og:title": "KARA Project v2.1 — 5 Million Pages of Korean Records in the U.S. NARA", "og:description": "A six-year national-project portfolio to discover, digitise and re-catalogue five million pages of Korean-related records held overseas. OpenAPI 3.1, PostgreSQL 18.4 schema and the full document package.", "og:locale": "en_US"};
+  var META_EN = {"description": "A six-year national-project portfolio to discover, digitise and re-catalogue five million pages of Korean-related records held at the U.S. NARA and other overseas repositories. OpenAPI 3.1, PostgreSQL 18.x schema, and the planning, presentation and academic document set.", "og:title": "KARA Project v2.1 — 5 Million Pages of Korean Records in the U.S. NARA", "og:description": "A six-year national-project portfolio to discover, digitise and re-catalogue five million pages of Korean-related records held overseas. OpenAPI 3.1, PostgreSQL 18.x schema and the full document package.", "og:locale": "en_US"};
   var SITE_CSS = "";
 
   var KO = /[\uac00-\ud7af]/;

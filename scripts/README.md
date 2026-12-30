@@ -22,3 +22,5 @@ context = await browser.new_context(viewport={"width": W, "height": H}, device_s
 ```
 - 정방형 1080×1080 / 포트레이트 1080×1350 / 포스터 900×1400
 - 완성본 HTML 소스 참고: assets/nlk_dashboard.html (동일 토큰 체계)
+
+— Soli Deo Gloria — · KARA Project v2.1
