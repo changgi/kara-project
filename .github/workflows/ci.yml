@@ -1,0 +1,44 @@
+# KARA Project v2.1 · CI — 게이트 + 스키마 + pytest 28항목
+# push/PR마다: 불변수치 게이트 → 15차원 스키마 적용 → 전체 테스트 스위트
+name: KARA CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: kara_2026_sdg
+          POSTGRES_DB: kara
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: 의존성 설치
+        run: pip install fastapi "uvicorn[standard]" psycopg2-binary httpx pytest kiwipiepy
+
+      - name: ① 불변 수치 게이트 (FAIL 0 필수)
+        run: python3 scripts/check_invariants.py .
+
+      - name: ② 15차원 스키마 + 시드 적용
+        env: { PGPASSWORD: kara_2026_sdg }
+        run: |
+          psql -h localhost -U postgres -d kara -v ON_ERROR_STOP=1 -f database/schema/01_schema.sql
+          psql -h localhost -U postgres -d kara -v ON_ERROR_STOP=1 -f database/schema/02_seed.sql
+          psql -h localhost -U postgres -d kara -v ON_ERROR_STOP=1 -f database/schema/03_verify.sql > /dev/null
+
+      - name: ③ pytest 스위트 (게이트의 게이트 + 파이프라인 + API)
+        env:
+          KARA_DSN: host=localhost dbname=kara user=postgres password=kara_2026_sdg
+        run: python3 -m pytest tests/ -v
+
+# — Soli Deo Gloria — · KARA Project v2.1
