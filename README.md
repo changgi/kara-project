@@ -89,8 +89,9 @@ F1 인물 0.94 / 장소 0.91 / 사건 0.88
 
 - `database/docker-compose.yml`의 DB 비밀번호 기본값은 `<REDACTED_POSTGRES_PASSWORD>` / `<REDACTED_PGADMIN_PASSWORD>`
   자리표시자이며, 실제 값은 `database/.env.example`을 복사한 `.env`에서 지정합니다.
-- 로컬 개발·테스트 편의를 위해 파이썬 모듈과 CI에는 로컬 전용 기본값(`kara_2026_sdg`)이 들어 있고,
+- 로컬 개발·테스트 편의를 위해 파이썬 모듈에는 로컬 전용 기본값(`kara_2026_sdg`)이 들어 있고,
   `KARA_DSN` 환경변수가 항상 우선합니다 — 운영·외부 노출 환경에서는 반드시 `KARA_DSN`으로 교체하세요.
+  CI의 PostgreSQL 서비스 컨테이너는 실행마다 다른 비밀번호(`kara_ci_<run_id>`)를 씁니다.
 - `.env`, `private/`, 키 파일(`*.pem`, `*.key`)은 `.gitignore`로 제외됩니다.
 - 문서의 이메일 주소(`kara.project@archives.go.kr` 등)는 **예시용 주소**입니다.
 
