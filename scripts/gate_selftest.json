@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — kara-project. '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리). 게이트는 pytest 스위트(tests/ — test_gate.py 게이트의 게이트 · test_pipeline.py D4/D5 파이프라인 · test_api_unit.py DB 가용 시).",
+  "root": "..",
+  "timeout": 180,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 pytest 스위트(게이트의 게이트 · 파이프라인, DB 있으면 API 10항목까지)가 초록인가",
+      "mutations": [],
+      "gate": "{py} -m pytest tests/ -q",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "old-model-rule-removed",
+      "why": "구세대 모델 ID 적발 규칙을 빼면(폐기 모델 표기가 산출물에 남는 회귀) pytest 가 멈추는가",
+      "mutations": [
+        {
+          "file": "scripts/check_invariants.py",
+          "find": "(re.compile(r\"claude-opus-4-[0-6]\\b\"), \"구세대 모델 ID\", lambda p: False),",
+          "replace": "(re.compile(r\"claude-opus-9-99\\b\"), \"구세대 모델 ID\", lambda p: False),"
+        }
+      ],
+      "gate": "{py} -m pytest tests/ -q",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "version-claim-rule-off",
+      "why": "구버전 현재버전 주장 적발(_v1_violation)을 항상 거짓으로 만들면(금지 표기가 산출물에 남는 회귀) pytest 가 멈추는가",
+      "mutations": [
+        {
+          "file": "scripts/check_invariants.py",
+          "find": "def _v1_violation(line: str) -> bool:\n    return bool(re.search(r\"\\bv1\\.0\\b\", line)) and not _COMPARE_CUES.search(line)",
+          "replace": "def _v1_violation(line: str) -> bool:\n    return False"
+        }
+      ],
+      "gate": "{py} -m pytest tests/ -q",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "urgency-always-zero",
+      "why": "pipeline.analyze_en 의 긴급도 계산을 0으로 만들면(긴급 전문이 평온 문서보다 높아야 한다는 성질 붕괴) pytest 가 멈추는가",
+      "mutations": [
+        {
+          "file": "pipeline/pipeline.py",
+          "find": "    urgency = round(min(urg_raw / 18.0, 1.0), 2)          # 18점 포화 정규화",
+          "replace": "    urgency = 0.0          # 18점 포화 정규화"
+        }
+      ],
+      "gate": "{py} -m pytest tests/ -q",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
