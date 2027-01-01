@@ -40,7 +40,7 @@ jobs:
         env:
           KARA_DSN: host=localhost dbname=kara user=postgres password=kara_2026_sdg
         run: python3 -m pytest tests/ -v
-      
+    
       - name: ④ 게이트 자기시험 (결함 주입 — 실제로 멈추는가)
         run: python3 scripts/gate_selftest.py
 
